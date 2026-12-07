@@ -39,13 +39,14 @@ function renderCode(box, lines, active) {
 // Chọn đồ thị mẫu trong <select id="preset"> hoặc tự nhập trong <details id="graph-input">.
 // presets: [{ name, directed, edges, pos }]; gọi onBuild(graph) mỗi khi có đồ thị mới.
 // weighted: true nếu demo dùng đến trọng số (chỉ đổi lời hướng dẫn nhập).
-function setupGraphInput({ presets, view, onBuild, weighted = false }) {
+// undirectedOnly: true nếu thuật toán chỉ dùng cho đồ thị vô hướng (ẩn ô chọn "Có hướng").
+function setupGraphInput({ presets, view, onBuild, weighted = false, undirectedOnly = false }) {
   $('graph-input').innerHTML = `
     <summary>Tự nhập đồ thị</summary>
     <p class="hint">Mỗi dòng một cạnh: <code>u v</code>${weighted ? ' hoặc <code>u v trọng_số</code>' : ''}. Dòng chỉ có một nhãn là đỉnh cô lập.</p>
     <textarea id="edges" spellcheck="false" aria-label="Danh sách cạnh"></textarea>
     <div class="controls">
-      <label><input type="checkbox" id="directed"> Có hướng</label>
+      <label ${undirectedOnly ? 'hidden' : ''}><input type="checkbox" id="directed"> Có hướng</label>
       <button class="primary" id="apply">Dựng đồ thị</button>
     </div>
     <p class="error" id="error" role="alert"></p>`;

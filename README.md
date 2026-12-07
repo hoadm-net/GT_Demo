@@ -18,7 +18,7 @@ Tài liệu và demo tương tác cho môn Thuật toán đồ thị (Graph Algo
 ## Tuần 3 — Tìm kiếm theo chiều rộng
 - 08. [Thuật toán BFS](./08-breadth-first-search/) — [demo](./08-breadth-first-search/demo.html)
 - 09. [Cây BFS & đường đi ít cạnh nhất](./09-bfs-tree-and-shortest-path/) — [demo](./09-bfs-tree-and-shortest-path/demo.html)
-- 10. Ứng dụng BFS: thành phần liên thông, đồ thị hai phía, mê cung *(chưa soạn)*
+- 10. [Ứng dụng BFS](./10-bfs-applications/) — demo: [thành phần liên thông](./10-bfs-applications/components.html), [đồ thị hai phía](./10-bfs-applications/bipartite.html), [mê cung](./10-bfs-applications/maze.html)
 
 ## Tuần 4 — Tìm kiếm theo chiều sâu
 - 11. DFS bằng đệ quy *(chưa soạn)*

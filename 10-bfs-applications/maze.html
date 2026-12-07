@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo Ứng dụng BFS: đường ngắn nhất trong mê cung</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <h1>Ứng dụng BFS: đường ngắn nhất trong mê cung</h1>
+  <p class="subtitle">Mỗi ô trống là một đỉnh, hai ô trống chung cạnh thì kề nhau. Con số trong ô là số bước đi từ S.</p>
+
+  <div class="panel controls">
+    <label>Mê cung mẫu <select id="preset"></select></label>
+    <label>Khi bấm vào một ô
+      <select id="tool">
+        <option value="wall">Đặt hoặc xóa tường</option>
+        <option value="start">Đặt điểm xuất phát S</option>
+        <option value="target">Đặt đích T</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="layout">
+    <div>
+      <div class="panel">
+        <div id="player"></div>
+        <div class="status" id="status" aria-live="polite"></div>
+        <div class="maze" id="maze"></div>
+        <div class="legend">
+          <span>Chưa đến</span>
+          <span class="waiting">Trong hàng đợi</span>
+          <span class="done">Đã xử lý xong</span>
+          <span class="current">Đang xét, hoặc thuộc đường đi</span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="panel">
+        <h2>Trạng thái</h2>
+        <table id="stats"></table>
+      </div>
+      <div class="panel">
+        <h2>Mã giả</h2>
+        <div class="code" id="code"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/player.js"></script>
+  <script src="../assets/ui.js"></script>
+  <script src="maze.js"></script>
+</body>
+</html>

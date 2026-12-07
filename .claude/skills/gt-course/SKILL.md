@@ -32,7 +32,7 @@ Không tự thêm, bớt hay đổi thứ tự chủ đề nếu người dùng 
 ### Tuần 3 — Tìm kiếm theo chiều rộng
 - [x] 08. `08-breadth-first-search` — Thuật toán BFS — Demo: có
 - [x] 09. `09-bfs-tree-and-shortest-path` — Cây BFS & đường đi ít cạnh nhất — Demo: có
-- [ ] 10. `10-bfs-applications` — Ứng dụng BFS: thành phần liên thông, đồ thị hai phía, mê cung — Demo: có
+- [x] 10. `10-bfs-applications` — Ứng dụng BFS: thành phần liên thông, đồ thị hai phía, mê cung — Demo: có
 
 ### Tuần 4 — Tìm kiếm theo chiều sâu
 - [ ] 11. `11-dfs-recursive` — DFS bằng đệ quy — Demo: có

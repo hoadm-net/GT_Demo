@@ -62,6 +62,14 @@ textarea { width: 100%; min-height: 150px; padding: 8px 10px; font-family: ui-mo
 .graph .vertex.current circle { fill: var(--current-bg); stroke: var(--current); stroke-width: 4; }
 .graph .vertex.waiting circle { fill: var(--waiting-bg); stroke: var(--waiting); }
 .graph .vertex.done circle { fill: var(--done-bg); stroke: var(--done); }
+.graph .vertex.comp-0 circle { fill: #d0ebff; stroke: #1c7ed6; }
+.graph .vertex.comp-1 circle { fill: #d3f9d8; stroke: #2f9e44; }
+.graph .vertex.comp-2 circle { fill: #e5dbff; stroke: #7048e8; }
+.graph .vertex.comp-3 circle { fill: #ffdeeb; stroke: #d6336c; }
+.graph .vertex.comp-4 circle { fill: #c3fae8; stroke: #0ca678; }
+.graph .vertex.comp-5 circle { fill: #e9ecef; stroke: #495057; }
+/* Đỉnh đang xét nhưng vẫn giữ màu nền của nhóm */
+.graph .vertex.current.waiting circle, .graph .vertex.current.done circle, .graph .vertex.current[class*="comp-"] circle { stroke: var(--current); }
 .graph .vertex .note { fill: var(--accent); stroke: #fff; stroke-width: 5px; paint-order: stroke; }
 .graph .edge { --c: var(--line); }
 .graph .edge path { fill: none; stroke: var(--c); stroke-width: 2; }
@@ -114,3 +122,12 @@ td.current { background: var(--current-bg); font-weight: 700; }
 .matrix td.filled { background: var(--done-bg); font-weight: 700; }
 .matrix .scan { box-shadow: inset 0 0 0 2px var(--waiting); }
 .matrix td.current { background: var(--current-bg); color: var(--text); box-shadow: inset 0 0 0 2px var(--current); }
+
+/* Mê cung */
+.maze { display: grid; gap: 2px; margin: 14px 0; user-select: none; -webkit-user-select: none; }
+.maze div { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border); border-radius: 4px; font-size: 0.85rem; cursor: pointer; }
+.maze .wall { background: #495057; border-color: #495057; }
+.maze .waiting { background: var(--waiting-bg); border-color: var(--waiting); }
+.maze .done { background: var(--done-bg); }
+.maze .current { background: #ffd43b; border-color: var(--current); font-weight: 700; }
+.maze .end { font-weight: 800; font-size: 1.1rem; box-shadow: inset 0 0 0 2px var(--accent); }

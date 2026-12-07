@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo Ứng dụng BFS: thành phần liên thông</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <h1>Ứng dụng BFS: thành phần liên thông</h1>
+  <p class="subtitle">Mỗi lần gặp một đỉnh chưa thuộc thành phần nào, chạy BFS từ đỉnh đó để tìm trọn một thành phần mới.</p>
+
+  <div class="panel controls">
+    <label>Đồ thị mẫu <select id="preset"></select></label>
+  </div>
+
+  <div class="layout">
+    <div>
+      <div class="panel">
+        <div id="player"></div>
+        <div class="status" id="status" aria-live="polite"></div>
+        <svg id="graph"></svg>
+        <div class="legend">
+          <span>Chưa thuộc thành phần nào</span>
+          <span class="current">Viền cam: đang xét</span>
+          <span class="tree">Cạnh BFS dùng để phát hiện đỉnh mới</span>
+        </div>
+      </div>
+      <details class="panel" id="graph-input"></details>
+    </div>
+
+    <div>
+      <div class="panel">
+        <h2>Hàng đợi Q (đầu hàng ở bên trái)</h2>
+        <div class="chips" id="queue"></div>
+        <h2>Số hiệu thành phần comp</h2>
+        <div class="table-scroll"><table id="table"></table></div>
+      </div>
+      <div class="panel">
+        <h2>Mã giả</h2>
+        <div class="code" id="code"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/graph.js"></script>
+  <script src="../assets/player.js"></script>
+  <script src="../assets/ui.js"></script>
+  <script src="components.js"></script>
+</body>
+</html>
