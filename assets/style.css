@@ -159,3 +159,9 @@ td.current { background: var(--current-bg); font-weight: 700; }
 .timeline .bar { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 4px; overflow: hidden; background: var(--done-bg); border: 2px solid var(--done); border-radius: 4px; font-weight: 600; }
 .timeline .bar.open { background: var(--waiting-bg); border-color: var(--waiting); border-right-style: dashed; }
 .timeline .bar.current { background: var(--current-bg); border-color: var(--current); }
+
+/* Bảng từng vòng lặp: mỗi dòng là một vòng, mỗi cột là một đỉnh */
+.rounds td { white-space: nowrap; padding: 5px 8px; }
+.rounds td.picked { background: var(--done-bg); color: #2b8a3e; font-weight: 700; }
+.rounds td.closed { color: #ced4da; }
+.rounds td.changed { color: var(--accent); font-weight: 700; }

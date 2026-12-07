@@ -42,7 +42,7 @@ Không tự thêm, bớt hay đổi thứ tự chủ đề nếu người dùng 
 
 ### Tuần 5 — Đường đi ngắn nhất: Dijkstra
 - [x] 15. `15-shortest-path-problem` — Đồ thị có trọng số & bài toán đường đi ngắn nhất — Demo: không
-- [ ] 16. `16-dijkstra` — Thuật toán Dijkstra — Demo: có
+- [x] 16. `16-dijkstra` — Thuật toán Dijkstra — Demo: có
 
 ### Tuần 6 — Đường đi ngắn nhất: Bellman–Ford, Floyd–Warshall
 - [ ] 17. `17-dijkstra-negative-weights` — Vấn đề của Dijkstra với trọng số âm — Demo: có

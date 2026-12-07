@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo Thuật toán Dijkstra</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <h1>Thuật toán Dijkstra</h1>
+  <p class="subtitle">Mỗi vòng chốt đỉnh có dist nhỏ nhất, rồi nới lỏng các cạnh đi ra từ đỉnh đó. Con số ghi bên mỗi đỉnh là dist.</p>
+
+  <div class="panel controls">
+    <label>Đồ thị mẫu <select id="preset"></select></label>
+    <label>Đỉnh nguồn s <select id="source"></select></label>
+    <label>Xem đường đi đến <select id="target"></select></label>
+  </div>
+
+  <div class="layout">
+    <div>
+      <div class="panel">
+        <div id="player"></div>
+        <div class="status" id="status" aria-live="polite"></div>
+        <svg id="graph"></svg>
+        <div class="legend">
+          <span>Chưa đến được</span>
+          <span class="waiting">Đã có dist, chưa chốt</span>
+          <span class="current">Đang xét, hoặc thuộc đường đi</span>
+          <span class="done">Đã chốt</span>
+          <span class="tree">Cạnh của cây đường đi ngắn nhất</span>
+        </div>
+      </div>
+      <details class="panel" id="graph-input"></details>
+    </div>
+
+    <div>
+      <div class="panel">
+        <h2>Bảng giải từng vòng</h2>
+        <div class="table-scroll"><table class="rounds" id="rounds"></table></div>
+        <p class="hint" style="margin-bottom: 0">Mỗi ô ghi dist (parent). Ô có dấu * là đỉnh được chốt ở vòng đó. Đỉnh đã chốt không ghi lại nữa.</p>
+      </div>
+      <div class="panel">
+        <h2>Mã giả</h2>
+        <div class="code" id="code"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/graph.js"></script>
+  <script src="../assets/player.js"></script>
+  <script src="../assets/ui.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>

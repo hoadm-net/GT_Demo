@@ -40,7 +40,8 @@ function renderCode(box, lines, active) {
 // presets: [{ name, directed, edges, pos }]; gọi onBuild(graph) mỗi khi có đồ thị mới.
 // weighted: true nếu demo dùng đến trọng số (chỉ đổi lời hướng dẫn nhập).
 // undirectedOnly: true nếu thuật toán chỉ dùng cho đồ thị vô hướng (ẩn ô chọn "Có hướng").
-function setupGraphInput({ presets, view, onBuild, weighted = false, undirectedOnly = false }) {
+// validate: graph => thông báo lỗi nếu demo không dùng được đồ thị này, ngược lại null.
+function setupGraphInput({ presets, view, onBuild, weighted = false, undirectedOnly = false, validate = () => null }) {
   $('graph-input').innerHTML = `
     <summary>Tự nhập đồ thị</summary>
     <p class="hint">Mỗi dòng một cạnh: <code>u v</code>${weighted ? ' hoặc <code>u v trọng_số</code>' : ''}. Dòng chỉ có một nhãn là đỉnh cô lập.</p>
@@ -55,6 +56,8 @@ function setupGraphInput({ presets, view, onBuild, weighted = false, undirectedO
     let graph;
     try {
       graph = Graph.parse($('edges').value, $('directed').checked);
+      const problem = validate(graph);
+      if (problem) throw new Error(problem);
     } catch (err) {
       $('error').textContent = err.message;
       return;

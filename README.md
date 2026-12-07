@@ -28,7 +28,7 @@ Tài liệu và demo tương tác cho môn Thuật toán đồ thị (Graph Algo
 
 ## Tuần 5 — Đường đi ngắn nhất: Dijkstra
 - 15. [Đồ thị có trọng số & bài toán đường đi ngắn nhất](./15-shortest-path-problem/)
-- 16. Thuật toán Dijkstra *(chưa soạn)*
+- 16. [Thuật toán Dijkstra](./16-dijkstra/) — [demo](./16-dijkstra/demo.html)
 
 ## Tuần 6 — Đường đi ngắn nhất: Bellman–Ford, Floyd–Warshall
 - 17. Vấn đề của Dijkstra với trọng số âm *(chưa soạn)*
