@@ -21,7 +21,7 @@ Tài liệu và demo tương tác cho môn Thuật toán đồ thị (Graph Algo
 - 10. [Ứng dụng BFS](./10-bfs-applications/) — demo: [thành phần liên thông](./10-bfs-applications/components.html), [đồ thị hai phía](./10-bfs-applications/bipartite.html), [mê cung](./10-bfs-applications/maze.html)
 
 ## Tuần 4 — Tìm kiếm theo chiều sâu
-- 11. DFS bằng đệ quy *(chưa soạn)*
+- 11. [DFS bằng đệ quy](./11-dfs-recursive/) — [demo](./11-dfs-recursive/demo.html)
 - 12. DFS bằng stack *(chưa soạn)*
 - 13. Cây DFS & tính chất *(chưa soạn)*
 - 14. Các loại cung DFS *(chưa soạn)*

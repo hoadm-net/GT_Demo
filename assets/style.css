@@ -131,3 +131,9 @@ td.current { background: var(--current-bg); font-weight: 700; }
 .maze .done { background: var(--done-bg); }
 .maze .current { background: #ffd43b; border-color: var(--current); font-weight: 700; }
 .maze .end { font-weight: 800; font-size: 1.1rem; box-shadow: inset 0 0 0 2px var(--accent); }
+
+/* Ngăn xếp lời gọi: lời gọi mới nhất ở trên cùng */
+.frames { display: flex; flex-direction: column; gap: 4px; min-height: 36px; margin-bottom: 14px; }
+.frames .frame { display: flex; justify-content: space-between; gap: 12px; padding: 5px 10px; border: 2px solid var(--waiting); background: var(--waiting-bg); border-radius: 6px; font-size: 0.85rem; }
+.frames .frame:first-child { border-color: var(--current); background: var(--current-bg); }
+.frames .frame b { font-family: ui-monospace, Menlo, Consolas, monospace; }
