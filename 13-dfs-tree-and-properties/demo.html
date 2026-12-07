@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo Cây DFS & tính chất</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <h1>Cây DFS &amp; tính chất</h1>
+  <p class="subtitle">DFS ghi lại thời điểm bắt đầu d[u] và kết thúc f[u] của mỗi đỉnh. Con số ghi bên mỗi đỉnh là d/f.</p>
+
+  <div class="panel controls">
+    <label>Đồ thị mẫu <select id="preset"></select></label>
+    <label><input type="checkbox" id="as-tree"> Vẽ theo cây DFS</label>
+  </div>
+
+  <div class="layout">
+    <div>
+      <div class="panel">
+        <div id="player"></div>
+        <div class="status" id="status" aria-live="polite"></div>
+        <svg id="graph"></svg>
+        <div class="legend">
+          <span>Chưa thăm</span>
+          <span class="waiting">Đang xử lý</span>
+          <span class="current">Vừa bắt đầu, vừa kết thúc, hoặc đang so sánh</span>
+          <span class="done">Đã kết thúc</span>
+          <span class="tree">Cạnh của cây DFS</span>
+        </div>
+      </div>
+      <details class="panel" id="graph-input"></details>
+    </div>
+
+    <div>
+      <div class="panel">
+        <h2>Khoảng thời gian [d, f] của mỗi đỉnh</h2>
+        <div class="timeline" id="timeline"></div>
+        <h2 style="margin-top: 14px">Viết dưới dạng dấu ngoặc</h2>
+        <div id="brackets" style="font-family: ui-monospace, Menlo, Consolas, monospace; min-height: 1.4em"></div>
+      </div>
+      <div class="panel">
+        <h2>So sánh hai đỉnh (sau khi DFS kết thúc)</h2>
+        <div class="controls">
+          <label>u = <select id="u"></select></label>
+          <label>v = <select id="v"></select></label>
+        </div>
+        <p class="hint" id="compare" style="margin-bottom: 0"></p>
+      </div>
+      <div class="panel">
+        <h2>Mã giả</h2>
+        <div class="code" id="code"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/graph.js"></script>
+  <script src="../assets/player.js"></script>
+  <script src="../assets/ui.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>

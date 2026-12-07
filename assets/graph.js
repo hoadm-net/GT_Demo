@@ -62,6 +62,7 @@ class GraphView {
     this.graph = null;
     this.pos = new Map();
     this.state = {};
+    this.bend = () => 0;   // độ cong của từng cạnh, xem treeLayout
     svg.classList.add('graph');
     svg.setAttribute('viewBox', `0 0 ${GraphView.W} ${GraphView.H}`);
 
@@ -122,7 +123,7 @@ class GraphView {
     const nx = -(y2 - y1) / len, ny = (x2 - x1) / len;
     // Hai cung ngược chiều nhau thì uốn cong để không đè lên nhau
     const twoWay = this.graph.directed && this.graph.edges.some(o => o.from === e.to && o.to === e.from);
-    const bend = twoWay ? 45 : 0;
+    const bend = twoWay ? 45 : this.bend(e);
     const cx = (x1 + x2) / 2 + nx * bend, cy = (y1 + y2) / 2 + ny * bend;
 
     const toward = (x, y, d) => {
@@ -141,7 +142,7 @@ class GraphView {
       this.add(g, 'polygon', { points: `${tx},${ty} ${ex + px},${ey + py} ${ex - px},${ey - py}` });
     }
     if (e.weight !== null) {
-      const off = bend / 2 + (twoWay ? 0 : 12);
+      const off = bend / 2 + (twoWay ? 0 : bend < 0 ? -12 : 12);
       this.add(g, 'text', { x: (x1 + x2) / 2 + nx * off, y: (y1 + y2) / 2 + ny * off }, e.weight);
     }
   }
@@ -165,4 +166,62 @@ class GraphView {
     parent.appendChild(el);
     return el;
   }
+}
+
+// Vị trí để vẽ rừng DFS: gốc ở trên cùng, các con xếp từ trái sang phải theo thứ tự thăm.
+// order: các đỉnh theo thứ tự thăm; parent: Map đỉnh -> đỉnh cha hoặc null.
+// Trả về { pos, bend }: gán bend cho GraphView để cạnh ngoài cây uốn cong, không đè lên đỉnh khác.
+function treeLayout(order, parent) {
+  const children = new Map(order.map(v => [v, []]));
+  const depth = new Map();
+  const roots = [];
+  for (const v of order) {
+    const p = parent.get(v);
+    depth.set(v, p === null ? 0 : depth.get(p) + 1);
+    (p === null ? roots : children.get(p)).push(v);
+  }
+  const leaves = order.filter(v => children.get(v).length === 0).length;
+  const gap = Math.min(95, (GraphView.H - 70) / Math.max(1, ...depth.values()));
+  const pos = {};
+  let leaf = 0;
+  const place = v => {
+    const kids = children.get(v);
+    kids.forEach(place);
+    const x = kids.length
+      ? (pos[kids[0]][0] + pos[kids.at(-1)][0]) / 2
+      : ((leaf++ + 0.5) * GraphView.W) / leaves;
+    pos[v] = [x, 35 + depth.get(v) * gap];
+  };
+  roots.forEach(place);
+
+  // Khoảng cách nhỏ nhất từ cạnh e, uốn cong mức b, đến các đỉnh khác
+  const clearance = (e, b) => {
+    const [x1, y1] = pos[e.from], [x2, y2] = pos[e.to];
+    const len = Math.hypot(x2 - x1, y2 - y1);
+    const cx = (x1 + x2) / 2 - ((y2 - y1) / len) * b, cy = (y1 + y2) / 2 + ((x2 - x1) / len) * b;
+    let best = Infinity;
+    for (let t = 0.05; t < 1; t += 0.05) {
+      const x = (1 - t) ** 2 * x1 + 2 * t * (1 - t) * cx + t * t * x2;
+      const y = (1 - t) ** 2 * y1 + 2 * t * (1 - t) * cy + t * t * y2;
+      if (x < 5 || x > GraphView.W - 5 || y < 5 || y > GraphView.H - 5) return 0;
+      for (const v of order) {
+        if (v !== e.from && v !== e.to) best = Math.min(best, Math.hypot(pos[v][0] - x, pos[v][1] - y));
+      }
+    }
+    return best;
+  };
+  // Chọn độ cong nhỏ nhất mà cạnh không chạm đỉnh nào; nếu không có thì chọn mức thoáng nhất
+  const chosen = new Map();
+  const bend = e => {
+    if (parent.get(e.to) === e.from || parent.get(e.from) === e.to) return 0;
+    if (!chosen.has(e)) {
+      const options = [0];
+      for (let b = 30; b <= 300; b += 30) options.push(b, -b);
+      const scores = options.map(b => clearance(e, b));
+      const ok = scores.findIndex(c => c >= GraphView.R + 6);
+      chosen.set(e, options[ok >= 0 ? ok : scores.indexOf(Math.max(...scores))]);
+    }
+    return chosen.get(e);
+  };
+  return { pos, bend };
 }

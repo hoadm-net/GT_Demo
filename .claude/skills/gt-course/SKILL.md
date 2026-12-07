@@ -37,7 +37,7 @@ Không tự thêm, bớt hay đổi thứ tự chủ đề nếu người dùng 
 ### Tuần 4 — Tìm kiếm theo chiều sâu
 - [x] 11. `11-dfs-recursive` — DFS bằng đệ quy — Demo: có
 - [x] 12. `12-dfs-stack` — DFS bằng stack — Demo: có
-- [ ] 13. `13-dfs-tree-and-properties` — Cây DFS & tính chất — Demo: có
+- [x] 13. `13-dfs-tree-and-properties` — Cây DFS & tính chất — Demo: có
 - [ ] 14. `14-dfs-edge-classification` — Các loại cung DFS — Demo: có
 
 ### Tuần 5 — Đường đi ngắn nhất: Dijkstra
@@ -80,7 +80,7 @@ Không tự thêm, bớt hay đổi thứ tự chủ đề nếu người dùng 
 ## Phần dùng chung trong `assets/`
 
 - `style.css`: giao diện; trạng thái đỉnh `current`, `waiting`, `done`; trạng thái cạnh `current`, `tree`.
-- `graph.js`: `Graph.parse(text, directed)`, `graph.adjacency()`, và `GraphView` (vẽ SVG, kéo thả đỉnh, cung có hướng, trọng số, ghi chú `note` cạnh đỉnh).
+- `graph.js`: `Graph.parse(text, directed)`, `graph.adjacency()`, và `GraphView` (vẽ SVG, kéo thả đỉnh, cung có hướng, trọng số, ghi chú `note` cạnh đỉnh), `treeLayout` (vị trí vẽ rừng DFS).
 - `player.js`: `Player` (tiến, lùi, chạy tự động, tốc độ, phím ← →).
 - `ui.js`: `$`, `el`, `renderChips`, `renderVertexTable`, `renderCode`, và `setupGraphInput` (đồ thị mẫu, tự nhập đồ thị).
 
