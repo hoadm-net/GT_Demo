@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 890 245" font-family="-apple-system, Segoe UI, Roboto, sans-serif" role="img" aria-label="Đồ thị vô hướng G1 và đồ thị có hướng G2">
+<rect width="890" height="245" fill="#fff"/>
+<path d="M40.0,68.0 Q40.0,110.0 40.0,152.0" fill="none" stroke="#868e96" stroke-width="2.5"/>
+<path d="M55.2,59.6 Q87.5,80.0 119.8,100.4" fill="none" stroke="#868e96" stroke-width="2.5"/>
+<path d="M55.2,160.4 Q87.5,140.0 119.8,119.6" fill="none" stroke="#868e96" stroke-width="2.5"/>
+<path d="M153.0,110.0 Q190.0,110.0 227.0,110.0" fill="none" stroke="#868e96" stroke-width="2.5"/>
+<path d="M260.2,100.4 Q292.5,80.0 324.8,59.6" fill="none" stroke="#868e96" stroke-width="2.5"/>
+<path d="M260.2,119.6 Q292.5,140.0 324.8,160.4" fill="none" stroke="#868e96" stroke-width="2.5"/>
+<path d="M340.0,68.0 Q340.0,110.0 340.0,152.0" fill="none" stroke="#868e96" stroke-width="2.5"/>
+<path d="M430.0,68.0 Q430.0,110.0 430.0,152.0" fill="none" stroke="#868e96" stroke-width="2.5"/>
+<path d="M540.0,68.0 Q540.0,110.0 540.0,141.0" fill="none" stroke="#868e96" stroke-width="2.5"/><polygon points="540.0,150.0 534.5,141.0 545.5,141.0" fill="#868e96"/>
+<path d="M555.4,160.7 Q590.0,140.0 615.1,124.9" fill="none" stroke="#868e96" stroke-width="2.5"/><polygon points="622.9,120.3 618.0,129.6 612.3,120.2" fill="#868e96"/>
+<path d="M624.6,100.7 Q590.0,80.0 564.9,64.9" fill="none" stroke="#868e96" stroke-width="2.5"/><polygon points="557.1,60.3 567.7,60.2 562.0,69.6" fill="#868e96"/>
+<path d="M658.0,110.0 Q690.0,110.0 711.0,110.0" fill="none" stroke="#868e96" stroke-width="2.5"/><polygon points="720.0,110.0 711.0,115.5 711.0,104.5" fill="#868e96"/>
+<path d="M756.0,118.2 Q795.0,138.0 824.2,123.2" fill="none" stroke="#868e96" stroke-width="2.5"/><polygon points="832.2,119.1 826.7,128.1 821.7,118.3" fill="#868e96"/>
+<path d="M834.0,101.8 Q795.0,82.0 765.8,96.8" fill="none" stroke="#868e96" stroke-width="2.5"/><polygon points="757.8,100.9 763.3,91.9 768.3,101.7" fill="#868e96"/>
+<circle cx="40" cy="50" r="18" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="40" y="55" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2430">1</text>
+<circle cx="40" cy="170" r="18" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="40" y="175" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2430">2</text>
+<circle cx="135" cy="110" r="18" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="135" y="115" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2430">3</text>
+<circle cx="245" cy="110" r="18" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="245" y="115" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2430">4</text>
+<circle cx="340" cy="50" r="18" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="340" y="55" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2430">5</text>
+<circle cx="340" cy="170" r="18" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="340" y="175" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2430">6</text>
+<circle cx="430" cy="50" r="18" fill="#d3f9d8" stroke="#2f9e44" stroke-width="2"/><text x="430" y="55" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2430">7</text>
+<circle cx="430" cy="170" r="18" fill="#d3f9d8" stroke="#2f9e44" stroke-width="2"/><text x="430" y="175" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2430">8</text>
+<circle cx="540" cy="50" r="18" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="540" y="55" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2430">A</text>
+<circle cx="540" cy="170" r="18" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="540" y="175" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2430">B</text>
+<circle cx="640" cy="110" r="18" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="640" y="115" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2430">C</text>
+<circle cx="740" cy="110" r="18" fill="#d3f9d8" stroke="#2f9e44" stroke-width="2"/><text x="740" y="115" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2430">D</text>
+<circle cx="850" cy="110" r="18" fill="#d3f9d8" stroke="#2f9e44" stroke-width="2"/><text x="850" y="115" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2430">E</text>
+<text x="235" y="225" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2430">G₁: vô hướng, 2 thành phần liên thông</text>
+<text x="695" y="225" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2430">G₂: có hướng, 2 thành phần liên thông mạnh</text>
+<path d="M485,20 V235" stroke="#e2e4ea" stroke-width="2"/>
+</svg>

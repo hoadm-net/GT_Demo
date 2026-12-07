@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 215" font-family="-apple-system, Segoe UI, Roboto, sans-serif" role="img" aria-label="Đồ thị H và ba đồ thị con của H">
+<rect width="920" height="215" fill="#fff"/>
+<g transform="translate(0,0)">
+<path d="M40.0,58.0 Q40.0,90.0 40.0,122.0" fill="none" stroke="#868e96" stroke-width="2.5"/>
+<path d="M55.0,50.0 Q77.5,65.0 100.0,80.0" fill="none" stroke="#868e96" stroke-width="2.5"/>
+<path d="M55.0,130.0 Q77.5,115.0 100.0,100.0" fill="none" stroke="#868e96" stroke-width="2.5"/>
+<path d="M133.0,90.0 Q152.5,90.0 172.0,90.0" fill="none" stroke="#868e96" stroke-width="2.5"/>
+<circle cx="40" cy="40" r="18" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="40" y="45" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2430">1</text>
+<circle cx="40" cy="140" r="18" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="40" y="145" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2430">2</text>
+<circle cx="115" cy="90" r="18" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="115" y="95" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2430">3</text>
+<circle cx="190" cy="90" r="18" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="190" y="95" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2430">4</text>
+<text x="115" y="195" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2430">Đồ thị H</text>
+</g>
+<g transform="translate(230,0)">
+<path d="M40.0,58.0 Q40.0,90.0 40.0,122.0" fill="none" stroke="#868e96" stroke-width="2.5"/>
+<path d="M55.0,130.0 Q77.5,115.0 100.0,100.0" fill="none" stroke="#868e96" stroke-width="2.5"/>
+<circle cx="40" cy="40" r="18" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="40" y="45" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2430">1</text>
+<circle cx="40" cy="140" r="18" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="40" y="145" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2430">2</text>
+<circle cx="115" cy="90" r="18" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="115" y="95" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2430">3</text>
+<text x="115" y="195" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2430">Đồ thị con</text>
+</g>
+<g transform="translate(460,0)">
+<path d="M40.0,58.0 Q40.0,90.0 40.0,122.0" fill="none" stroke="#868e96" stroke-width="2.5"/>
+<path d="M55.0,50.0 Q77.5,65.0 100.0,80.0" fill="none" stroke="#868e96" stroke-width="2.5"/>
+<path d="M55.0,130.0 Q77.5,115.0 100.0,100.0" fill="none" stroke="#868e96" stroke-width="2.5"/>
+<circle cx="40" cy="40" r="18" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="40" y="45" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2430">1</text>
+<circle cx="40" cy="140" r="18" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="40" y="145" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2430">2</text>
+<circle cx="115" cy="90" r="18" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="115" y="95" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2430">3</text>
+<text x="115" y="195" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2430">Đồ thị con cảm sinh</text>
+</g>
+<g transform="translate(690,0)">
+<path d="M40.0,58.0 Q40.0,90.0 40.0,122.0" fill="none" stroke="#868e96" stroke-width="2.5"/>
+<path d="M55.0,130.0 Q77.5,115.0 100.0,100.0" fill="none" stroke="#868e96" stroke-width="2.5"/>
+<path d="M133.0,90.0 Q152.5,90.0 172.0,90.0" fill="none" stroke="#868e96" stroke-width="2.5"/>
+<circle cx="40" cy="40" r="18" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="40" y="45" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2430">1</text>
+<circle cx="40" cy="140" r="18" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="40" y="145" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2430">2</text>
+<circle cx="115" cy="90" r="18" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="115" y="95" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2430">3</text>
+<circle cx="190" cy="90" r="18" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="190" y="95" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2430">4</text>
+<text x="115" y="195" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2430">Đồ thị con khung</text>
+</g>
+</svg>
