@@ -137,3 +137,4 @@ td.current { background: var(--current-bg); font-weight: 700; }
 .frames .frame { display: flex; justify-content: space-between; gap: 12px; padding: 5px 10px; border: 2px solid var(--waiting); background: var(--waiting-bg); border-radius: 6px; font-size: 0.85rem; }
 .frames .frame:first-child { border-color: var(--current); background: var(--current-bg); }
 .frames .frame b { font-family: ui-monospace, Menlo, Consolas, monospace; }
+.frames .frame.stale { opacity: 0.5; border-style: dashed; }

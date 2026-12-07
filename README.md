@@ -22,7 +22,7 @@ Tài liệu và demo tương tác cho môn Thuật toán đồ thị (Graph Algo
 
 ## Tuần 4 — Tìm kiếm theo chiều sâu
 - 11. [DFS bằng đệ quy](./11-dfs-recursive/) — [demo](./11-dfs-recursive/demo.html)
-- 12. DFS bằng stack *(chưa soạn)*
+- 12. [DFS bằng stack](./12-dfs-stack/) — [demo](./12-dfs-stack/demo.html)
 - 13. Cây DFS & tính chất *(chưa soạn)*
 - 14. Các loại cung DFS *(chưa soạn)*
 

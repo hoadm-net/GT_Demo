@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo DFS bằng stack</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <h1>Tìm kiếm theo chiều sâu (DFS) bằng stack</h1>
+  <p class="subtitle">Thay ngăn xếp lời gọi của đệ quy bằng một ngăn xếp do ta tự quản lý.</p>
+
+  <div class="panel controls">
+    <label>Đồ thị mẫu <select id="preset"></select></label>
+    <label>Đỉnh bắt đầu <select id="source"></select></label>
+    <label>Cách làm
+      <select id="variant">
+        <option value="same">Đưa vào giảm dần (cùng thứ tự với đệ quy)</option>
+        <option value="ascending">Đưa vào tăng dần</option>
+        <option value="wrong">Cách sai: đánh dấu khi đưa vào ngăn xếp</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="layout">
+    <div>
+      <div class="panel">
+        <div id="player"></div>
+        <div class="status" id="status" aria-live="polite"></div>
+        <svg id="graph"></svg>
+        <div class="legend">
+          <span>Chưa đến</span>
+          <span class="waiting">Trong ngăn xếp, chưa thăm</span>
+          <span class="current">Vừa lấy ra</span>
+          <span class="done">Đã thăm</span>
+          <span class="tree">Cạnh (parent[v], v)</span>
+        </div>
+      </div>
+      <details class="panel" id="graph-input"></details>
+    </div>
+
+    <div>
+      <div class="panel">
+        <h2>Thứ tự thăm</h2>
+        <div class="chips" id="order"></div>
+        <h2>Mảng visited và parent</h2>
+        <div class="table-scroll"><table id="table"></table></div>
+      </div>
+      <div class="panel">
+        <h2>Mã giả</h2>
+        <div class="code" id="code"></div>
+      </div>
+      <div class="panel">
+        <h2>Ngăn xếp S (đỉnh ngăn xếp ở trên cùng)</h2>
+        <div class="frames" id="stack" style="margin-bottom: 0"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/graph.js"></script>
+  <script src="../assets/player.js"></script>
+  <script src="../assets/ui.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>

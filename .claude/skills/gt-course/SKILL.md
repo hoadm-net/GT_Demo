@@ -36,7 +36,7 @@ Không tự thêm, bớt hay đổi thứ tự chủ đề nếu người dùng 
 
 ### Tuần 4 — Tìm kiếm theo chiều sâu
 - [x] 11. `11-dfs-recursive` — DFS bằng đệ quy — Demo: có
-- [ ] 12. `12-dfs-stack` — DFS bằng stack — Demo: có
+- [x] 12. `12-dfs-stack` — DFS bằng stack — Demo: có
 - [ ] 13. `13-dfs-tree-and-properties` — Cây DFS & tính chất — Demo: có
 - [ ] 14. `14-dfs-edge-classification` — Các loại cung DFS — Demo: có
 
