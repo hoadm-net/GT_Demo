@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo Ma trận kề & ma trận trọng số</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <h1>Ma trận kề &amp; ma trận trọng số</h1>
+  <p class="subtitle">Dựng ma trận từ từng cạnh, rồi bấm vào một ô hoặc tên dòng để tra cứu. Kéo các đỉnh để sắp xếp lại hình vẽ.</p>
+
+  <div class="panel controls">
+    <label>Đồ thị mẫu <select id="preset"></select></label>
+    <label>Loại ma trận
+      <select id="kind">
+        <option value="adjacency">Ma trận kề</option>
+        <option value="weight">Ma trận trọng số</option>
+      </select>
+    </label>
+    <span class="hint" id="kind-hint">Đồ thị này không có trọng số trên mọi cạnh, nên chỉ dựng được ma trận kề.</span>
+  </div>
+
+  <div class="layout">
+    <div>
+      <div class="panel">
+        <div id="player"></div>
+        <div class="status" id="status" aria-live="polite"></div>
+        <svg id="graph"></svg>
+        <div class="legend">
+          <span class="current">Đang xét</span>
+          <span class="tree">Cạnh đã ghi vào ma trận</span>
+          <span class="waiting">Đỉnh kề tìm được khi tra cứu dòng</span>
+        </div>
+      </div>
+      <details class="panel" id="graph-input"></details>
+    </div>
+
+    <div>
+      <div class="panel">
+        <h2 id="matrix-title"></h2>
+        <div class="table-scroll"><table class="matrix" id="matrix"></table></div>
+        <p class="hint">Bấm một ô để hỏi "có cạnh từ u đến v không?". Bấm tên dòng để tìm các đỉnh kề với u.</p>
+      </div>
+      <div class="panel">
+        <h2>Mã giả</h2>
+        <div class="code" id="code"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/graph.js"></script>
+  <script src="../assets/player.js"></script>
+  <script src="../assets/ui.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>

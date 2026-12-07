@@ -11,7 +11,7 @@ Tài liệu và demo tương tác cho môn Thuật toán đồ thị (Graph Algo
 - 04. [Một số dạng đồ thị đặc biệt](./04-special-graphs/) — [demo](./04-special-graphs/demo.html)
 
 ## Tuần 2 — Biểu diễn đồ thị trên máy tính
-- 05. Ma trận kề & ma trận trọng số *(chưa soạn)*
+- 05. [Ma trận kề & ma trận trọng số](./05-adjacency-matrix/) — [demo](./05-adjacency-matrix/demo.html)
 - 06. Danh sách kề *(chưa soạn)*
 - 07. Danh sách cạnh *(chưa soạn)*
 

@@ -25,7 +25,7 @@ Không tự thêm, bớt hay đổi thứ tự chủ đề nếu người dùng 
 - [x] 04. `04-special-graphs` — Một số dạng đồ thị đặc biệt — Demo: có
 
 ### Tuần 2 — Biểu diễn đồ thị trên máy tính
-- [ ] 05. `05-adjacency-matrix` — Ma trận kề & ma trận trọng số — Demo: có
+- [x] 05. `05-adjacency-matrix` — Ma trận kề & ma trận trọng số — Demo: có
 - [ ] 06. `06-adjacency-list` — Danh sách kề — Demo: có
 - [ ] 07. `07-edge-list` — Danh sách cạnh — Demo: có
 
