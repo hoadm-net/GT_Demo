@@ -27,7 +27,7 @@ Tài liệu và demo tương tác cho môn Thuật toán đồ thị (Graph Algo
 - 14. [Các loại cung DFS](./14-dfs-edge-classification/) — [demo](./14-dfs-edge-classification/demo.html)
 
 ## Tuần 5 — Đường đi ngắn nhất: Dijkstra
-- 15. Đồ thị có trọng số & bài toán đường đi ngắn nhất *(chưa soạn)*
+- 15. [Đồ thị có trọng số & bài toán đường đi ngắn nhất](./15-shortest-path-problem/)
 - 16. Thuật toán Dijkstra *(chưa soạn)*
 
 ## Tuần 6 — Đường đi ngắn nhất: Bellman–Ford, Floyd–Warshall

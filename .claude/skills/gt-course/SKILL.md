@@ -41,7 +41,7 @@ Không tự thêm, bớt hay đổi thứ tự chủ đề nếu người dùng 
 - [x] 14. `14-dfs-edge-classification` — Các loại cung DFS — Demo: có
 
 ### Tuần 5 — Đường đi ngắn nhất: Dijkstra
-- [ ] 15. `15-shortest-path-problem` — Đồ thị có trọng số & bài toán đường đi ngắn nhất — Demo: không
+- [x] 15. `15-shortest-path-problem` — Đồ thị có trọng số & bài toán đường đi ngắn nhất — Demo: không
 - [ ] 16. `16-dijkstra` — Thuật toán Dijkstra — Demo: có
 
 ### Tuần 6 — Đường đi ngắn nhất: Bellman–Ford, Floyd–Warshall
