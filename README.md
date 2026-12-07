@@ -1,0 +1,63 @@
+# Thuật toán đồ thị
+
+Tài liệu và demo tương tác cho môn Thuật toán đồ thị (Graph Algorithms), gồm 30 chủ đề theo đề cương. Mỗi chủ đề là một folder có `README.md` giải thích lý thuyết và, nếu cần trực quan hóa, một `demo.html`.
+
+**Cách dùng:** tải cả repo về rồi mở `demo.html` bằng trình duyệt. Không cần cài đặt hay chạy server, nhưng phải giữ nguyên folder `assets/` vì các demo dùng chung phần vẽ đồ thị và điều khiển trong đó.
+
+## Tuần 1 — Khái niệm về đồ thị
+- 01. Định nghĩa & phân loại đồ thị *(chưa soạn)*
+- 02. Các thuật ngữ trên đồ thị *(chưa soạn)*
+- 03. Bậc của đỉnh & định lý bắt tay *(chưa soạn)*
+- 04. Một số dạng đồ thị đặc biệt *(chưa soạn)*
+
+## Tuần 2 — Biểu diễn đồ thị trên máy tính
+- 05. Ma trận kề & ma trận trọng số *(chưa soạn)*
+- 06. Danh sách kề *(chưa soạn)*
+- 07. Danh sách cạnh *(chưa soạn)*
+
+## Tuần 3 — Tìm kiếm theo chiều rộng
+- 08. [Thuật toán BFS](./08-breadth-first-search/) — [demo](./08-breadth-first-search/demo.html)
+- 09. Cây BFS & đường đi ít cạnh nhất *(chưa soạn)*
+- 10. Ứng dụng BFS: thành phần liên thông, đồ thị hai phía, mê cung *(chưa soạn)*
+
+## Tuần 4 — Tìm kiếm theo chiều sâu
+- 11. DFS bằng đệ quy *(chưa soạn)*
+- 12. DFS bằng stack *(chưa soạn)*
+- 13. Cây DFS & tính chất *(chưa soạn)*
+- 14. Các loại cung DFS *(chưa soạn)*
+
+## Tuần 5 — Đường đi ngắn nhất: Dijkstra
+- 15. Đồ thị có trọng số & bài toán đường đi ngắn nhất *(chưa soạn)*
+- 16. Thuật toán Dijkstra *(chưa soạn)*
+
+## Tuần 6 — Đường đi ngắn nhất: Bellman–Ford, Floyd–Warshall
+- 17. Vấn đề của Dijkstra với trọng số âm *(chưa soạn)*
+- 18. Thuật toán Bellman–Ford *(chưa soạn)*
+- 19. Thuật toán Floyd–Warshall *(chưa soạn)*
+
+## Tuần 7 — Cây khung
+- 20. Cây khung & thuật toán tìm cây khung *(chưa soạn)*
+- 21. Cây khung nhỏ nhất: định nghĩa *(chưa soạn)*
+
+## Tuần 8 — Cây khung nhỏ nhất
+- 22. Thuật toán Kruskal *(chưa soạn)*
+- 23. Thuật toán Prim *(chưa soạn)*
+
+## Tuần 9 — Đồ thị Euler
+- 24. Đồ thị Euler: định nghĩa & định lý *(chưa soạn)*
+- 25. Thuật toán tìm chu trình, đường đi Euler *(chưa soạn)*
+
+## Tuần 10 — Đồ thị Hamilton
+- 26. Đồ thị Hamilton: định nghĩa & định lý *(chưa soạn)*
+- 27. Tìm chu trình Hamilton bằng quay lui *(chưa soạn)*
+
+## Tuần 11 — Luồng cực đại trong mạng
+- 28. Mạng, luồng & bài toán luồng cực đại *(chưa soạn)*
+- 29. Lát cắt nhỏ nhất *(chưa soạn)*
+- 30. Thuật toán Ford–Fulkerson *(chưa soạn)*
+
+Tuần 12 dành cho ôn tập.
+
+---
+
+Tiến độ soạn nội dung được theo dõi trong skill [`gt-course`](./.claude/skills/gt-course/SKILL.md).

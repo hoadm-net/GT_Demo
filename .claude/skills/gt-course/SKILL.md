@@ -1,0 +1,87 @@
+---
+name: gt-course
+description: Tiếp tục xây dựng tài liệu và demo môn Thuật toán đồ thị trong repo này — đọc checklist, làm đúng 1 chủ đề rồi dừng chờ review. Dùng khi người dùng nói "làm tiếp", "chủ đề tiếp theo", hoặc nêu tên một chủ đề trong checklist.
+---
+
+# Graph Algorithms Course Builder
+
+## Quy trình
+
+1. Mỗi lượt làm đúng 1 chủ đề: chủ đề người dùng nêu, nếu không nêu thì dòng `[ ]` đầu tiên trong checklist.
+2. Tạo `README.md`, và `demo.html` + `demo.js` nếu checklist ghi có demo. Lấy `08-breadth-first-search` làm mẫu.
+3. Mở thử demo trong trình duyệt, đối chiếu kết quả với ví dụ trong README.
+4. Đổi `[ ]` thành `[x]` và thêm link vào `README.md` gốc.
+5. Dừng lại, tóm tắt ngắn gọn và chờ người dùng review.
+
+Không tự thêm, bớt hay đổi thứ tự chủ đề nếu người dùng không yêu cầu.
+
+## Checklist (30 chủ đề)
+
+### Tuần 1 — Khái niệm về đồ thị
+- [ ] 01. `01-graph-definition-and-types` — Định nghĩa & phân loại đồ thị — Demo: không
+- [ ] 02. `02-graph-terminology` — Các thuật ngữ trên đồ thị — Demo: không
+- [ ] 03. `03-vertex-degree` — Bậc của đỉnh & định lý bắt tay — Demo: có
+- [ ] 04. `04-special-graphs` — Một số dạng đồ thị đặc biệt — Demo: có
+
+### Tuần 2 — Biểu diễn đồ thị trên máy tính
+- [ ] 05. `05-adjacency-matrix` — Ma trận kề & ma trận trọng số — Demo: có
+- [ ] 06. `06-adjacency-list` — Danh sách kề — Demo: có
+- [ ] 07. `07-edge-list` — Danh sách cạnh — Demo: có
+
+### Tuần 3 — Tìm kiếm theo chiều rộng
+- [x] 08. `08-breadth-first-search` — Thuật toán BFS — Demo: có
+- [ ] 09. `09-bfs-tree-and-shortest-path` — Cây BFS & đường đi ít cạnh nhất — Demo: có
+- [ ] 10. `10-bfs-applications` — Ứng dụng BFS: thành phần liên thông, đồ thị hai phía, mê cung — Demo: có
+
+### Tuần 4 — Tìm kiếm theo chiều sâu
+- [ ] 11. `11-dfs-recursive` — DFS bằng đệ quy — Demo: có
+- [ ] 12. `12-dfs-stack` — DFS bằng stack — Demo: có
+- [ ] 13. `13-dfs-tree-and-properties` — Cây DFS & tính chất — Demo: có
+- [ ] 14. `14-dfs-edge-classification` — Các loại cung DFS — Demo: có
+
+### Tuần 5 — Đường đi ngắn nhất: Dijkstra
+- [ ] 15. `15-shortest-path-problem` — Đồ thị có trọng số & bài toán đường đi ngắn nhất — Demo: không
+- [ ] 16. `16-dijkstra` — Thuật toán Dijkstra — Demo: có
+
+### Tuần 6 — Đường đi ngắn nhất: Bellman–Ford, Floyd–Warshall
+- [ ] 17. `17-dijkstra-negative-weights` — Vấn đề của Dijkstra với trọng số âm — Demo: có
+- [ ] 18. `18-bellman-ford` — Thuật toán Bellman–Ford — Demo: có
+- [ ] 19. `19-floyd-warshall` — Thuật toán Floyd–Warshall — Demo: có
+
+### Tuần 7 — Cây khung
+- [ ] 20. `20-spanning-tree` — Cây khung & thuật toán tìm cây khung — Demo: có
+- [ ] 21. `21-minimum-spanning-tree` — Cây khung nhỏ nhất: định nghĩa — Demo: không
+
+### Tuần 8 — Cây khung nhỏ nhất
+- [ ] 22. `22-kruskal` — Thuật toán Kruskal — Demo: có
+- [ ] 23. `23-prim` — Thuật toán Prim — Demo: có
+
+### Tuần 9 — Đồ thị Euler
+- [ ] 24. `24-euler-graph-fundamentals` — Đồ thị Euler: định nghĩa & định lý — Demo: không
+- [ ] 25. `25-euler-circuit-algorithm` — Thuật toán tìm chu trình, đường đi Euler — Demo: có
+
+### Tuần 10 — Đồ thị Hamilton
+- [ ] 26. `26-hamilton-graph-fundamentals` — Đồ thị Hamilton: định nghĩa & định lý — Demo: không
+- [ ] 27. `27-hamilton-backtracking` — Tìm chu trình Hamilton bằng quay lui — Demo: có
+
+### Tuần 11 — Luồng cực đại trong mạng
+- [ ] 28. `28-flow-network-fundamentals` — Mạng, luồng & bài toán luồng cực đại — Demo: không
+- [ ] 29. `29-minimum-cut` — Lát cắt nhỏ nhất — Demo: có
+- [ ] 30. `30-ford-fulkerson` — Thuật toán Ford–Fulkerson — Demo: có
+
+## Quy ước
+
+- Tên folder: tiếng Anh, kebab-case, số thứ tự 2 chữ số. Nội dung và giao diện: tiếng Việt.
+- `README.md` gồm các mục: Khái niệm, Giải thích chi tiết, Độ phức tạp (nếu có), Ví dụ (mã C# khi có cài đặt), Demo (nếu có).
+- Demo dùng HTML/CSS/JS thuần, không framework, không CDN, không ES module, để mở được qua `file://`.
+- Xét các đỉnh kề theo nhãn tăng dần, để kết quả của demo khớp với bài giải tay.
+
+## Phần dùng chung trong `assets/`
+
+- `style.css`: giao diện; trạng thái đỉnh `current`, `waiting`, `done`; trạng thái cạnh `current`, `tree`.
+- `graph.js`: `Graph.parse(text, directed)`, `graph.adjacency()`, và `GraphView` (vẽ SVG, kéo thả đỉnh, cung có hướng, trọng số).
+- `player.js`: `Player` (tiến, lùi, chạy tự động, tốc độ, phím ← →).
+
+Trong `demo.js`, thuật toán là một hàm thuần trả về mảng các bước. Mỗi bước là bản sao đầy đủ của trạng thái, kèm `line` (dòng mã giả) và `text` (lời giải thích). Hàm `render(step, last)` chỉ vẽ lại theo bước đó.
+
+Khi sửa `assets/`, kiểm tra lại các demo đã có.

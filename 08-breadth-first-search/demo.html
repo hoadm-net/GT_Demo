@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo BFS – Tìm kiếm theo chiều rộng</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <h1>Tìm kiếm theo chiều rộng (BFS)</h1>
+  <p class="subtitle">Từ đỉnh nguồn, BFS thăm các đỉnh theo từng lớp từ gần đến xa nhờ hàng đợi. Kéo các đỉnh để sắp xếp lại hình vẽ.</p>
+
+  <div class="panel controls">
+    <label>Đồ thị mẫu <select id="preset"></select></label>
+    <label>Đỉnh nguồn <select id="source"></select></label>
+  </div>
+
+  <div class="layout">
+    <div>
+      <div class="panel">
+        <div id="player"></div>
+        <div class="status" id="status" aria-live="polite"></div>
+        <svg id="graph"></svg>
+        <div class="legend">
+          <span>Chưa thăm</span>
+          <span class="waiting">Trong hàng đợi</span>
+          <span class="current">Đang xét</span>
+          <span class="done">Đã xử lý xong</span>
+          <span class="tree">Cạnh của cây BFS</span>
+        </div>
+      </div>
+      <details class="panel">
+        <summary>Tự nhập đồ thị</summary>
+        <p class="hint">Mỗi dòng một cạnh: <code>u v</code>. Dòng chỉ có một nhãn là đỉnh cô lập.</p>
+        <textarea id="edges" spellcheck="false" aria-label="Danh sách cạnh"></textarea>
+        <div class="controls">
+          <label><input type="checkbox" id="directed"> Có hướng</label>
+          <button class="primary" id="apply">Dựng đồ thị</button>
+        </div>
+        <p class="error" id="error" role="alert"></p>
+      </details>
+    </div>
+
+    <div>
+      <div class="panel">
+        <h2>Hàng đợi Q (đầu hàng ở bên trái)</h2>
+        <div class="chips" id="queue"></div>
+        <h2>Thứ tự thăm</h2>
+        <div class="chips" id="order"></div>
+        <h2>Mảng visited và parent</h2>
+        <div class="table-scroll"><table id="table"></table></div>
+      </div>
+      <div class="panel">
+        <h2>Mã giả</h2>
+        <div class="code" id="code"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/graph.js"></script>
+  <script src="../assets/player.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>
