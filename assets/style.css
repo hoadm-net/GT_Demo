@@ -100,6 +100,12 @@ td.current { background: var(--current-bg); font-weight: 700; }
 .adj-row .head { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88rem; font-weight: 700; min-width: 64px; }
 .adj-row .chips { margin: 0; }
 
+/* Danh sách cạnh */
+.edge-table td { min-width: 48px; }
+.edge-table tr.seen td { color: #adb5bd; }
+.edge-table tr.hit td { background: var(--done-bg); font-weight: 700; }
+.edge-table tr.current td { background: var(--current-bg); font-weight: 700; }
+
 /* Ma trận */
 .matrix th, .matrix td { min-width: 38px; height: 34px; }
 .matrix td { cursor: pointer; }
