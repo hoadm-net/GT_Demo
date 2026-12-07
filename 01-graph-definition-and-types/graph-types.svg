@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 440" font-family="-apple-system, Segoe UI, Roboto, sans-serif" role="img" aria-label="Sáu loại đồ thị trên cùng tập đỉnh A, B, C, D">
+<rect width="750" height="440" fill="#fff"/>
+<g transform="translate(0,0)">
+<path d="M77.0,50.0 Q125.0,50.0 173.0,50.0" fill="none" stroke="#868e96" stroke-width="2.5"/>
+<path d="M60.0,67.0 Q60.0,100.0 60.0,133.0" fill="none" stroke="#868e96" stroke-width="2.5"/>
+<path d="M176.5,60.4 Q125.0,100.0 73.5,139.6" fill="none" stroke="#868e96" stroke-width="2.5"/>
+<path d="M77.0,150.0 Q125.0,150.0 173.0,150.0" fill="none" stroke="#868e96" stroke-width="2.5"/>
+<circle cx="60" cy="50" r="17" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="60" y="55" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2430">A</text>
+<circle cx="190" cy="50" r="17" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="190" y="55" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2430">B</text>
+<circle cx="60" cy="150" r="17" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="60" y="155" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2430">C</text>
+<circle cx="190" cy="150" r="17" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="190" y="155" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2430">D</text>
+<text x="125" y="202" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2430">Đơn đồ thị vô hướng</text></g>
+<g transform="translate(250,0)">
+<path d="M75.2,57.7 Q125.0,83.0 174.8,57.7" fill="none" stroke="#f08c00" stroke-width="2.5"/>
+<path d="M75.2,42.3 Q125.0,17.0 174.8,42.3" fill="none" stroke="#f08c00" stroke-width="2.5"/>
+<path d="M60.0,67.0 Q60.0,100.0 60.0,133.0" fill="none" stroke="#868e96" stroke-width="2.5"/>
+<path d="M176.5,60.4 Q125.0,100.0 73.5,139.6" fill="none" stroke="#868e96" stroke-width="2.5"/>
+<path d="M77.0,150.0 Q125.0,150.0 173.0,150.0" fill="none" stroke="#868e96" stroke-width="2.5"/>
+<circle cx="60" cy="50" r="17" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="60" y="55" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2430">A</text>
+<circle cx="190" cy="50" r="17" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="190" y="55" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2430">B</text>
+<circle cx="60" cy="150" r="17" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="60" y="155" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2430">C</text>
+<circle cx="190" cy="150" r="17" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="190" y="155" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2430">D</text>
+<text x="125" y="202" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2430">Đa đồ thị vô hướng</text></g>
+<g transform="translate(500,0)">
+<path d="M75.2,57.7 Q125.0,83.0 174.8,57.7" fill="none" stroke="#f08c00" stroke-width="2.5"/>
+<path d="M75.2,42.3 Q125.0,17.0 174.8,42.3" fill="none" stroke="#f08c00" stroke-width="2.5"/>
+<path d="M60.0,67.0 Q60.0,100.0 60.0,133.0" fill="none" stroke="#868e96" stroke-width="2.5"/>
+<path d="M176.5,60.4 Q125.0,100.0 73.5,139.6" fill="none" stroke="#868e96" stroke-width="2.5"/>
+<path d="M77.0,150.0 Q125.0,150.0 173.0,150.0" fill="none" stroke="#868e96" stroke-width="2.5"/>
+<path d="M201,137 C240,105 240,195 201,163" fill="none" stroke="#f08c00" stroke-width="2.5"/>
+<circle cx="60" cy="50" r="17" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="60" y="55" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2430">A</text>
+<circle cx="190" cy="50" r="17" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="190" y="55" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2430">B</text>
+<circle cx="60" cy="150" r="17" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="60" y="155" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2430">C</text>
+<circle cx="190" cy="150" r="17" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="190" y="155" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2430">D</text>
+<text x="125" y="202" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2430">Giả đồ thị</text></g>
+<g transform="translate(0,220)">
+<path d="M75.2,57.7 Q125.0,83.0 165.0,62.7" fill="none" stroke="#868e96" stroke-width="2.5"/>
+<polygon points="173.1,58.6 167.5,67.6 162.5,57.8" fill="#868e96"/>
+<path d="M174.8,42.3 Q125.0,17.0 85.0,37.3" fill="none" stroke="#868e96" stroke-width="2.5"/>
+<polygon points="76.9,41.4 82.5,32.4 87.5,42.2" fill="#868e96"/>
+<path d="M60.0,67.0 Q60.0,100.0 60.0,122.0" fill="none" stroke="#868e96" stroke-width="2.5"/>
+<polygon points="60.0,131.0 54.5,122.0 65.5,122.0" fill="#868e96"/>
+<path d="M73.5,139.6 Q125.0,100.0 167.8,67.1" fill="none" stroke="#868e96" stroke-width="2.5"/>
+<polygon points="174.9,61.6 171.2,71.4 164.5,62.7" fill="#868e96"/>
+<path d="M77.0,150.0 Q125.0,150.0 162.0,150.0" fill="none" stroke="#868e96" stroke-width="2.5"/>
+<polygon points="171.0,150.0 162.0,155.5 162.0,144.5" fill="#868e96"/>
+<circle cx="60" cy="50" r="17" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="60" y="55" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2430">A</text>
+<circle cx="190" cy="50" r="17" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="190" y="55" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2430">B</text>
+<circle cx="60" cy="150" r="17" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="60" y="155" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2430">C</text>
+<circle cx="190" cy="150" r="17" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="190" y="155" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2430">D</text>
+<text x="125" y="202" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2430">Đơn đồ thị có hướng</text></g>
+<g transform="translate(250,220)">
+<path d="M75.2,57.7 Q125.0,83.0 165.0,62.7" fill="none" stroke="#f08c00" stroke-width="2.5"/>
+<polygon points="173.1,58.6 167.5,67.6 162.5,57.8" fill="#f08c00"/>
+<path d="M75.2,42.3 Q125.0,17.0 165.0,37.3" fill="none" stroke="#f08c00" stroke-width="2.5"/>
+<polygon points="173.1,41.4 162.5,42.2 167.5,32.4" fill="#f08c00"/>
+<path d="M60.0,67.0 Q60.0,100.0 60.0,122.0" fill="none" stroke="#868e96" stroke-width="2.5"/>
+<polygon points="60.0,131.0 54.5,122.0 65.5,122.0" fill="#868e96"/>
+<path d="M73.5,139.6 Q125.0,100.0 167.8,67.1" fill="none" stroke="#868e96" stroke-width="2.5"/>
+<polygon points="174.9,61.6 171.2,71.4 164.5,62.7" fill="#868e96"/>
+<path d="M77.0,150.0 Q125.0,150.0 162.0,150.0" fill="none" stroke="#868e96" stroke-width="2.5"/>
+<polygon points="171.0,150.0 162.0,155.5 162.0,144.5" fill="#868e96"/>
+<circle cx="60" cy="50" r="17" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="60" y="55" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2430">A</text>
+<circle cx="190" cy="50" r="17" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="190" y="55" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2430">B</text>
+<circle cx="60" cy="150" r="17" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="60" y="155" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2430">C</text>
+<circle cx="190" cy="150" r="17" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="190" y="155" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2430">D</text>
+<text x="125" y="202" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2430">Đa đồ thị có hướng</text></g>
+<g transform="translate(500,220)">
+<path d="M77.0,50.0 Q125.0,50.0 173.0,50.0" fill="none" stroke="#868e96" stroke-width="2.5"/>
+<text x="125.0" y="68.0" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2430">5</text>
+<path d="M60.0,67.0 Q60.0,100.0 60.0,133.0" fill="none" stroke="#868e96" stroke-width="2.5"/>
+<text x="47.0" y="105.0" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2430">2</text>
+<path d="M176.5,60.4 Q125.0,100.0 73.5,139.6" fill="none" stroke="#868e96" stroke-width="2.5"/>
+<text x="117.1" y="94.7" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2430">4</text>
+<path d="M77.0,150.0 Q125.0,150.0 173.0,150.0" fill="none" stroke="#868e96" stroke-width="2.5"/>
+<text x="125.0" y="168.0" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2430">7</text>
+<circle cx="60" cy="50" r="17" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="60" y="55" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2430">A</text>
+<circle cx="190" cy="50" r="17" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="190" y="55" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2430">B</text>
+<circle cx="60" cy="150" r="17" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="60" y="155" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2430">C</text>
+<circle cx="190" cy="150" r="17" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="190" y="155" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2430">D</text>
+<text x="125" y="202" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2430">Đồ thị vô hướng có trọng số</text></g>
+</svg>

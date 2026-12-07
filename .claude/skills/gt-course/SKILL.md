@@ -11,14 +11,15 @@ description: Tiếp tục xây dựng tài liệu và demo môn Thuật toán đ
 2. Tạo `README.md`, và `demo.html` + `demo.js` nếu checklist ghi có demo. Lấy `08-breadth-first-search` làm mẫu.
 3. Mở thử demo trong trình duyệt, đối chiếu kết quả với ví dụ trong README.
 4. Đổi `[ ]` thành `[x]` và thêm link vào `README.md` gốc.
-5. Dừng lại, tóm tắt ngắn gọn và chờ người dùng review.
+5. Commit và push chủ đề vừa xong lên `origin main` (người dùng đã yêu cầu push sau mỗi chủ đề).
+6. Dừng lại, tóm tắt ngắn gọn và chờ người dùng review.
 
 Không tự thêm, bớt hay đổi thứ tự chủ đề nếu người dùng không yêu cầu.
 
 ## Checklist (30 chủ đề)
 
 ### Tuần 1 — Khái niệm về đồ thị
-- [ ] 01. `01-graph-definition-and-types` — Định nghĩa & phân loại đồ thị — Demo: không
+- [x] 01. `01-graph-definition-and-types` — Định nghĩa & phân loại đồ thị — Demo: không
 - [ ] 02. `02-graph-terminology` — Các thuật ngữ trên đồ thị — Demo: không
 - [ ] 03. `03-vertex-degree` — Bậc của đỉnh & định lý bắt tay — Demo: có
 - [ ] 04. `04-special-graphs` — Một số dạng đồ thị đặc biệt — Demo: có

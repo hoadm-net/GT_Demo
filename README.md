@@ -5,7 +5,7 @@ Tài liệu và demo tương tác cho môn Thuật toán đồ thị (Graph Algo
 **Cách dùng:** tải cả repo về rồi mở `demo.html` bằng trình duyệt. Không cần cài đặt hay chạy server, nhưng phải giữ nguyên folder `assets/` vì các demo dùng chung phần vẽ đồ thị và điều khiển trong đó.
 
 ## Tuần 1 — Khái niệm về đồ thị
-- 01. Định nghĩa & phân loại đồ thị *(chưa soạn)*
+- 01. [Định nghĩa & phân loại đồ thị](./01-graph-definition-and-types/)
 - 02. Các thuật ngữ trên đồ thị *(chưa soạn)*
 - 03. Bậc của đỉnh & định lý bắt tay *(chưa soạn)*
 - 04. Một số dạng đồ thị đặc biệt *(chưa soạn)*
