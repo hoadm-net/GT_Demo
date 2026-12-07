@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo Một số dạng đồ thị đặc biệt</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <h1>Một số dạng đồ thị đặc biệt</h1>
+  <p class="subtitle">Chọn dạng đồ thị, thay đổi kích thước và quan sát số cạnh, bậc, tính chính quy và tính hai phía.</p>
+
+  <div class="panel controls">
+    <label>Dạng đồ thị <select id="family"></select></label>
+    <label id="m-field">m = <output id="m-value"></output> <input type="range" id="m"></label>
+    <label>n = <output id="n-value"></output> <input type="range" id="n"></label>
+    <label><input type="checkbox" id="show-sides"> Kiểm tra tính hai phía</label>
+  </div>
+
+  <div class="layout">
+    <div class="panel">
+      <div class="status" id="status" aria-live="polite"></div>
+      <svg id="graph"></svg>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div class="panel">
+      <h2 id="name"></h2>
+      <div class="table-scroll"><table id="facts"></table></div>
+    </div>
+  </div>
+
+  <script src="../assets/graph.js"></script>
+  <script src="../assets/ui.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>

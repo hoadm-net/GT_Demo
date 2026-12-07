@@ -22,7 +22,7 @@ Không tự thêm, bớt hay đổi thứ tự chủ đề nếu người dùng 
 - [x] 01. `01-graph-definition-and-types` — Định nghĩa & phân loại đồ thị — Demo: không
 - [x] 02. `02-graph-terminology` — Các thuật ngữ trên đồ thị — Demo: không
 - [x] 03. `03-vertex-degree` — Bậc của đỉnh & định lý bắt tay — Demo: có
-- [ ] 04. `04-special-graphs` — Một số dạng đồ thị đặc biệt — Demo: có
+- [x] 04. `04-special-graphs` — Một số dạng đồ thị đặc biệt — Demo: có
 
 ### Tuần 2 — Biểu diễn đồ thị trên máy tính
 - [ ] 05. `05-adjacency-matrix` — Ma trận kề & ma trận trọng số — Demo: có

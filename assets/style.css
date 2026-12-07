@@ -17,6 +17,7 @@
   --error-bg: #ffe3e3;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body {
   margin: 0;
   padding: 24px;
