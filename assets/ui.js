@@ -36,6 +36,27 @@ function renderCode(box, lines, active) {
   box.replaceChildren(...lines.map((text, i) => el('div', text, on.includes(i) ? 'active' : '')));
 }
 
+// Bảng từng vòng của Dijkstra: mỗi dòng một vòng, mỗi ô ghi "dist (parent)".
+// rounds: [{ labels: Map v -> { dist, parent }, closed: Set, pick }], pick là đỉnh được chốt ở vòng đó.
+// Dòng đang cập nhật có pick = null, kèm v (đỉnh đang xét) và changed (Set các đỉnh vừa giảm dist).
+function renderRounds(table, vertices, rounds) {
+  const row = (title, cells) => {
+    const tr = document.createElement('tr');
+    tr.append(el('th', title), ...cells);
+    return tr;
+  };
+  const cell = (r, v) => {
+    if (r.closed.has(v)) return el('td', '–', 'closed');
+    const { dist, parent } = r.labels.get(v);
+    const text = (dist === Infinity ? '∞' : dist) + (parent === null ? '' : ` (${parent})`) + (v === r.pick ? ' *' : '');
+    return el('td', text, v === r.pick ? 'picked' : v === r.v ? 'current' : r.changed?.has(v) ? 'changed' : '');
+  };
+  table.replaceChildren(
+    row('Vòng', vertices.map(v => el('th', v))),
+    ...rounds.map((r, i) => row(i + 1, vertices.map(v => cell(r, v)))),
+  );
+}
+
 // Chọn đồ thị mẫu trong <select id="preset"> hoặc tự nhập trong <details id="graph-input">.
 // presets: [{ name, directed, edges, pos }]; gọi onBuild(graph) mỗi khi có đồ thị mới.
 // weighted: true nếu demo dùng đến trọng số (chỉ đổi lời hướng dẫn nhập).

@@ -95,28 +95,6 @@ const view = new GraphView($('graph'));
 const player = new Player($('player'), render);
 let graph;
 
-function renderRounds(step, last) {
-  const cell = (v, labels, closed, pick, changed) => {
-    if (closed.has(v)) return el('td', '–', 'closed');
-    const { dist, parent } = labels.get(v);
-    const text = show(dist) + (parent === null ? '' : ` (${parent})`) + (v === pick ? ' *' : '');
-    return el('td', text, v === pick ? 'picked' : v === changed.v ? 'current' : changed.set.has(v) ? 'changed' : '');
-  };
-  const row = (title, cells) => {
-    const tr = document.createElement('tr');
-    tr.append(el('th', title), ...cells);
-    return tr;
-  };
-  const none = { v: null, set: new Set() };
-  const rows = step.rounds.map((r, i) => row(i + 1, graph.vertices.map(v => cell(v, r.labels, r.closed, r.pick, none))));
-  // Dòng đang cập nhật: nhãn sẽ dùng để chọn đỉnh ở vòng kế tiếp
-  if (!last && step.done.size < graph.vertices.length) {
-    rows.push(row(step.rounds.length + 1, graph.vertices.map(v =>
-      cell(v, step.labels, step.done, null, { v: step.v, set: step.changed }))));
-  }
-  $('rounds').replaceChildren(row('Vòng', graph.vertices.map(v => el('th', v))), ...rows);
-}
-
 function render(step, last) {
   const t = $('target').value;
   const path = last ? pathTo(step.labels, t) : [];
@@ -132,7 +110,10 @@ function render(step, last) {
     ? `${step.text} Đường đi ngắn nhất đến ${t}: ${path.join(' → ')}, trọng số ${step.labels.get(t).dist}.`
     : `${step.text} Không có đường đi đến ${t}.`;
   $('status').className = last ? 'status done' : 'status';
-  renderRounds(step, last);
+  // Dòng cuối là nhãn sẽ dùng để chọn đỉnh ở vòng kế tiếp
+  const live = { labels: step.labels, closed: step.done, pick: null, v: step.v, changed: step.changed };
+  const finished = last || step.done.size === graph.vertices.length;
+  renderRounds($('rounds'), graph.vertices, finished ? step.rounds : [...step.rounds, live]);
   renderCode($('code'), CODE, step.line);
 }
 

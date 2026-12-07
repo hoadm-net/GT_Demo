@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo Vấn đề của Dijkstra với trọng số âm</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <h1>Vấn đề của Dijkstra với trọng số âm</h1>
+  <p class="subtitle">Chạy Dijkstra trên đồ thị có cạnh âm, rồi so với khoảng cách đúng δ ở bước cuối. Con số ghi bên mỗi đỉnh là dist.</p>
+
+  <div class="panel controls">
+    <label>Đồ thị mẫu <select id="preset"></select></label>
+    <label>Cách chạy
+      <select id="mode">
+        <option value="plain">Dijkstra như chủ đề 16</option>
+        <option value="shift">Cộng hằng số cho hết âm, rồi Dijkstra</option>
+        <option value="reopen">Cho mở lại đỉnh đã chốt</option>
+      </select>
+    </label>
+    <label>Đỉnh nguồn s <select id="source"></select></label>
+  </div>
+
+  <div class="layout">
+    <div>
+      <div class="panel">
+        <div id="player"></div>
+        <div class="status" id="status" aria-live="polite"></div>
+        <svg id="graph"></svg>
+        <div class="legend">
+          <span>Chưa đến được</span>
+          <span class="waiting">Đã có dist, chưa chốt</span>
+          <span class="current">Đang xét</span>
+          <span class="done">Đã chốt</span>
+          <span class="tree">Cạnh (parent[v], v)</span>
+          <span class="back">Cạnh cho thấy đã chốt sai</span>
+        </div>
+      </div>
+      <details class="panel" id="graph-input"></details>
+    </div>
+
+    <div>
+      <div class="panel">
+        <h2>Bảng giải từng vòng</h2>
+        <div class="table-scroll" id="rounds-box" style="max-height: 260px"><table class="rounds" id="rounds"></table></div>
+        <p class="hint" style="margin-bottom: 0">Mỗi ô ghi dist (parent). Ô có dấu * là đỉnh được chốt ở vòng đó.</p>
+      </div>
+      <div class="panel" id="result-panel">
+        <h2>So với khoảng cách đúng</h2>
+        <div class="table-scroll"><table id="result"></table></div>
+        <p class="hint" style="margin-bottom: 0">Trọng số của đường đi được tính theo đồ thị gốc.</p>
+      </div>
+      <div class="panel" id="code-panel">
+        <h2>Mã giả</h2>
+        <div class="code" id="code"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/graph.js"></script>
+  <script src="../assets/player.js"></script>
+  <script src="../assets/ui.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>

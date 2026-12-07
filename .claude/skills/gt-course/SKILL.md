@@ -45,7 +45,7 @@ Không tự thêm, bớt hay đổi thứ tự chủ đề nếu người dùng 
 - [x] 16. `16-dijkstra` — Thuật toán Dijkstra — Demo: có
 
 ### Tuần 6 — Đường đi ngắn nhất: Bellman–Ford, Floyd–Warshall
-- [ ] 17. `17-dijkstra-negative-weights` — Vấn đề của Dijkstra với trọng số âm — Demo: có
+- [x] 17. `17-dijkstra-negative-weights` — Vấn đề của Dijkstra với trọng số âm — Demo: có
 - [ ] 18. `18-bellman-ford` — Thuật toán Bellman–Ford — Demo: có
 - [ ] 19. `19-floyd-warshall` — Thuật toán Floyd–Warshall — Demo: có
 
@@ -82,7 +82,7 @@ Không tự thêm, bớt hay đổi thứ tự chủ đề nếu người dùng 
 - `style.css`: giao diện; trạng thái đỉnh `current`, `waiting`, `done`; trạng thái cạnh `current`, `tree`, `back`, `forward`, `cross`.
 - `graph.js`: `Graph.parse(text, directed)`, `graph.adjacency()`, và `GraphView` (vẽ SVG, kéo thả đỉnh, cung có hướng, trọng số, ghi chú `note` cạnh đỉnh), `treeLayout` (vị trí vẽ rừng DFS).
 - `player.js`: `Player` (tiến, lùi, chạy tự động, tốc độ, phím ← →).
-- `ui.js`: `$`, `el`, `renderChips`, `renderVertexTable`, `renderCode`, và `setupGraphInput` (đồ thị mẫu, tự nhập đồ thị).
+- `ui.js`: `$`, `el`, `renderChips`, `renderVertexTable`, `renderCode`, `renderRounds` (bảng từng vòng của Dijkstra), và `setupGraphInput` (đồ thị mẫu, tự nhập đồ thị).
 
 Trong `demo.js`, thuật toán là một hàm thuần trả về mảng các bước. Mỗi bước là bản sao đầy đủ của trạng thái, kèm `line` (dòng mã giả) và `text` (lời giải thích). Hàm `render(step, last)` chỉ vẽ lại theo bước đó.
 

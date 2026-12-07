@@ -40,7 +40,7 @@ Nếu dist nhỏ nhất là ∞, các đỉnh còn lại đều không đến đ
 
 Do đó mọi đường đi từ s đến u đều có trọng số ≥ dist[u]. Trường hợp u = s là hiển nhiên.
 
-Bước 2 là chỗ duy nhất cần **trọng số không âm**. Chủ đề 17 cho thấy chuyện gì xảy ra khi có cạnh âm.
+Bước 2 là chỗ duy nhất cần **trọng số không âm**. [Chủ đề 17](../17-dijkstra-negative-weights/) cho thấy chuyện gì xảy ra khi có cạnh âm.
 
 ### So sánh với BFS
 
@@ -192,4 +192,4 @@ Mở [demo.html](./demo.html) trực tiếp bằng trình duyệt. Bảng bên p
 
 - Nếu nhiều đỉnh có cùng dist nhỏ nhất, demo chọn đỉnh có nhãn nhỏ hơn.
 - Ở bước cuối, chọn đỉnh trong ô "Xem đường đi đến" để tô đường đi ngắn nhất.
-- Demo không nhận trọng số âm. Trường hợp này được minh họa ở chủ đề 17.
+- Demo không nhận trọng số âm. Trường hợp này được minh họa ở [chủ đề 17](../17-dijkstra-negative-weights/).
