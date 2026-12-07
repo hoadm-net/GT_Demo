@@ -12,7 +12,7 @@ Tài liệu và demo tương tác cho môn Thuật toán đồ thị (Graph Algo
 
 ## Tuần 2 — Biểu diễn đồ thị trên máy tính
 - 05. [Ma trận kề & ma trận trọng số](./05-adjacency-matrix/) — [demo](./05-adjacency-matrix/demo.html)
-- 06. Danh sách kề *(chưa soạn)*
+- 06. [Danh sách kề](./06-adjacency-list/) — [demo](./06-adjacency-list/demo.html)
 - 07. Danh sách cạnh *(chưa soạn)*
 
 ## Tuần 3 — Tìm kiếm theo chiều rộng

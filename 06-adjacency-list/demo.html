@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo Danh sách kề</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <h1>Danh sách kề</h1>
+  <p class="subtitle">Dựng danh sách kề từ từng cạnh, rồi chọn thao tác tra cứu để xem phải duyệt bao nhiêu phần tử. Kéo các đỉnh để sắp xếp lại hình vẽ.</p>
+
+  <div class="panel controls">
+    <label>Đồ thị mẫu <select id="preset"></select></label>
+    <label>Thao tác
+      <select id="op">
+        <option value="build">Dựng danh sách kề</option>
+        <option value="neighbors">Liệt kê các đỉnh kề với u</option>
+        <option value="hasEdge">Kiểm tra có cạnh từ u đến v</option>
+      </select>
+    </label>
+    <label id="u-field">u = <select id="u"></select></label>
+    <label id="v-field">v = <select id="v"></select></label>
+  </div>
+
+  <div class="layout">
+    <div>
+      <div class="panel">
+        <div id="player"></div>
+        <div class="status" id="status" aria-live="polite"></div>
+        <svg id="graph"></svg>
+        <div class="legend">
+          <span class="current">Đang xét</span>
+          <span class="waiting">Đã duyệt khi tra cứu</span>
+          <span class="tree">Cạnh đã ghi vào danh sách</span>
+        </div>
+      </div>
+      <details class="panel" id="graph-input"></details>
+    </div>
+
+    <div>
+      <div class="panel">
+        <h2>Danh sách kề adj</h2>
+        <div id="lists"></div>
+        <p class="hint" id="weight-hint">Mỗi phần tử có dạng (đỉnh kề, trọng số).</p>
+      </div>
+      <div class="panel">
+        <h2>So sánh bộ nhớ với ma trận kề</h2>
+        <table id="memory"></table>
+      </div>
+      <div class="panel">
+        <h2>Mã giả</h2>
+        <div class="code" id="code"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/graph.js"></script>
+  <script src="../assets/player.js"></script>
+  <script src="../assets/ui.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>

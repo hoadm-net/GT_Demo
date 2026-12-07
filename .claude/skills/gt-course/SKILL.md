@@ -26,7 +26,7 @@ Không tự thêm, bớt hay đổi thứ tự chủ đề nếu người dùng 
 
 ### Tuần 2 — Biểu diễn đồ thị trên máy tính
 - [x] 05. `05-adjacency-matrix` — Ma trận kề & ma trận trọng số — Demo: có
-- [ ] 06. `06-adjacency-list` — Danh sách kề — Demo: có
+- [x] 06. `06-adjacency-list` — Danh sách kề — Demo: có
 - [ ] 07. `07-edge-list` — Danh sách cạnh — Demo: có
 
 ### Tuần 3 — Tìm kiếm theo chiều rộng
