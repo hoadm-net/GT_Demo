@@ -82,23 +82,9 @@ function bfsSteps(graph, s) {
 }
 
 // ---- Giao diện ----
-const $ = id => document.getElementById(id);
 const view = new GraphView($('graph'));
 const player = new Player($('player'), render);
 let graph;
-
-function el(tag, text, className = '') {
-  const node = document.createElement(tag);
-  node.textContent = text;
-  node.className = className;
-  return node;
-}
-
-function renderChips(box, items, className) {
-  box.replaceChildren(...(items.length
-    ? items.map(v => el('span', v, `chip ${className}`))
-    : [el('span', '(rỗng)', 'empty')]));
-}
 
 function render(step, last) {
   const inQueue = new Set(step.queue);
@@ -110,50 +96,25 @@ function render(step, last) {
   $('status').textContent = step.text;
   $('status').className = last ? 'status done' : 'status';
   renderChips($('queue'), step.queue, 'waiting');
-  renderChips($('order'), step.order, '');
-
-  const row = (title, cell) => {
-    const tr = document.createElement('tr');
-    tr.append(el('th', title), ...graph.vertices.map(cell));
-    return tr;
-  };
-  const mark = v => (v === step.v ? 'current' : '');
-  $('table').replaceChildren(
-    row('v', v => el('th', v)),
-    row('visited', v => el('td', step.visited.get(v) ? 'T' : 'F', mark(v))),
-    row('parent', v => el('td', step.parent.get(v) ?? '–', mark(v))),
-  );
-  [...$('code').children].forEach((line, i) => line.classList.toggle('active', i === step.line));
+  renderChips($('order'), step.order);
+  renderVertexTable($('table'), graph.vertices, [
+    ['visited', v => step.visited.get(v) ? 'T' : 'F'],
+    ['parent', v => step.parent.get(v) ?? '–'],
+  ], v => v === step.v ? 'current' : '');
+  renderCode($('code'), CODE, step.line);
 }
 
 function start() {
   player.load(bfsSteps(graph, $('source').value));
 }
 
-function build(positions) {
-  try {
-    graph = Graph.parse($('edges').value, $('directed').checked);
-  } catch (err) {
-    $('error').textContent = err.message;
-    return;
-  }
-  $('error').textContent = '';
-  $('source').replaceChildren(...graph.vertices.map(v => new Option(v, v)));
-  view.setGraph(graph, positions);
-  start();
-}
-
-function loadPreset() {
-  const p = PRESETS[$('preset').value];
-  $('edges').value = p.edges;
-  $('directed').checked = p.directed;
-  build(p.pos);
-}
-
-$('code').append(...CODE.map(line => el('div', line)));
-$('preset').append(...PRESETS.map((p, i) => new Option(p.name, i)));
-$('preset').onchange = loadPreset;
 $('source').onchange = start;
-// Giữ nguyên vị trí các đỉnh nếu tập đỉnh không có đỉnh mới
-$('apply').onclick = () => build(Object.fromEntries(view.pos));
-loadPreset();
+setupGraphInput({
+  presets: PRESETS,
+  view,
+  onBuild: g => {
+    graph = g;
+    $('source').replaceChildren(...g.vertices.map(v => new Option(v, v)));
+    start();
+  },
+});

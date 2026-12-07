@@ -61,6 +61,7 @@ textarea { width: 100%; min-height: 150px; padding: 8px 10px; font-family: ui-mo
 .graph .vertex.current circle { fill: var(--current-bg); stroke: var(--current); stroke-width: 4; }
 .graph .vertex.waiting circle { fill: var(--waiting-bg); stroke: var(--waiting); }
 .graph .vertex.done circle { fill: var(--done-bg); stroke: var(--done); }
+.graph .vertex .note { fill: var(--accent); stroke: #fff; stroke-width: 5px; paint-order: stroke; }
 .graph .edge { --c: var(--line); }
 .graph .edge path { fill: none; stroke: var(--c); stroke-width: 2; }
 .graph .edge polygon { fill: var(--c); }

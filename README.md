@@ -7,7 +7,7 @@ Tài liệu và demo tương tác cho môn Thuật toán đồ thị (Graph Algo
 ## Tuần 1 — Khái niệm về đồ thị
 - 01. [Định nghĩa & phân loại đồ thị](./01-graph-definition-and-types/)
 - 02. [Các thuật ngữ trên đồ thị](./02-graph-terminology/)
-- 03. Bậc của đỉnh & định lý bắt tay *(chưa soạn)*
+- 03. [Bậc của đỉnh & định lý bắt tay](./03-vertex-degree/) — [demo](./03-vertex-degree/demo.html)
 - 04. Một số dạng đồ thị đặc biệt *(chưa soạn)*
 
 ## Tuần 2 — Biểu diễn đồ thị trên máy tính

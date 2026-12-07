@@ -29,16 +29,7 @@
           <span class="tree">Cạnh của cây BFS</span>
         </div>
       </div>
-      <details class="panel">
-        <summary>Tự nhập đồ thị</summary>
-        <p class="hint">Mỗi dòng một cạnh: <code>u v</code>. Dòng chỉ có một nhãn là đỉnh cô lập.</p>
-        <textarea id="edges" spellcheck="false" aria-label="Danh sách cạnh"></textarea>
-        <div class="controls">
-          <label><input type="checkbox" id="directed"> Có hướng</label>
-          <button class="primary" id="apply">Dựng đồ thị</button>
-        </div>
-        <p class="error" id="error" role="alert"></p>
-      </details>
+      <details class="panel" id="graph-input"></details>
     </div>
 
     <div>
@@ -59,6 +50,7 @@
 
   <script src="../assets/graph.js"></script>
   <script src="../assets/player.js"></script>
+  <script src="../assets/ui.js"></script>
   <script src="demo.js"></script>
 </body>
 </html>

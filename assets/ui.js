@@ -1,0 +1,76 @@
+// Các thành phần giao diện dùng chung. Nạp sau graph.js.
+
+const $ = id => document.getElementById(id);
+
+function el(tag, text = '', className = '') {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  node.className = className;
+  return node;
+}
+
+// Dãy phần tử (hàng đợi, ngăn xếp, thứ tự thăm...)
+function renderChips(box, items, className = '') {
+  box.replaceChildren(...(items.length
+    ? items.map(v => el('span', v, `chip ${className}`))
+    : [el('span', '(rỗng)', 'empty')]));
+}
+
+// Bảng có mỗi cột là một đỉnh.
+// rows: [[tên dòng, v => giá trị], ...]; mark: v => tên class của ô
+function renderVertexTable(table, vertices, rows, mark = () => '') {
+  const line = (title, cells) => {
+    const tr = document.createElement('tr');
+    tr.append(el('th', title), ...cells);
+    return tr;
+  };
+  table.replaceChildren(
+    line('v', vertices.map(v => el('th', v))),
+    ...rows.map(([title, value]) => line(title, vertices.map(v => el('td', value(v), mark(v))))),
+  );
+}
+
+// Mã giả, tô sáng dòng đang chạy
+function renderCode(box, lines, active) {
+  box.replaceChildren(...lines.map((text, i) => el('div', text, i === active ? 'active' : '')));
+}
+
+// Chọn đồ thị mẫu trong <select id="preset"> hoặc tự nhập trong <details id="graph-input">.
+// presets: [{ name, directed, edges, pos }]; gọi onBuild(graph) mỗi khi có đồ thị mới.
+function setupGraphInput({ presets, view, onBuild }) {
+  $('graph-input').innerHTML = `
+    <summary>Tự nhập đồ thị</summary>
+    <p class="hint">Mỗi dòng một cạnh: <code>u v</code>. Dòng chỉ có một nhãn là đỉnh cô lập.</p>
+    <textarea id="edges" spellcheck="false" aria-label="Danh sách cạnh"></textarea>
+    <div class="controls">
+      <label><input type="checkbox" id="directed"> Có hướng</label>
+      <button class="primary" id="apply">Dựng đồ thị</button>
+    </div>
+    <p class="error" id="error" role="alert"></p>`;
+
+  function build(positions) {
+    let graph;
+    try {
+      graph = Graph.parse($('edges').value, $('directed').checked);
+    } catch (err) {
+      $('error').textContent = err.message;
+      return;
+    }
+    $('error').textContent = '';
+    view.setGraph(graph, positions);
+    onBuild(graph);
+  }
+
+  function loadPreset() {
+    const p = presets[$('preset').value];
+    $('edges').value = p.edges;
+    $('directed').checked = p.directed;
+    build(p.pos);
+  }
+
+  $('preset').append(...presets.map((p, i) => new Option(p.name, i)));
+  $('preset').onchange = loadPreset;
+  // Giữ nguyên vị trí các đỉnh nếu tập đỉnh không có đỉnh mới
+  $('apply').onclick = () => build(Object.fromEntries(view.pos));
+  loadPreset();
+}

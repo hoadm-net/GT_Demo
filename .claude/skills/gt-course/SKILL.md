@@ -21,7 +21,7 @@ Không tự thêm, bớt hay đổi thứ tự chủ đề nếu người dùng 
 ### Tuần 1 — Khái niệm về đồ thị
 - [x] 01. `01-graph-definition-and-types` — Định nghĩa & phân loại đồ thị — Demo: không
 - [x] 02. `02-graph-terminology` — Các thuật ngữ trên đồ thị — Demo: không
-- [ ] 03. `03-vertex-degree` — Bậc của đỉnh & định lý bắt tay — Demo: có
+- [x] 03. `03-vertex-degree` — Bậc của đỉnh & định lý bắt tay — Demo: có
 - [ ] 04. `04-special-graphs` — Một số dạng đồ thị đặc biệt — Demo: có
 
 ### Tuần 2 — Biểu diễn đồ thị trên máy tính
@@ -80,8 +80,9 @@ Không tự thêm, bớt hay đổi thứ tự chủ đề nếu người dùng 
 ## Phần dùng chung trong `assets/`
 
 - `style.css`: giao diện; trạng thái đỉnh `current`, `waiting`, `done`; trạng thái cạnh `current`, `tree`.
-- `graph.js`: `Graph.parse(text, directed)`, `graph.adjacency()`, và `GraphView` (vẽ SVG, kéo thả đỉnh, cung có hướng, trọng số).
+- `graph.js`: `Graph.parse(text, directed)`, `graph.adjacency()`, và `GraphView` (vẽ SVG, kéo thả đỉnh, cung có hướng, trọng số, ghi chú `note` cạnh đỉnh).
 - `player.js`: `Player` (tiến, lùi, chạy tự động, tốc độ, phím ← →).
+- `ui.js`: `$`, `el`, `renderChips`, `renderVertexTable`, `renderCode`, và `setupGraphInput` (đồ thị mẫu, tự nhập đồ thị).
 
 Trong `demo.js`, thuật toán là một hàm thuần trả về mảng các bước. Mỗi bước là bản sao đầy đủ của trạng thái, kèm `line` (dòng mã giả) và `text` (lời giải thích). Hàm `render(step, last)` chỉ vẽ lại theo bước đó.
 

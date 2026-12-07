@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo Bậc của đỉnh & định lý bắt tay</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <h1>Bậc của đỉnh &amp; định lý bắt tay</h1>
+  <p class="subtitle">Đếm lần lượt từng cạnh và quan sát tổng bậc thay đổi thế nào. Kéo các đỉnh để sắp xếp lại hình vẽ.</p>
+
+  <div class="panel controls">
+    <label>Đồ thị mẫu <select id="preset"></select></label>
+  </div>
+
+  <div class="layout">
+    <div>
+      <div class="panel">
+        <div id="player"></div>
+        <div class="status" id="status" aria-live="polite"></div>
+        <svg id="graph"></svg>
+        <div class="legend">
+          <span class="current">Đầu mút của cạnh đang đếm</span>
+          <span class="tree">Cạnh đã đếm</span>
+          <span class="waiting" id="legend-odd">Đỉnh bậc lẻ (khi đếm xong)</span>
+        </div>
+        <p class="hint" id="note-hint"></p>
+      </div>
+      <details class="panel" id="graph-input"></details>
+    </div>
+
+    <div>
+      <div class="panel">
+        <h2>Bậc của các đỉnh</h2>
+        <div class="table-scroll"><table id="table"></table></div>
+      </div>
+      <div class="panel">
+        <h2>Kiểm tra định lý</h2>
+        <table id="sums"></table>
+      </div>
+      <div class="panel">
+        <h2>Mã giả</h2>
+        <div class="code" id="code"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/graph.js"></script>
+  <script src="../assets/player.js"></script>
+  <script src="../assets/ui.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>

@@ -102,7 +102,7 @@ class GraphView {
     this.draw();
   }
 
-  // state: { vertex: v => 'tên class', edge: e => 'tên class' }
+  // state: { vertex: v => 'tên class', edge: e => 'tên class', note: v => 'ghi chú cạnh đỉnh' }
   render(state) {
     this.state = state;
     this.draw();
@@ -151,6 +151,11 @@ class GraphView {
     const g = this.add(this.svg, 'g', { class: `vertex ${this.state.vertex?.(v) ?? ''}`, 'data-v': v });
     this.add(g, 'circle', { cx: x, cy: y, r: GraphView.R });
     this.add(g, 'text', { x, y }, v);
+    const note = this.state.note?.(v);
+    if (note !== undefined) {
+      const side = x > GraphView.W - 70 ? -1 : 1;   // gần mép phải thì ghi sang bên trái
+      this.add(g, 'text', { x: x + side * (GraphView.R + 5), y: y - GraphView.R + 4, class: 'note' }, note);
+    }
   }
 
   add(parent, tag, attrs, text) {
