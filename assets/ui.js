@@ -30,9 +30,10 @@ function renderVertexTable(table, vertices, rows, mark = () => '') {
   );
 }
 
-// Mã giả, tô sáng dòng đang chạy
+// Mã giả, tô sáng dòng đang chạy. active: chỉ số dòng, mảng chỉ số, hoặc null
 function renderCode(box, lines, active) {
-  box.replaceChildren(...lines.map((text, i) => el('div', text, i === active ? 'active' : '')));
+  const on = [active].flat();
+  box.replaceChildren(...lines.map((text, i) => el('div', text, on.includes(i) ? 'active' : '')));
 }
 
 // Chọn đồ thị mẫu trong <select id="preset"> hoặc tự nhập trong <details id="graph-input">.

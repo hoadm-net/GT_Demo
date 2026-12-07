@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo Cây BFS & đường đi ít cạnh nhất</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <h1>Cây BFS &amp; đường đi ít cạnh nhất</h1>
+  <p class="subtitle">BFS tính khoảng cách từ đỉnh nguồn đến mọi đỉnh, sau đó lần ngược parent để tìm đường đi. Con số ghi bên mỗi đỉnh là dist.</p>
+
+  <div class="panel controls">
+    <label>Đồ thị mẫu <select id="preset"></select></label>
+    <label>Đỉnh nguồn s <select id="source"></select></label>
+    <label>Đỉnh đích t <select id="target"></select></label>
+    <label><input type="checkbox" id="layers"> Xếp các đỉnh theo lớp</label>
+  </div>
+
+  <div class="layout">
+    <div>
+      <div class="panel">
+        <div id="player"></div>
+        <div class="status" id="status" aria-live="polite"></div>
+        <svg id="graph"></svg>
+        <div class="legend">
+          <span>Chưa đến</span>
+          <span class="waiting">Trong hàng đợi</span>
+          <span class="current">Đang xét, hoặc thuộc đường đi</span>
+          <span class="done">Đã xử lý xong</span>
+          <span class="tree">Cạnh của cây BFS</span>
+        </div>
+      </div>
+      <details class="panel" id="graph-input"></details>
+    </div>
+
+    <div>
+      <div class="panel">
+        <h2>Hàng đợi Q (đầu hàng ở bên trái)</h2>
+        <div class="chips" id="queue"></div>
+        <h2>Mảng dist và parent</h2>
+        <div class="table-scroll"><table id="table"></table></div>
+        <h2 style="margin-top: 14px">Đường đi path</h2>
+        <div class="chips" id="path" style="margin-bottom: 0"></div>
+      </div>
+      <div class="panel">
+        <h2>Mã giả</h2>
+        <div class="code" id="code"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/graph.js"></script>
+  <script src="../assets/player.js"></script>
+  <script src="../assets/ui.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>
