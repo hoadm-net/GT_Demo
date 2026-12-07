@@ -114,11 +114,11 @@ function render(step, last) {
 function arrange() {
   if ($('as-tree').checked) {
     const { order, parent } = player.steps.at(-1);
-    const { pos, bend } = treeLayout(order, parent);
+    const { pos, bend } = treeLayout(order, parent, graph.edges);
     view.bend = bend;
     view.setGraph(graph, pos);
   } else {
-    view.bend = () => 0;
+    view.bend = () => null;
     view.setGraph(graph, freePos);
   }
   player.go(player.index);
@@ -138,7 +138,7 @@ setupGraphInput({
   onBuild: g => {
     graph = g;
     $('as-tree').checked = false;
-    view.bend = () => 0;
+    view.bend = () => null;
     for (const id of ['u', 'v']) $(id).replaceChildren(...g.vertices.map(x => new Option(x, x)));
     $('u').selectedIndex = Math.min(1, g.vertices.length - 1);
     $('v').selectedIndex = Math.min(4, g.vertices.length - 1);

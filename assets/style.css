@@ -77,6 +77,13 @@ textarea { width: 100%; min-height: 150px; padding: 8px 10px; font-family: ui-mo
 .graph .edge text { font-size: 14px; font-weight: 600; text-anchor: middle; dominant-baseline: central; fill: var(--text); stroke: #fff; stroke-width: 5px; paint-order: stroke; }
 .graph .edge.tree { --c: var(--done); }
 .graph .edge.tree path { stroke-width: 4; }
+.graph .edge.back { --c: #e03131; }
+.graph .edge.forward { --c: #1c7ed6; }
+.graph .edge.cross { --c: #9c36b5; }
+.graph .edge.back path, .graph .edge.forward path, .graph .edge.cross path { stroke-width: 3; }
+.graph .edge.back path { stroke-dasharray: 9 5; }
+.graph .edge.forward path { stroke-dasharray: 2 4; }
+.graph .edge.cross path { stroke-dasharray: 12 4 2 4; }
 .graph .edge.current { --c: var(--current); }
 .graph .edge.current path { stroke-width: 4; }
 
@@ -86,6 +93,13 @@ textarea { width: 100%; min-height: 150px; padding: 8px 10px; font-family: ui-mo
 .legend .waiting::before { border-color: var(--waiting); background: var(--waiting-bg); }
 .legend .done::before { border-color: var(--done); background: var(--done-bg); }
 .legend .tree::before { height: 4px; border: 0; border-radius: 2px; background: var(--done); vertical-align: 3px; }
+.legend .back::before, .legend .forward::before, .legend .cross::before { width: 18px; height: 0; border: 0; border-radius: 0; border-top: 3px dashed #e03131; vertical-align: 4px; }
+.legend .forward::before { border-top: 3px dotted #1c7ed6; }
+.legend .cross::before { border-top-color: #9c36b5; }
+td.kind-tree { color: var(--done); font-weight: 700; }
+td.kind-back { color: #e03131; font-weight: 700; }
+td.kind-forward { color: #1c7ed6; font-weight: 700; }
+td.kind-cross { color: #9c36b5; font-weight: 700; }
 
 /* Mã giả, dãy phần tử, bảng */
 .code { margin: 0; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.85rem; line-height: 1.65; overflow-x: auto; }

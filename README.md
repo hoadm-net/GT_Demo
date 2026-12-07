@@ -24,7 +24,7 @@ Tài liệu và demo tương tác cho môn Thuật toán đồ thị (Graph Algo
 - 11. [DFS bằng đệ quy](./11-dfs-recursive/) — [demo](./11-dfs-recursive/demo.html)
 - 12. [DFS bằng stack](./12-dfs-stack/) — [demo](./12-dfs-stack/demo.html)
 - 13. [Cây DFS & tính chất](./13-dfs-tree-and-properties/) — [demo](./13-dfs-tree-and-properties/demo.html)
-- 14. Các loại cung DFS *(chưa soạn)*
+- 14. [Các loại cung DFS](./14-dfs-edge-classification/) — [demo](./14-dfs-edge-classification/demo.html)
 
 ## Tuần 5 — Đường đi ngắn nhất: Dijkstra
 - 15. Đồ thị có trọng số & bài toán đường đi ngắn nhất *(chưa soạn)*

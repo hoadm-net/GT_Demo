@@ -62,7 +62,7 @@ class GraphView {
     this.graph = null;
     this.pos = new Map();
     this.state = {};
-    this.bend = () => 0;   // độ cong của từng cạnh, xem treeLayout
+    this.bend = () => null;   // độ cong của từng cạnh (null: mặc định), xem treeLayout
     svg.classList.add('graph');
     svg.setAttribute('viewBox', `0 0 ${GraphView.W} ${GraphView.H}`);
 
@@ -115,16 +115,23 @@ class GraphView {
     for (const v of this.graph.vertices) this.drawVertex(v);
   }
 
-  drawEdge(e) {
-    const R = GraphView.R;
+  // Điểm điều khiển của đường cong vẽ cạnh e, kèm pháp tuyến và độ cong
+  curve(e) {
     const [x1, y1] = this.pos.get(e.from);
     const [x2, y2] = this.pos.get(e.to);
     const len = Math.hypot(x2 - x1, y2 - y1) || 1;
     const nx = -(y2 - y1) / len, ny = (x2 - x1) / len;
     // Hai cung ngược chiều nhau thì uốn cong để không đè lên nhau
     const twoWay = this.graph.directed && this.graph.edges.some(o => o.from === e.to && o.to === e.from);
-    const bend = twoWay ? 45 : this.bend(e);
-    const cx = (x1 + x2) / 2 + nx * bend, cy = (y1 + y2) / 2 + ny * bend;
+    const bend = this.bend(e) ?? (twoWay ? 45 : 0);
+    return { cx: (x1 + x2) / 2 + nx * bend, cy: (y1 + y2) / 2 + ny * bend, nx, ny, bend };
+  }
+
+  drawEdge(e) {
+    const R = GraphView.R;
+    const [x1, y1] = this.pos.get(e.from);
+    const [x2, y2] = this.pos.get(e.to);
+    const { cx, cy, nx, ny, bend } = this.curve(e);
 
     const toward = (x, y, d) => {
       const l = Math.hypot(cx - x, cy - y) || 1;
@@ -142,7 +149,7 @@ class GraphView {
       this.add(g, 'polygon', { points: `${tx},${ty} ${ex + px},${ey + py} ${ex - px},${ey - py}` });
     }
     if (e.weight !== null) {
-      const off = bend / 2 + (twoWay ? 0 : bend < 0 ? -12 : 12);
+      const off = bend / 2 + (bend === 45 ? 0 : bend < 0 ? -12 : 12);
       this.add(g, 'text', { x: (x1 + x2) / 2 + nx * off, y: (y1 + y2) / 2 + ny * off }, e.weight);
     }
   }
@@ -154,9 +161,28 @@ class GraphView {
     this.add(g, 'text', { x, y }, v);
     const note = this.state.note?.(v);
     if (note !== undefined) {
-      const side = x > GraphView.W - 70 ? -1 : 1;   // gần mép phải thì ghi sang bên trái
-      this.add(g, 'text', { x: x + side * (GraphView.R + 5), y: y - GraphView.R + 4, class: 'note' }, note);
+      const [nx, ny] = this.notePosition(v);
+      this.add(g, 'text', { x: nx, y: ny, class: 'note' }, note);
     }
+  }
+
+  // Chỗ ghi chú quanh đỉnh v, tránh các cạnh liên thuộc để không che mũi tên.
+  // Ưu tiên góc trên bên phải; nếu vướng cạnh thì chọn hướng thoáng nhất trong 8 hướng.
+  notePosition(v) {
+    const [x, y] = this.pos.get(v);
+    const used = this.graph.edges.filter(e => e.from === v || e.to === v).map(e => {
+      const { cx, cy } = this.curve(e);
+      return Math.atan2(cy - y, cx - x);
+    });
+    const options = [-1, -3, 1, 3, -2, 2, 0, 4].map(k => {
+      const a = (k * Math.PI) / 4;
+      const at = [x + 36 * Math.cos(a), y + 32 * Math.sin(a)];
+      const inside = at[0] > 20 && at[0] < GraphView.W - 20 && at[1] > 8 && at[1] < GraphView.H - 8;
+      const gap = Math.min(Math.PI, ...used.map(b => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)))));
+      return { at, gap: inside ? gap : -1 };
+    });
+    const first = options.find(o => o.gap > 0.75);
+    return (first ?? options.reduce((a, b) => (b.gap > a.gap ? b : a))).at;
   }
 
   add(parent, tag, attrs, text) {
@@ -169,9 +195,9 @@ class GraphView {
 }
 
 // Vị trí để vẽ rừng DFS: gốc ở trên cùng, các con xếp từ trái sang phải theo thứ tự thăm.
-// order: các đỉnh theo thứ tự thăm; parent: Map đỉnh -> đỉnh cha hoặc null.
+// order: các đỉnh theo thứ tự thăm; parent: Map đỉnh -> đỉnh cha hoặc null; edges: các cạnh của đồ thị.
 // Trả về { pos, bend }: gán bend cho GraphView để cạnh ngoài cây uốn cong, không đè lên đỉnh khác.
-function treeLayout(order, parent) {
+function treeLayout(order, parent, edges) {
   const children = new Map(order.map(v => [v, []]));
   const depth = new Map();
   const roots = [];
@@ -210,18 +236,20 @@ function treeLayout(order, parent) {
     }
     return best;
   };
-  // Chọn độ cong nhỏ nhất mà cạnh không chạm đỉnh nào; nếu không có thì chọn mức thoáng nhất
+  // Cạnh của cây vẽ thẳng. Cạnh khác chọn độ cong nhỏ nhất mà không chạm đỉnh nào,
+  // nếu không có thì chọn mức thoáng nhất. Cung ngược chiều với một cung đã vẽ phải cách cung đó.
   const chosen = new Map();
-  const bend = e => {
-    if (parent.get(e.to) === e.from || parent.get(e.from) === e.to) return 0;
-    if (!chosen.has(e)) {
-      const options = [0];
-      for (let b = 30; b <= 300; b += 30) options.push(b, -b);
-      const scores = options.map(b => clearance(e, b));
-      const ok = scores.findIndex(c => c >= GraphView.R + 6);
-      chosen.set(e, options[ok >= 0 ? ok : scores.indexOf(Math.max(...scores))]);
-    }
-    return chosen.get(e);
-  };
+  const isTree = e => parent.get(e.to) === e.from || (parent.get(e.from) === e.to && !edges.some(o => o.from === e.to && o.to === e.from));
+  for (const e of [...edges.filter(isTree), ...edges.filter(e => !isTree(e))]) {
+    const twin = edges.find(o => o.from === e.to && o.to === e.from);
+    const options = [0];
+    for (let b = 30; b <= 300 && !isTree(e); b += 30) options.push(b, -b);
+    // Pháp tuyến của hai cung ngược chiều đối nhau, nên cùng một đường cong có độ cong trái dấu
+    const allowed = chosen.has(twin) ? options.filter(b => Math.abs(b + chosen.get(twin)) >= 60) : options;
+    const scores = allowed.map(b => clearance(e, b));
+    const ok = scores.findIndex(c => c >= GraphView.R + 6);
+    chosen.set(e, allowed[ok >= 0 ? ok : scores.indexOf(Math.max(...scores))]);
+  }
+  const bend = e => chosen.get(e);
   return { pos, bend };
 }
