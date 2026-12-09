@@ -89,7 +89,7 @@ GenericMST(G)
 
 Kruskal và Prim đều theo khung này, chỉ khác ở cách chọn lát cắt:
 
-| | [Kruskal](../22-kruskal/) (chủ đề 22) | Prim (chủ đề 23) |
+| | [Kruskal](../22-kruskal/) (chủ đề 22) | [Prim](../23-prim/) (chủ đề 23) |
 |---|---|---|
 | Trong lúc chạy, T là | Một rừng, gồm nhiều cây nhỏ được nối dần lại | Một cây duy nhất, lớn dần từ một đỉnh |
 | Cạnh được chọn tiếp theo | Nhẹ nhất trong các cạnh nối hai cây khác nhau | Nhẹ nhất trong các cạnh nối cây với đỉnh bên ngoài |

@@ -140,10 +140,7 @@ setupGraphInput({
   view,
   weighted: true,
   undirectedOnly: true,
-  validate: g => {
-    const bad = g.edges.find(e => e.weight === null);
-    return bad ? `Cạnh ${bad.from} – ${bad.to} chưa có trọng số.` : null;
-  },
+  validate: checkWeighted,
   onBuild: g => {
     graph = g;
     player.load(kruskalSteps(g));

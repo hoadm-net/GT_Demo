@@ -36,7 +36,7 @@ function renderCode(box, lines, active) {
   box.replaceChildren(...lines.map((text, i) => el('div', text, on.includes(i) ? 'active' : '')));
 }
 
-// Bảng dist từng vòng (Dijkstra, Bellman–Ford): mỗi dòng một vòng, mỗi ô ghi "dist (parent)".
+// Bảng dist từng vòng (Dijkstra, Bellman–Ford; Prim dùng với key thay cho dist): mỗi dòng một vòng, mỗi ô ghi "dist (parent)".
 // rounds: [{ labels: Map v -> { dist, parent }, closed: Set, pick }], pick là đỉnh được chốt ở vòng đó.
 // Dòng đang cập nhật có pick = null, kèm v (đỉnh đang xét) và changed (Set các đỉnh vừa giảm dist).
 // title: tên cột đầu; first: số thứ tự của dòng đầu tiên.
@@ -58,7 +58,13 @@ function renderRounds(table, vertices, rounds, { title = 'Vòng', first = 1 } = 
   );
 }
 
-// Dùng làm validate cho các demo cho phép trọng số âm
+// Dùng làm validate cho các demo cần mọi cạnh có trọng số
+function checkWeighted(graph) {
+  const bad = graph.edges.find(e => e.weight === null);
+  return bad ? `Cạnh ${bad.from} – ${bad.to} chưa có trọng số.` : null;
+}
+
+// Dùng làm validate cho các demo đường đi ngắn nhất cho phép trọng số âm
 function checkSignedWeights(graph) {
   const bad = graph.edges.find(e => !Number.isInteger(e.weight));
   if (bad) return `Cạnh ${bad.from} – ${bad.to} cần có trọng số là số nguyên.`;

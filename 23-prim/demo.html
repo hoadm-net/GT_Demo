@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo Thuật toán Prim</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <h1>Thuật toán Prim</h1>
+  <p class="subtitle">Cây lớn dần từ một đỉnh, mỗi vòng thêm cạnh nhẹ nhất nối cây với bên ngoài. Con số ghi bên mỗi đỉnh ngoài cây là key.</p>
+
+  <div class="panel controls">
+    <label>Đồ thị mẫu <select id="preset"></select></label>
+    <label>Đỉnh bắt đầu s <select id="source"></select></label>
+  </div>
+
+  <div class="layout">
+    <div>
+      <div class="panel">
+        <div id="player"></div>
+        <div class="status" id="status" aria-live="polite"></div>
+        <svg id="graph"></svg>
+        <div class="legend">
+          <span>Chưa có cạnh nối với cây</span>
+          <span class="waiting">Ngoài cây, đã có key</span>
+          <span class="current">Đang xét</span>
+          <span class="done">Thuộc cây</span>
+          <span class="tree">Cạnh của cây</span>
+          <span class="forward">Cạnh (parent[v], v) đang chờ, với v ngoài cây</span>
+        </div>
+      </div>
+      <details class="panel" id="graph-input"></details>
+    </div>
+
+    <div>
+      <div class="panel">
+        <h2 id="tree-title"></h2>
+        <div class="chips" id="tree"></div>
+        <h2>Bảng giải từng vòng</h2>
+        <div class="table-scroll"><table class="rounds" id="rounds"></table></div>
+        <p class="hint" style="margin-bottom: 0">Mỗi ô ghi key (parent). Ô có dấu * là đỉnh được đưa vào cây ở vòng đó.</p>
+      </div>
+      <div class="panel">
+        <h2>Mã giả</h2>
+        <div class="code" id="code"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/graph.js"></script>
+  <script src="../assets/player.js"></script>
+  <script src="../assets/ui.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>

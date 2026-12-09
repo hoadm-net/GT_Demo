@@ -55,7 +55,7 @@ Không tự thêm, bớt hay đổi thứ tự chủ đề nếu người dùng 
 
 ### Tuần 8 — Cây khung nhỏ nhất
 - [x] 22. `22-kruskal` — Thuật toán Kruskal — Demo: có
-- [ ] 23. `23-prim` — Thuật toán Prim — Demo: có
+- [x] 23. `23-prim` — Thuật toán Prim — Demo: có
 
 ### Tuần 9 — Đồ thị Euler
 - [ ] 24. `24-euler-graph-fundamentals` — Đồ thị Euler: định nghĩa & định lý — Demo: không
@@ -82,7 +82,7 @@ Không tự thêm, bớt hay đổi thứ tự chủ đề nếu người dùng 
 - `style.css`: giao diện; trạng thái đỉnh `current`, `waiting`, `done`; trạng thái cạnh `current`, `tree`, `back`, `forward`, `cross`.
 - `graph.js`: `Graph.parse(text, directed)`, `graph.adjacency()`, và `GraphView` (vẽ SVG, kéo thả đỉnh, cung có hướng, trọng số, ghi chú `note` cạnh đỉnh), `treeLayout` (vị trí vẽ rừng DFS), `treePath` (đường đi trong cây khung).
 - `player.js`: `Player` (tiến, lùi, chạy tự động, tốc độ, phím ← →).
-- `ui.js`: `$`, `el`, `renderChips`, `renderVertexTable`, `renderCode`, `renderRounds` (bảng dist từng vòng của Dijkstra, Bellman–Ford), `checkSignedWeights` (kiểm tra đồ thị có thể có trọng số âm), và `setupGraphInput` (đồ thị mẫu, tự nhập đồ thị).
+- `ui.js`: `$`, `el`, `renderChips`, `renderVertexTable`, `renderCode`, `renderRounds` (bảng từng vòng của Dijkstra, Bellman–Ford, Prim), `checkWeighted` (mọi cạnh phải có trọng số), `checkSignedWeights` (kiểm tra đồ thị có thể có trọng số âm), và `setupGraphInput` (đồ thị mẫu, tự nhập đồ thị).
 
 Trong `demo.js`, thuật toán là một hàm thuần trả về mảng các bước. Mỗi bước là bản sao đầy đủ của trạng thái, kèm `line` (dòng mã giả) và `text` (lời giải thích). Hàm `render(step, last)` chỉ vẽ lại theo bước đó.
 

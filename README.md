@@ -41,7 +41,7 @@ Tài liệu và demo tương tác cho môn Thuật toán đồ thị (Graph Algo
 
 ## Tuần 8 — Cây khung nhỏ nhất
 - 22. [Thuật toán Kruskal](./22-kruskal/) — [demo](./22-kruskal/demo.html)
-- 23. Thuật toán Prim *(chưa soạn)*
+- 23. [Thuật toán Prim](./23-prim/) — [demo](./23-prim/demo.html)
 
 ## Tuần 9 — Đồ thị Euler
 - 24. Đồ thị Euler: định nghĩa & định lý *(chưa soạn)*
