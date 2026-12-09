@@ -112,7 +112,7 @@ Các định nghĩa giữ nguyên, nhưng phải đi đúng chiều của cung. 
 | Kiểm tra điều kiện Ore (ma trận kề) | O(n²) |
 | Tìm chu trình Hamilton bằng cách thử mọi thứ tự đỉnh | O(n!) |
 
-Cách tìm bằng quay lui ở chủ đề 27 nhanh hơn nhiều so với thử hết trong phần lớn trường hợp, nhưng trường hợp xấu nhất vẫn tăng rất nhanh theo n.
+Cách tìm bằng quay lui ở [chủ đề 27](../27-hamilton-backtracking/) nhanh hơn nhiều so với thử hết trong phần lớn trường hợp, nhưng trường hợp xấu nhất vẫn tăng rất nhanh theo n.
 
 ## Ví dụ
 

@@ -49,7 +49,7 @@ Tài liệu và demo tương tác cho môn Thuật toán đồ thị (Graph Algo
 
 ## Tuần 10 — Đồ thị Hamilton
 - 26. [Đồ thị Hamilton: định nghĩa & định lý](./26-hamilton-graph-fundamentals/)
-- 27. Tìm chu trình Hamilton bằng quay lui *(chưa soạn)*
+- 27. [Tìm chu trình Hamilton bằng quay lui](./27-hamilton-backtracking/) — [demo](./27-hamilton-backtracking/demo.html)
 
 ## Tuần 11 — Luồng cực đại trong mạng
 - 28. Mạng, luồng & bài toán luồng cực đại *(chưa soạn)*

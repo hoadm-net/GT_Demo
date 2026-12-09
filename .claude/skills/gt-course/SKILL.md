@@ -63,7 +63,7 @@ Không tự thêm, bớt hay đổi thứ tự chủ đề nếu người dùng 
 
 ### Tuần 10 — Đồ thị Hamilton
 - [x] 26. `26-hamilton-graph-fundamentals` — Đồ thị Hamilton: định nghĩa & định lý — Demo: không
-- [ ] 27. `27-hamilton-backtracking` — Tìm chu trình Hamilton bằng quay lui — Demo: có
+- [x] 27. `27-hamilton-backtracking` — Tìm chu trình Hamilton bằng quay lui — Demo: có
 
 ### Tuần 11 — Luồng cực đại trong mạng
 - [ ] 28. `28-flow-network-fundamentals` — Mạng, luồng & bài toán luồng cực đại — Demo: không

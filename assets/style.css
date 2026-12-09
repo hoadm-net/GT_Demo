@@ -171,3 +171,10 @@ td.current { background: var(--current-bg); font-weight: 700; }
 .rounds td.picked { background: var(--done-bg); color: #2b8a3e; font-weight: 700; }
 .rounds td.closed { color: #ced4da; }
 .rounds td.changed { color: var(--accent); font-weight: 700; }
+
+/* Cây tìm kiếm của thuật toán quay lui: mỗi dòng một nút, thụt vào theo độ sâu */
+.search-tree { max-height: 230px; overflow-y: auto; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.82rem; line-height: 1.6; }
+.search-tree div { white-space: pre; padding: 0 6px; border-left: 3px solid transparent; color: #adb5bd; }
+.search-tree .open { color: var(--waiting); font-weight: 700; }
+.search-tree .top { background: var(--current-bg); border-left-color: var(--current); }
+.search-tree .found { color: var(--done); font-weight: 700; }
