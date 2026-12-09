@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo Thuật toán Ford–Fulkerson</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .legend .cut::before { height: 4px; border: 0; border-radius: 2px; background: var(--current); vertical-align: 3px; }
+  #labels th, #labels td { padding: 5px 7px; min-width: 34px; }
+  #rounds { width: 100%; }
+  #next-round { margin-left: auto; }
+</style>
+</head>
+<body>
+  <h1>Thuật toán Ford–Fulkerson</h1>
+  <p class="subtitle">Gán nhãn từ s để tìm đường tăng luồng, tăng luồng theo đường đó, lặp lại đến khi không gán được nhãn cho t.</p>
+
+  <div class="panel controls">
+    <label>Mạng mẫu <select id="preset"></select></label>
+    <label>Đỉnh phát s <select id="source"></select></label>
+    <label>Đỉnh thu t <select id="sink"></select></label>
+    <label>Tìm đường bằng <select id="order">
+      <option value="bfs">BFS</option>
+      <option value="dfs">DFS</option>
+    </select></label>
+    <label><input type="checkbox" id="residual"> Hiện mạng thặng dư</label>
+    <button id="next-round">Đến lần tăng luồng kế tiếp</button>
+  </div>
+
+  <div class="layout">
+    <div>
+      <div class="panel">
+        <div id="player"></div>
+        <div class="status" id="status" aria-live="polite"></div>
+        <svg id="graph"></svg>
+        <div class="legend" id="legend"></div>
+      </div>
+      <details class="panel" id="graph-input"></details>
+    </div>
+
+    <div>
+      <div class="panel">
+        <h2>Nhãn của các đỉnh</h2>
+        <div class="table-scroll"><table id="labels"></table></div>
+      </div>
+      <div class="panel">
+        <h2 id="rounds-title"></h2>
+        <div class="table-scroll" id="rounds-box" style="max-height: 170px"><table class="rounds" id="rounds"></table></div>
+      </div>
+      <div class="panel">
+        <h2>Mã giả</h2>
+        <div class="code" id="code"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/graph.js"></script>
+  <script src="../assets/player.js"></script>
+  <script src="../assets/ui.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>

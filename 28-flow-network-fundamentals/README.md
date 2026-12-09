@@ -56,7 +56,7 @@ Cách làm tự nhiên là: tìm một đường từ s đến t mà mọi cung 
 
 Ở hình trái, luồng đi theo s → a → b → t. Mọi đường từ s đến t lúc này đều có cung bão hòa, nên không thêm được nữa, dù giá trị mới là 1. Luồng cực đại ở hình phải có giá trị 2.
 
-Nguyên nhân là lựa chọn đầu tiên không tốt và không có cách sửa lại. Thuật toán Ford–Fulkerson ở chủ đề 30 giải quyết bằng cách cho phép **rút bớt** luồng đã gửi.
+Nguyên nhân là lựa chọn đầu tiên không tốt và không có cách sửa lại. Thuật toán Ford–Fulkerson ở [chủ đề 30](../30-ford-fulkerson/) giải quyết bằng cách cho phép **rút bớt** luồng đã gửi.
 
 ### Đưa các bài toán khác về dạng chuẩn
 
@@ -76,7 +76,7 @@ Kiểm tra một luồng cho trước có hợp lệ không, và tính giá tr�
 - **Danh sách cung:** O(n + m). Duyệt các cung để kiểm tra giới hạn và tính hiệu ra – vào của từng đỉnh.
 - **Ma trận:** O(n²).
 
-Thời gian **tìm** luồng cực đại được trình bày ở chủ đề 30.
+Thời gian **tìm** luồng cực đại được trình bày ở [chủ đề 30](../30-ford-fulkerson/).
 
 ## Ví dụ
 

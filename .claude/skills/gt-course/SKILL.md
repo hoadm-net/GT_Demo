@@ -68,7 +68,7 @@ Không tự thêm, bớt hay đổi thứ tự chủ đề nếu người dùng 
 ### Tuần 11 — Luồng cực đại trong mạng
 - [x] 28. `28-flow-network-fundamentals` — Mạng, luồng & bài toán luồng cực đại — Demo: không
 - [x] 29. `29-minimum-cut` — Lát cắt nhỏ nhất — Demo: có
-- [ ] 30. `30-ford-fulkerson` — Thuật toán Ford–Fulkerson — Demo: có
+- [x] 30. `30-ford-fulkerson` — Thuật toán Ford–Fulkerson — Demo: có
 
 ## Quy ước
 

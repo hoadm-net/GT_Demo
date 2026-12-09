@@ -51,7 +51,7 @@ Ta đã biết luồng cực đại không vượt quá lát cắt nhỏ nhất.
 - cung **xuôi chiều** còn **chưa bão hòa**, hoặc
 - cung **ngược chiều** đang có **luồng lớn hơn 0**.
 
-Đỉnh t không thuộc S. Nếu t thuộc S thì dọc theo đường từ s đến t đó, ta tăng luồng trên các cung xuôi và giảm luồng trên các cung ngược, được một luồng lớn hơn f, mâu thuẫn. Chủ đề 30 trình bày kỹ bước tăng luồng này.
+Đỉnh t không thuộc S. Nếu t thuộc S thì dọc theo đường từ s đến t đó, ta tăng luồng trên các cung xuôi và giảm luồng trên các cung ngược, được một luồng lớn hơn f, mâu thuẫn. [Chủ đề 30](../30-ford-fulkerson/) trình bày kỹ bước tăng luồng này.
 
 Vậy (S, T) với T = V \ S là một lát cắt, và:
 
@@ -64,7 +64,7 @@ Theo bổ đề, |f| = f(S, T) – f(T, S) = c(S, T) – 0 = c(S, T).
 
 Chứng minh trên cũng là một cách tìm:
 
-1. Tìm luồng cực đại bằng Ford–Fulkerson ở chủ đề 30.
+1. Tìm luồng cực đại bằng Ford–Fulkerson ở [chủ đề 30](../30-ford-fulkerson/).
 2. Từ s, duyệt BFS hoặc DFS theo các cung xuôi chưa bão hòa và các cung ngược có luồng lớn hơn 0.
 3. Các đỉnh đến được tạo thành S. Các cung từ S sang T chính là chỗ hẹp nhất.
 
