@@ -46,7 +46,7 @@ Vì luồng trên mỗi cung không vượt quá khả năng thông qua:
 - |f| không vượt quá tổng khả năng thông qua của các cung **đi ra khỏi s**.
 - |f| không vượt quá tổng khả năng thông qua của các cung **đi vào t**.
 
-Trong hình, hai tổng này là 10 + 8 = 18 và 9 + 5 = 14, nên |f| ≤ 14. Chặn trên này chưa chắc đạt được, vì chỗ hẹp nhất có thể nằm ở giữa mạng. Chủ đề 29 dùng **lát cắt** để tìm chặn trên tốt nhất.
+Trong hình, hai tổng này là 10 + 8 = 18 và 9 + 5 = 14, nên |f| ≤ 14. Chặn trên này chưa chắc đạt được, vì chỗ hẹp nhất có thể nằm ở giữa mạng. [Chủ đề 29](../29-minimum-cut/) dùng **lát cắt** để tìm chặn trên tốt nhất.
 
 ### Vì sao không thể chỉ thêm dần luồng?
 

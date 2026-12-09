@@ -74,6 +74,14 @@ function checkSignedWeights(graph) {
   return null;
 }
 
+// Dùng làm validate cho các demo về luồng; trọng số là khả năng thông qua
+function checkNetwork(graph) {
+  if (!graph.directed) return 'Mạng phải là đồ thị có hướng. Hãy chọn "Có hướng".';
+  if (graph.vertices.length < 2) return 'Mạng cần có ít nhất hai đỉnh.';
+  const bad = graph.edges.find(e => !Number.isInteger(e.weight) || e.weight < 0);
+  return bad ? `Cung (${bad.from}, ${bad.to}) cần có khả năng thông qua là số nguyên không âm.` : null;
+}
+
 // Chọn đồ thị mẫu trong <select id="preset"> hoặc tự nhập trong <details id="graph-input">.
 // presets: [{ name, directed, edges, pos }]; gọi onBuild(graph) mỗi khi có đồ thị mới.
 // weighted: true nếu demo dùng đến trọng số (chỉ đổi lời hướng dẫn nhập).

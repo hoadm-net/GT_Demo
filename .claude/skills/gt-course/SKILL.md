@@ -67,7 +67,7 @@ Không tự thêm, bớt hay đổi thứ tự chủ đề nếu người dùng 
 
 ### Tuần 11 — Luồng cực đại trong mạng
 - [x] 28. `28-flow-network-fundamentals` — Mạng, luồng & bài toán luồng cực đại — Demo: không
-- [ ] 29. `29-minimum-cut` — Lát cắt nhỏ nhất — Demo: có
+- [x] 29. `29-minimum-cut` — Lát cắt nhỏ nhất — Demo: có
 - [ ] 30. `30-ford-fulkerson` — Thuật toán Ford–Fulkerson — Demo: có
 
 ## Quy ước
@@ -82,7 +82,7 @@ Không tự thêm, bớt hay đổi thứ tự chủ đề nếu người dùng 
 - `style.css`: giao diện; trạng thái đỉnh `current`, `waiting`, `done`; trạng thái cạnh `current`, `tree`, `back`, `forward`, `cross`.
 - `graph.js`: `Graph.parse(text, directed)`, `graph.adjacency()`, và `GraphView` (vẽ SVG, kéo thả đỉnh, cung có hướng, trọng số, ghi chú `note` cạnh đỉnh), `treeLayout` (vị trí vẽ rừng DFS), `treePath` (đường đi trong cây khung).
 - `player.js`: `Player` (tiến, lùi, chạy tự động, tốc độ, phím ← →).
-- `ui.js`: `$`, `el`, `renderChips`, `renderVertexTable`, `renderCode`, `renderRounds` (bảng từng vòng của Dijkstra, Bellman–Ford, Prim), `checkWeighted` (mọi cạnh phải có trọng số), `checkSignedWeights` (kiểm tra đồ thị có thể có trọng số âm), và `setupGraphInput` (đồ thị mẫu, tự nhập đồ thị).
+- `ui.js`: `$`, `el`, `renderChips`, `renderVertexTable`, `renderCode`, `renderRounds` (bảng từng vòng của Dijkstra, Bellman–Ford, Prim), `checkWeighted` (mọi cạnh phải có trọng số), `checkNetwork` (mạng: có hướng, khả năng thông qua nguyên không âm), `checkSignedWeights` (kiểm tra đồ thị có thể có trọng số âm), và `setupGraphInput` (đồ thị mẫu, tự nhập đồ thị).
 
 Trong `demo.js`, thuật toán là một hàm thuần trả về mảng các bước. Mỗi bước là bản sao đầy đủ của trạng thái, kèm `line` (dòng mã giả) và `text` (lời giải thích). Hàm `render(step, last)` chỉ vẽ lại theo bước đó.
 

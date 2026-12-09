@@ -53,7 +53,7 @@ Tài liệu và demo tương tác cho môn Thuật toán đồ thị (Graph Algo
 
 ## Tuần 11 — Luồng cực đại trong mạng
 - 28. [Mạng, luồng & bài toán luồng cực đại](./28-flow-network-fundamentals/)
-- 29. Lát cắt nhỏ nhất *(chưa soạn)*
+- 29. [Lát cắt nhỏ nhất](./29-minimum-cut/) — [demo](./29-minimum-cut/demo.html)
 - 30. Thuật toán Ford–Fulkerson *(chưa soạn)*
 
 Tuần 12 dành cho ôn tập.

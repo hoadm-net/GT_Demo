@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo Lát cắt nhỏ nhất</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .graph .vertex { cursor: pointer; }
+  .legend .cut::before { height: 4px; border: 0; border-radius: 2px; background: var(--current); vertical-align: 3px; }
+  #current td { text-align: left; }
+  .cuts { width: 100%; }
+  .cuts tr { cursor: pointer; }
+  .cuts td.later { color: #ced4da; }
+</style>
+</head>
+<body>
+  <h1>Lát cắt nhỏ nhất</h1>
+  <p class="subtitle">Xét lần lượt mọi lát cắt (S, T), hoặc bấm vào một đỉnh để chuyển đỉnh đó giữa S và T.</p>
+
+  <div class="panel controls">
+    <label>Mạng mẫu <select id="preset"></select></label>
+    <label>Đỉnh phát s <select id="source"></select></label>
+    <label>Đỉnh thu t <select id="sink"></select></label>
+    <label><input type="checkbox" id="show-flow"> Hiện luồng cực đại</label>
+  </div>
+
+  <div class="layout">
+    <div>
+      <div class="panel">
+        <div id="player"></div>
+        <div class="status" id="status" aria-live="polite"></div>
+        <svg id="graph"></svg>
+        <div class="legend">
+          <span class="waiting">Thuộc S</span>
+          <span class="done">Thuộc T</span>
+          <span class="cut">Cung từ S sang T, được tính</span>
+          <span class="back">Cung từ T về S, không tính</span>
+        </div>
+      </div>
+      <details class="panel" id="graph-input"></details>
+    </div>
+
+    <div>
+      <div class="panel">
+        <h2>Lát cắt đang xét</h2>
+        <div class="table-scroll"><table id="current"></table></div>
+      </div>
+      <div class="panel">
+        <h2 id="cuts-title"></h2>
+        <div class="table-scroll" id="cuts-box" style="max-height: 150px"><table class="rounds cuts" id="cuts"></table></div>
+        <p class="hint" style="margin-bottom: 0">Bấm vào một dòng để xem lát cắt đó. Nền xanh lá: nhỏ nhất trong các lát cắt đã xét.</p>
+      </div>
+      <div class="panel">
+        <h2>Mã giả</h2>
+        <div class="code" id="code"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/graph.js"></script>
+  <script src="../assets/player.js"></script>
+  <script src="../assets/ui.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>
