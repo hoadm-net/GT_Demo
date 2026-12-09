@@ -98,7 +98,7 @@ Kiểm tra một đồ thị có phải Euler hay nửa Euler không:
 - Tính bậc của các đỉnh và đếm số đỉnh bậc lẻ: O(n + m) với danh sách kề.
 - Kiểm tra (LT) bằng BFS hoặc DFS: O(n + m).
 
-Tổng cộng **O(n + m)**. Đây là điều đặc biệt: bài toán trông giống nhau nhưng đi qua mỗi **đỉnh** đúng một lần, học ở chủ đề 26, thì khó hơn rất nhiều.
+Tổng cộng **O(n + m)**. Đây là điều đặc biệt: bài toán trông giống nhau nhưng đi qua mỗi **đỉnh** đúng một lần, học ở [chủ đề 26](../26-hamilton-graph-fundamentals/), thì khó hơn rất nhiều.
 
 ## Ví dụ
 

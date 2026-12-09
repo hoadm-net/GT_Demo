@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 262" font-family="-apple-system, Segoe UI, Roboto, sans-serif" role="img" aria-label="Bốn đồ thị với đủ bốn khả năng có hoặc không có chu trình Euler và chu trình Hamilton">
+<rect width="800" height="262" fill="#fff"/>
+<path d="M100.0,27.0 L164.7,74.0" stroke="#2f9e44" stroke-width="4.5" fill="none"/>
+<path d="M100.0,27.0 L140.0,150.0" stroke="#adb5bd" stroke-width="2.4" fill="none"/>
+<path d="M100.0,27.0 L60.0,150.0" stroke="#adb5bd" stroke-width="2.4" fill="none"/>
+<path d="M100.0,27.0 L35.3,74.0" stroke="#2f9e44" stroke-width="4.5" fill="none"/>
+<path d="M164.7,74.0 L140.0,150.0" stroke="#2f9e44" stroke-width="4.5" fill="none"/>
+<path d="M164.7,74.0 L60.0,150.0" stroke="#adb5bd" stroke-width="2.4" fill="none"/>
+<path d="M164.7,74.0 L35.3,74.0" stroke="#adb5bd" stroke-width="2.4" fill="none"/>
+<path d="M140.0,150.0 L60.0,150.0" stroke="#2f9e44" stroke-width="4.5" fill="none"/>
+<path d="M140.0,150.0 L35.3,74.0" stroke="#adb5bd" stroke-width="2.4" fill="none"/>
+<path d="M60.0,150.0 L35.3,74.0" stroke="#2f9e44" stroke-width="4.5" fill="none"/>
+<circle cx="100.0" cy="27.0" r="17" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="100.0" y="32.0" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2430">0</text>
+<circle cx="164.7" cy="74.0" r="17" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="164.7" y="79.0" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2430">1</text>
+<circle cx="140.0" cy="150.0" r="17" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="140.0" y="155.0" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2430">2</text>
+<circle cx="60.0" cy="150.0" r="17" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="60.0" y="155.0" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2430">3</text>
+<circle cx="35.3" cy="74.0" r="17" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="35.3" y="79.0" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2430">4</text>
+<path d="M235,35 L235,155" stroke="#adb5bd" stroke-width="2.4" fill="none"/>
+<path d="M235,35 L300,95" stroke="#adb5bd" stroke-width="2.4" fill="none"/>
+<path d="M235,155 L300,95" stroke="#adb5bd" stroke-width="2.4" fill="none"/>
+<path d="M300,95 L365,35" stroke="#adb5bd" stroke-width="2.4" fill="none"/>
+<path d="M300,95 L365,155" stroke="#adb5bd" stroke-width="2.4" fill="none"/>
+<path d="M365,35 L365,155" stroke="#adb5bd" stroke-width="2.4" fill="none"/>
+<circle cx="235" cy="35" r="17" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="235" y="40" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2430">0</text>
+<circle cx="235" cy="155" r="17" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="235" y="160" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2430">1</text>
+<circle cx="300" cy="95" r="17" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="300" y="100" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2430">2</text>
+<circle cx="365" cy="35" r="17" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="365" y="40" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2430">3</text>
+<circle cx="365" cy="155" r="17" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="365" y="160" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2430">4</text>
+<path d="M440,35 L560,35" stroke="#2f9e44" stroke-width="4.5" fill="none"/>
+<path d="M560,35 L560,155" stroke="#2f9e44" stroke-width="4.5" fill="none"/>
+<path d="M560,155 L440,155" stroke="#2f9e44" stroke-width="4.5" fill="none"/>
+<path d="M440,35 L440,155" stroke="#2f9e44" stroke-width="4.5" fill="none"/>
+<path d="M440,35 L560,155" stroke="#adb5bd" stroke-width="2.4" fill="none"/>
+<path d="M560,35 L440,155" stroke="#adb5bd" stroke-width="2.4" fill="none"/>
+<circle cx="440" cy="35" r="17" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="440" y="40" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2430">0</text>
+<circle cx="560" cy="35" r="17" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="560" y="40" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2430">1</text>
+<circle cx="560" cy="155" r="17" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="560" y="160" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2430">2</text>
+<circle cx="440" cy="155" r="17" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="440" y="160" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2430">3</text>
+<path d="M660,35 L630,155" stroke="#adb5bd" stroke-width="2.4" fill="none"/>
+<path d="M660,35 L700,155" stroke="#adb5bd" stroke-width="2.4" fill="none"/>
+<path d="M660,35 L770,155" stroke="#adb5bd" stroke-width="2.4" fill="none"/>
+<path d="M740,35 L630,155" stroke="#adb5bd" stroke-width="2.4" fill="none"/>
+<path d="M740,35 L700,155" stroke="#adb5bd" stroke-width="2.4" fill="none"/>
+<path d="M740,35 L770,155" stroke="#adb5bd" stroke-width="2.4" fill="none"/>
+<circle cx="660" cy="35" r="17" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="660" y="40" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2430">0</text>
+<circle cx="740" cy="35" r="17" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="740" y="40" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2430">1</text>
+<circle cx="630" cy="155" r="17" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="630" y="160" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2430">2</text>
+<circle cx="700" cy="155" r="17" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="700" y="160" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2430">3</text>
+<circle cx="770" cy="155" r="17" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="770" y="160" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2430">4</text>
+<text x="100" y="207" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2430">H₁ = K₅</text>
+<text x="100" y="229" text-anchor="middle" font-size="13" font-weight="500" fill="#6b7280">Euler: có</text>
+<text x="100" y="248" text-anchor="middle" font-size="13" font-weight="500" fill="#6b7280">Hamilton: có</text>
+<text x="300" y="207" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2430">H₂</text>
+<text x="300" y="229" text-anchor="middle" font-size="13" font-weight="500" fill="#6b7280">Euler: có</text>
+<text x="300" y="248" text-anchor="middle" font-size="13" font-weight="500" fill="#6b7280">Hamilton: không</text>
+<text x="500" y="207" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2430">H₃ = K₄</text>
+<text x="500" y="229" text-anchor="middle" font-size="13" font-weight="500" fill="#6b7280">Euler: không</text>
+<text x="500" y="248" text-anchor="middle" font-size="13" font-weight="500" fill="#6b7280">Hamilton: có</text>
+<text x="700" y="207" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2430">H₄ = K₂,₃</text>
+<text x="700" y="229" text-anchor="middle" font-size="13" font-weight="500" fill="#6b7280">Euler: không</text>
+<text x="700" y="248" text-anchor="middle" font-size="13" font-weight="500" fill="#6b7280">Hamilton: không</text>
+</svg>

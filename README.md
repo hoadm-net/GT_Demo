@@ -48,7 +48,7 @@ Tài liệu và demo tương tác cho môn Thuật toán đồ thị (Graph Algo
 - 25. [Thuật toán tìm chu trình, đường đi Euler](./25-euler-circuit-algorithm/) — [demo](./25-euler-circuit-algorithm/demo.html)
 
 ## Tuần 10 — Đồ thị Hamilton
-- 26. Đồ thị Hamilton: định nghĩa & định lý *(chưa soạn)*
+- 26. [Đồ thị Hamilton: định nghĩa & định lý](./26-hamilton-graph-fundamentals/)
 - 27. Tìm chu trình Hamilton bằng quay lui *(chưa soạn)*
 
 ## Tuần 11 — Luồng cực đại trong mạng
