@@ -51,7 +51,7 @@ Không tự thêm, bớt hay đổi thứ tự chủ đề nếu người dùng 
 
 ### Tuần 7 — Cây khung
 - [x] 20. `20-spanning-tree` — Cây khung & thuật toán tìm cây khung — Demo: có
-- [ ] 21. `21-minimum-spanning-tree` — Cây khung nhỏ nhất: định nghĩa — Demo: không
+- [x] 21. `21-minimum-spanning-tree` — Cây khung nhỏ nhất: định nghĩa — Demo: không
 
 ### Tuần 8 — Cây khung nhỏ nhất
 - [ ] 22. `22-kruskal` — Thuật toán Kruskal — Demo: có

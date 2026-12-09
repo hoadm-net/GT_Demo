@@ -42,7 +42,7 @@ Nếu G không liên thông, mỗi thành phần liên thông có một cây khu
 | Chu trình Cₙ | n (bỏ một trong n cạnh) |
 | Đồ thị đầy đủ Kₙ | nⁿ⁻² (định lý Cayley), ví dụ K₅ có 125 |
 
-Số cây khung có thể rất lớn. Khi các cạnh có trọng số, không thể liệt kê hết để chọn cây tốt nhất. Đó là bài toán cây khung nhỏ nhất ở chủ đề 21.
+Số cây khung có thể rất lớn. Khi các cạnh có trọng số, không thể liệt kê hết để chọn cây tốt nhất. Đó là bài toán cây khung nhỏ nhất ở [chủ đề 21](../21-minimum-spanning-tree/).
 
 ### Cách 1: dùng BFS hoặc DFS
 

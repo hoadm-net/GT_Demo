@@ -37,7 +37,7 @@ Tài liệu và demo tương tác cho môn Thuật toán đồ thị (Graph Algo
 
 ## Tuần 7 — Cây khung
 - 20. [Cây khung & thuật toán tìm cây khung](./20-spanning-tree/) — [demo](./20-spanning-tree/demo.html)
-- 21. Cây khung nhỏ nhất: định nghĩa *(chưa soạn)*
+- 21. [Cây khung nhỏ nhất: định nghĩa](./21-minimum-spanning-tree/)
 
 ## Tuần 8 — Cây khung nhỏ nhất
 - 22. Thuật toán Kruskal *(chưa soạn)*
