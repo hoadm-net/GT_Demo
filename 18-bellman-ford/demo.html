@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo Thuật toán Bellman–Ford</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <h1>Thuật toán Bellman–Ford</h1>
+  <p class="subtitle">Mỗi lượt nới lỏng tất cả các cạnh, tối đa n – 1 lượt. Con số ghi bên mỗi đỉnh là dist.</p>
+
+  <div class="panel controls">
+    <label>Đồ thị mẫu <select id="preset"></select></label>
+    <label>Thứ tự xét cạnh
+      <select id="order">
+        <option value="list">Theo danh sách</option>
+        <option value="reverse">Ngược lại</option>
+      </select>
+    </label>
+    <label>Đỉnh nguồn s <select id="source"></select></label>
+    <label>Xem đường đi đến <select id="target"></select></label>
+  </div>
+
+  <div class="layout">
+    <div>
+      <div class="panel">
+        <div id="player"></div>
+        <div class="status" id="status" aria-live="polite"></div>
+        <h2 style="margin-top: 12px" id="pass"></h2>
+        <div class="chips" id="arcs" style="margin-bottom: 0"></div>
+        <svg id="graph"></svg>
+        <div class="legend">
+          <span>Chưa đến được</span>
+          <span class="waiting">Đã có dist</span>
+          <span class="current">Đang xét, hoặc thuộc đường đi</span>
+          <span class="tree">Cạnh (parent[v], v)</span>
+          <span class="back">Chu trình âm</span>
+        </div>
+      </div>
+      <details class="panel" id="graph-input"></details>
+    </div>
+
+    <div>
+      <div class="panel">
+        <h2>Bảng giải từng lượt</h2>
+        <div class="table-scroll"><table class="rounds" id="rounds"></table></div>
+        <p class="hint" style="margin-bottom: 0">Mỗi ô ghi dist (parent) khi hết lượt. Ô màu xanh là dist giảm trong lượt đó. Lượt 0 là lúc khởi tạo.</p>
+      </div>
+      <div class="panel">
+        <h2>Mã giả</h2>
+        <div class="code" id="code"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/graph.js"></script>
+  <script src="../assets/player.js"></script>
+  <script src="../assets/ui.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>

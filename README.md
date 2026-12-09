@@ -32,7 +32,7 @@ Tài liệu và demo tương tác cho môn Thuật toán đồ thị (Graph Algo
 
 ## Tuần 6 — Đường đi ngắn nhất: Bellman–Ford, Floyd–Warshall
 - 17. [Vấn đề của Dijkstra với trọng số âm](./17-dijkstra-negative-weights/) — [demo](./17-dijkstra-negative-weights/demo.html)
-- 18. Thuật toán Bellman–Ford *(chưa soạn)*
+- 18. [Thuật toán Bellman–Ford](./18-bellman-ford/) — [demo](./18-bellman-ford/demo.html)
 - 19. Thuật toán Floyd–Warshall *(chưa soạn)*
 
 ## Tuần 7 — Cây khung

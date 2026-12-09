@@ -237,14 +237,7 @@ setupGraphInput({
   presets: PRESETS,
   view,
   weighted: true,
-  validate: g => {
-    const bad = g.edges.find(e => !Number.isInteger(e.weight));
-    if (bad) return `Cạnh ${bad.from} – ${bad.to} cần có trọng số là số nguyên.`;
-    if (!g.directed && g.edges.some(e => e.weight < 0)) {
-      return 'Trong đồ thị vô hướng, một cạnh âm đã tạo ra chu trình âm. Hãy chọn "Có hướng".';
-    }
-    return null;
-  },
+  validate: checkSignedWeights,
   onBuild: g => {
     graph = g;
     $('source').replaceChildren(...g.vertices.map(v => new Option(v, v)));

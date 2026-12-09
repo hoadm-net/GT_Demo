@@ -36,10 +36,11 @@ function renderCode(box, lines, active) {
   box.replaceChildren(...lines.map((text, i) => el('div', text, on.includes(i) ? 'active' : '')));
 }
 
-// Bảng từng vòng của Dijkstra: mỗi dòng một vòng, mỗi ô ghi "dist (parent)".
+// Bảng dist từng vòng (Dijkstra, Bellman–Ford): mỗi dòng một vòng, mỗi ô ghi "dist (parent)".
 // rounds: [{ labels: Map v -> { dist, parent }, closed: Set, pick }], pick là đỉnh được chốt ở vòng đó.
 // Dòng đang cập nhật có pick = null, kèm v (đỉnh đang xét) và changed (Set các đỉnh vừa giảm dist).
-function renderRounds(table, vertices, rounds) {
+// title: tên cột đầu; first: số thứ tự của dòng đầu tiên.
+function renderRounds(table, vertices, rounds, { title = 'Vòng', first = 1 } = {}) {
   const row = (title, cells) => {
     const tr = document.createElement('tr');
     tr.append(el('th', title), ...cells);
@@ -52,9 +53,19 @@ function renderRounds(table, vertices, rounds) {
     return el('td', text, v === r.pick ? 'picked' : v === r.v ? 'current' : r.changed?.has(v) ? 'changed' : '');
   };
   table.replaceChildren(
-    row('Vòng', vertices.map(v => el('th', v))),
-    ...rounds.map((r, i) => row(i + 1, vertices.map(v => cell(r, v)))),
+    row(title, vertices.map(v => el('th', v))),
+    ...rounds.map((r, i) => row(i + first, vertices.map(v => cell(r, v)))),
   );
+}
+
+// Dùng làm validate cho các demo cho phép trọng số âm
+function checkSignedWeights(graph) {
+  const bad = graph.edges.find(e => !Number.isInteger(e.weight));
+  if (bad) return `Cạnh ${bad.from} – ${bad.to} cần có trọng số là số nguyên.`;
+  if (!graph.directed && graph.edges.some(e => e.weight < 0)) {
+    return 'Trong đồ thị vô hướng, một cạnh âm đã tạo ra chu trình âm. Hãy chọn "Có hướng".';
+  }
+  return null;
 }
 
 // Chọn đồ thị mẫu trong <select id="preset"> hoặc tự nhập trong <details id="graph-input">.
