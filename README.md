@@ -40,7 +40,7 @@ Tài liệu và demo tương tác cho môn Thuật toán đồ thị (Graph Algo
 - 21. [Cây khung nhỏ nhất: định nghĩa](./21-minimum-spanning-tree/)
 
 ## Tuần 8 — Cây khung nhỏ nhất
-- 22. Thuật toán Kruskal *(chưa soạn)*
+- 22. [Thuật toán Kruskal](./22-kruskal/) — [demo](./22-kruskal/demo.html)
 - 23. Thuật toán Prim *(chưa soạn)*
 
 ## Tuần 9 — Đồ thị Euler

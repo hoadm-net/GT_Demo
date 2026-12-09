@@ -253,3 +253,14 @@ function treeLayout(order, parent, edges) {
   const bend = e => chosen.get(e);
   return { pos, bend };
 }
+
+// Các cạnh trên đường đi từ u đến v trong cây (hoặc rừng) vô hướng tree, hoặc null nếu không có
+function treePath(tree, u, v, from = null) {
+  if (u === v) return [];
+  for (const e of tree) {
+    if (e === from || (e.from !== u && e.to !== u)) continue;
+    const rest = treePath(tree, e.from === u ? e.to : e.from, v, e);
+    if (rest) return [e, ...rest];
+  }
+  return null;
+}

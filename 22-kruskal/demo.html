@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo Thuật toán Kruskal</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <h1>Thuật toán Kruskal</h1>
+  <p class="subtitle">Xét các cạnh từ nhẹ đến nặng, chọn cạnh nếu nó không tạo chu trình. Mỗi màu là một tập đỉnh đã nối với nhau, nhãn bên cạnh đỉnh là gốc của tập.</p>
+
+  <div class="panel controls">
+    <label>Đồ thị mẫu <select id="preset"></select></label>
+  </div>
+
+  <div class="layout">
+    <div>
+      <div class="panel">
+        <div id="player"></div>
+        <div class="status" id="status" aria-live="polite"></div>
+        <h2 style="margin-top: 12px" id="list-title"></h2>
+        <div class="chips" id="list" style="margin-bottom: 0"></div>
+        <svg id="graph"></svg>
+        <div class="legend">
+          <span class="current">Đang xét</span>
+          <span class="tree">Cạnh đã chọn</span>
+          <span class="back">Cạnh bị loại vì tạo chu trình với các cạnh màu cam</span>
+        </div>
+      </div>
+      <details class="panel" id="graph-input"></details>
+    </div>
+
+    <div>
+      <div class="panel">
+        <h2 id="tree-title"></h2>
+        <div class="chips" id="tree" style="margin-bottom: 0"></div>
+      </div>
+      <div class="panel">
+        <h2>Các tập rời nhau</h2>
+        <div class="table-scroll"><table id="sets"></table></div>
+        <p class="hint" style="margin-bottom: 0">Gốc có parent là chính nó. size chỉ dùng ở gốc. Cột được tô là hai đầu của cạnh đang xét.</p>
+      </div>
+      <div class="panel">
+        <h2>Mã giả</h2>
+        <div class="code" id="code"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/graph.js"></script>
+  <script src="../assets/player.js"></script>
+  <script src="../assets/ui.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>

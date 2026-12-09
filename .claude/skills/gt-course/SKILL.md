@@ -54,7 +54,7 @@ Không tự thêm, bớt hay đổi thứ tự chủ đề nếu người dùng 
 - [x] 21. `21-minimum-spanning-tree` — Cây khung nhỏ nhất: định nghĩa — Demo: không
 
 ### Tuần 8 — Cây khung nhỏ nhất
-- [ ] 22. `22-kruskal` — Thuật toán Kruskal — Demo: có
+- [x] 22. `22-kruskal` — Thuật toán Kruskal — Demo: có
 - [ ] 23. `23-prim` — Thuật toán Prim — Demo: có
 
 ### Tuần 9 — Đồ thị Euler
@@ -80,7 +80,7 @@ Không tự thêm, bớt hay đổi thứ tự chủ đề nếu người dùng 
 ## Phần dùng chung trong `assets/`
 
 - `style.css`: giao diện; trạng thái đỉnh `current`, `waiting`, `done`; trạng thái cạnh `current`, `tree`, `back`, `forward`, `cross`.
-- `graph.js`: `Graph.parse(text, directed)`, `graph.adjacency()`, và `GraphView` (vẽ SVG, kéo thả đỉnh, cung có hướng, trọng số, ghi chú `note` cạnh đỉnh), `treeLayout` (vị trí vẽ rừng DFS).
+- `graph.js`: `Graph.parse(text, directed)`, `graph.adjacency()`, và `GraphView` (vẽ SVG, kéo thả đỉnh, cung có hướng, trọng số, ghi chú `note` cạnh đỉnh), `treeLayout` (vị trí vẽ rừng DFS), `treePath` (đường đi trong cây khung).
 - `player.js`: `Player` (tiến, lùi, chạy tự động, tốc độ, phím ← →).
 - `ui.js`: `$`, `el`, `renderChips`, `renderVertexTable`, `renderCode`, `renderRounds` (bảng dist từng vòng của Dijkstra, Bellman–Ford), `checkSignedWeights` (kiểm tra đồ thị có thể có trọng số âm), và `setupGraphInput` (đồ thị mẫu, tự nhập đồ thị).
 

@@ -96,7 +96,7 @@ SpanningTreeByEdges(G)
 
 Cạnh (u, v) tạo ra chu trình khi và chỉ khi trong T đã có đường đi giữa u và v, tức là chúng thuộc **cùng một thành phần**. Cách đơn giản nhất để theo dõi là gán cho mỗi đỉnh một nhãn thành phần. Khi gộp, đổi nhãn của cả một thành phần sang nhãn của thành phần kia.
 
-Cách này làm việc được với **mọi thứ tự cạnh**, và mỗi thứ tự có thể cho một cây khác nhau. Thuật toán Kruskal ở chủ đề 22 chính là cách này với các cạnh được xếp theo trọng số tăng dần.
+Cách này làm việc được với **mọi thứ tự cạnh**, và mỗi thứ tự có thể cho một cây khác nhau. Thuật toán Kruskal ở [chủ đề 22](../22-kruskal/) chính là cách này với các cạnh được xếp theo trọng số tăng dần.
 
 ### Đổi cạnh để được cây khung khác
 

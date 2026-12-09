@@ -69,6 +69,8 @@ textarea { width: 100%; min-height: 150px; padding: 8px 10px; font-family: ui-mo
 .graph .vertex.comp-3 circle { fill: #ffdeeb; stroke: #d6336c; }
 .graph .vertex.comp-4 circle { fill: #c3fae8; stroke: #0ca678; }
 .graph .vertex.comp-5 circle { fill: #e9ecef; stroke: #495057; }
+.graph .vertex.comp-6 circle { fill: #f4e3d7; stroke: #a0522d; }
+.graph .vertex.comp-7 circle { fill: #e9fac8; stroke: #74b816; }
 /* Đỉnh đang xét nhưng vẫn giữ màu nền của nhóm */
 .graph .vertex.current.waiting circle, .graph .vertex.current.done circle, .graph .vertex.current[class*="comp-"] circle { stroke: var(--current); }
 .graph .vertex .note { fill: var(--accent); stroke: #fff; stroke-width: 5px; paint-order: stroke; }
