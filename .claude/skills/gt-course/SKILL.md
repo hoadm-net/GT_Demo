@@ -70,6 +70,9 @@ Không tự thêm, bớt hay đổi thứ tự chủ đề nếu người dùng 
 - [x] 29. `29-minimum-cut` — Lát cắt nhỏ nhất — Demo: có
 - [x] 30. `30-ford-fulkerson` — Thuật toán Ford–Fulkerson — Demo: có
 
+### Tuần 12 — Ôn tập (ngoài 30 chủ đề)
+- [x] `review` — `README.md`: 24 câu hỏi có đáp án; `mock-exam.md`: đề thi thử tự luận 90 phút
+
 ## Quy ước
 
 - Tên folder: tiếng Anh, kebab-case, số thứ tự 2 chữ số. Nội dung và giao diện: tiếng Việt.

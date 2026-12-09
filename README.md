@@ -56,7 +56,9 @@ Tài liệu và demo tương tác cho môn Thuật toán đồ thị (Graph Algo
 - 29. [Lát cắt nhỏ nhất](./29-minimum-cut/) — [demo](./29-minimum-cut/demo.html)
 - 30. [Thuật toán Ford–Fulkerson](./30-ford-fulkerson/) — [demo](./30-ford-fulkerson/demo.html)
 
-Tuần 12 dành cho ôn tập.
+## Tuần 12 — Ôn tập
+- [Bộ câu hỏi ôn tập](./review/)
+- [Đề thi thử](./review/mock-exam.md)
 
 ---
 

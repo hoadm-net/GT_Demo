@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 260" width="500" font-family="-apple-system, Segoe UI, Roboto, sans-serif" role="img" aria-label="Đồ thị: s a 6, s b 7, a c 4, a d 3, b d 5, d c 6, c t 9, d t 4">
+<rect width="500" height="260" fill="#fff"/>
+<path d="M40.0,130.0 L136.0,58.0" stroke="#868e96" stroke-width="2.2"/><polygon points="144.0,52.0 139.6,62.8 132.4,53.2" fill="#868e96"/>
+<path d="M40.0,130.0 L136.0,202.0" stroke="#868e96" stroke-width="2.2"/><polygon points="144.0,208.0 132.4,206.8 139.6,197.2" fill="#868e96"/>
+<path d="M160.0,40.0 L310.0,40.0" stroke="#868e96" stroke-width="2.2"/><polygon points="320.0,40.0 310.0,46.0 310.0,34.0" fill="#868e96"/>
+<path d="M160.0,40.0 L318.8,198.8" stroke="#868e96" stroke-width="2.2"/><polygon points="325.9,205.9 314.5,203.0 323.0,194.5" fill="#868e96"/>
+<path d="M160.0,220.0 L310.0,220.0" stroke="#868e96" stroke-width="2.2"/><polygon points="320.0,220.0 310.0,226.0 310.0,214.0" fill="#868e96"/>
+<path d="M340.0,220.0 L340.0,70.0" stroke="#868e96" stroke-width="2.2"/><polygon points="340.0,60.0 346.0,70.0 334.0,70.0" fill="#868e96"/>
+<path d="M340.0,40.0 L436.0,112.0" stroke="#868e96" stroke-width="2.2"/><polygon points="444.0,118.0 432.4,116.8 439.6,107.2" fill="#868e96"/>
+<path d="M340.0,220.0 L436.0,148.0" stroke="#868e96" stroke-width="2.2"/><polygon points="444.0,142.0 439.6,152.8 432.4,143.2" fill="#868e96"/>
+<text x="92.2" y="79.6" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2430">6</text>
+<text x="107.8" y="169.6" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2430">7</text>
+<text x="250.0" y="32.0" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2430">4</text>
+<text x="259.2" y="125.8" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2430">3</text>
+<text x="250.0" y="212.0" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2430">5</text>
+<text x="353.0" y="135.0" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2430">6</text>
+<text x="407.8" y="79.6" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2430">9</text>
+<text x="392.2" y="169.6" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2430">4</text>
+<circle cx="40" cy="130" r="18" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="40" y="135" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2430">s</text>
+<circle cx="160" cy="40" r="18" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="160" y="45" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2430">a</text>
+<circle cx="160" cy="220" r="18" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="160" y="225" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2430">b</text>
+<circle cx="340" cy="40" r="18" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="340" y="45" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2430">c</text>
+<circle cx="340" cy="220" r="18" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="340" y="225" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2430">d</text>
+<circle cx="460" cy="130" r="18" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><text x="460" y="135" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2430">t</text>
+</svg>
