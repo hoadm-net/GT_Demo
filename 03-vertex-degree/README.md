@@ -30,7 +30,7 @@ Tên định lý đến từ hình ảnh quen thuộc: mỗi cái bắt tay có 
 
 **Chứng minh.** Tổng bậc bằng 2m nên là số chẵn. Tổng của các bậc chẵn cũng là số chẵn, do đó tổng của các bậc lẻ phải chẵn. Tổng của một số lượng lẻ các số lẻ là số lẻ, vì vậy số đỉnh bậc lẻ phải là số chẵn.
 
-Hệ quả này được dùng lại khi học đồ thị Euler ở tuần 9.
+Hệ quả này được dùng lại khi học đồ thị Euler ở [chủ đề 24](../24-euler-graph-fundamentals/).
 
 ### Định lý cho đồ thị có hướng
 

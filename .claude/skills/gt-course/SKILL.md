@@ -58,7 +58,7 @@ Không tự thêm, bớt hay đổi thứ tự chủ đề nếu người dùng 
 - [x] 23. `23-prim` — Thuật toán Prim — Demo: có
 
 ### Tuần 9 — Đồ thị Euler
-- [ ] 24. `24-euler-graph-fundamentals` — Đồ thị Euler: định nghĩa & định lý — Demo: không
+- [x] 24. `24-euler-graph-fundamentals` — Đồ thị Euler: định nghĩa & định lý — Demo: không
 - [ ] 25. `25-euler-circuit-algorithm` — Thuật toán tìm chu trình, đường đi Euler — Demo: có
 
 ### Tuần 10 — Đồ thị Hamilton

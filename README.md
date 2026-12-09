@@ -44,7 +44,7 @@ Tài liệu và demo tương tác cho môn Thuật toán đồ thị (Graph Algo
 - 23. [Thuật toán Prim](./23-prim/) — [demo](./23-prim/demo.html)
 
 ## Tuần 9 — Đồ thị Euler
-- 24. Đồ thị Euler: định nghĩa & định lý *(chưa soạn)*
+- 24. [Đồ thị Euler: định nghĩa & định lý](./24-euler-graph-fundamentals/)
 - 25. Thuật toán tìm chu trình, đường đi Euler *(chưa soạn)*
 
 ## Tuần 10 — Đồ thị Hamilton
