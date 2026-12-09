@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo Thuật toán Floyd–Warshall</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  /* Ô nhỏ hơn để hai ma trận nằm cạnh nhau */
+  .matrix th, .matrix td { min-width: 31px; height: 32px; padding: 3px 4px; white-space: nowrap; }
+</style>
+</head>
+<body>
+  <h1>Thuật toán Floyd–Warshall</h1>
+  <p class="subtitle">Lần lượt cho phép từng đỉnh k làm đỉnh trung gian, và xem đi qua k có ngắn hơn không với mọi cặp (i, j).</p>
+
+  <div class="panel controls">
+    <label>Đồ thị mẫu <select id="preset"></select></label>
+    <label>Mỗi bước là
+      <select id="detail">
+        <option value="cell">Một cặp (i, j)</option>
+        <option value="round">Cả một vòng k</option>
+      </select>
+    </label>
+    <label>Xem đường đi từ <select id="from"></select></label>
+    <label>đến <select id="to"></select></label>
+  </div>
+
+  <div class="layout">
+    <div>
+      <div class="panel">
+        <div id="player"></div>
+        <div class="status" id="status" aria-live="polite"></div>
+        <svg id="graph"></svg>
+        <div class="legend">
+          <span class="done">Đã làm trung gian</span>
+          <span class="current">Trung gian k, hoặc thuộc đường đi</span>
+          <span class="waiting">i và j</span>
+          <span class="back">Chu trình âm</span>
+        </div>
+      </div>
+      <details class="panel" id="graph-input"></details>
+    </div>
+
+    <div>
+      <div class="panel">
+        <div style="display: flex; flex-wrap: wrap; gap: 14px 16px">
+          <div><h2>Ma trận D</h2><table class="matrix" id="dist"></table></div>
+          <div><h2>Ma trận next</h2><table class="matrix" id="next"></table></div>
+        </div>
+        <p class="hint" style="margin-bottom: 0">Viền xanh dương: dòng k và cột k. Nền xanh lá: ô giảm ở vòng k này. Bấm vào một ô để xem đường đi ngắn nhất của cặp đó.</p>
+      </div>
+      <div class="panel">
+        <h2>Mã giả</h2>
+        <div class="code" id="code"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/graph.js"></script>
+  <script src="../assets/player.js"></script>
+  <script src="../assets/ui.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>

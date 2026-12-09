@@ -47,7 +47,7 @@ Không tự thêm, bớt hay đổi thứ tự chủ đề nếu người dùng 
 ### Tuần 6 — Đường đi ngắn nhất: Bellman–Ford, Floyd–Warshall
 - [x] 17. `17-dijkstra-negative-weights` — Vấn đề của Dijkstra với trọng số âm — Demo: có
 - [x] 18. `18-bellman-ford` — Thuật toán Bellman–Ford — Demo: có
-- [ ] 19. `19-floyd-warshall` — Thuật toán Floyd–Warshall — Demo: có
+- [x] 19. `19-floyd-warshall` — Thuật toán Floyd–Warshall — Demo: có
 
 ### Tuần 7 — Cây khung
 - [ ] 20. `20-spanning-tree` — Cây khung & thuật toán tìm cây khung — Demo: có

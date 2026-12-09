@@ -66,7 +66,7 @@ Khi tìm được đường ngắn hơn đến một đỉnh đã chốt, ta c�
 |---|---|
 | Mọi trọng số không âm | Dijkstra |
 | Có hướng, có cạnh âm | [Bellman–Ford](../18-bellman-ford/) (chủ đề 18), phát hiện được cả chu trình âm |
-| Cần khoảng cách giữa mọi cặp đỉnh, có thể có cạnh âm | Floyd–Warshall (chủ đề 19) |
+| Cần khoảng cách giữa mọi cặp đỉnh, có thể có cạnh âm | [Floyd–Warshall](../19-floyd-warshall/) (chủ đề 19) |
 | Vô hướng, có cạnh âm | Không dùng được các thuật toán trên, vì một cạnh âm đã tạo ra chu trình âm (xem [chủ đề 15](../15-shortest-path-problem/)) |
 
 ## Độ phức tạp
