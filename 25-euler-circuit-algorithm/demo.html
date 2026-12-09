@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo Tìm chu trình, đường đi Euler</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <h1>Tìm chu trình, đường đi Euler</h1>
+  <p class="subtitle">Đi qua mỗi cạnh đúng một lần. Ở bước cuối, số ghi trên mỗi cạnh là thứ tự đi qua cạnh đó.</p>
+
+  <div class="panel controls">
+    <label>Đồ thị mẫu <select id="preset"></select></label>
+    <label>Thuật toán
+      <select id="method">
+        <option value="hierholzer">Hierholzer (dùng ngăn xếp)</option>
+        <option value="fleury">Fleury (tránh cầu)</option>
+      </select>
+    </label>
+    <label id="source-label">Đỉnh bắt đầu <select id="source"></select></label>
+  </div>
+
+  <div class="layout">
+    <div>
+      <div class="panel">
+        <div id="player"></div>
+        <div class="status" id="status" aria-live="polite"></div>
+        <svg id="graph"></svg>
+        <div class="legend" id="legend"></div>
+      </div>
+      <details class="panel" id="graph-input"></details>
+    </div>
+
+    <div>
+      <div class="panel" id="work">
+        <div id="stack-box">
+          <h2>Ngăn xếp S (phần tử trên cùng ở bên phải)</h2>
+          <div class="chips" id="stack"></div>
+        </div>
+        <h2 id="result-title"></h2>
+        <div class="chips" id="result" style="margin-bottom: 0"></div>
+      </div>
+      <div class="panel">
+        <h2 id="degree-title"></h2>
+        <div class="table-scroll"><table id="degree"></table></div>
+      </div>
+      <div class="panel">
+        <h2>Mã giả</h2>
+        <div class="code" id="code"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/graph.js"></script>
+  <script src="../assets/player.js"></script>
+  <script src="../assets/ui.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>

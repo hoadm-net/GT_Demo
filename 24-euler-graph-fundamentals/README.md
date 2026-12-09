@@ -52,7 +52,7 @@ Không có trường hợp số lẻ, vì [số đỉnh bậc lẻ luôn chẵn]
 3. Bỏ các cạnh của C đi, mọi bậc vẫn chẵn. Làm lại bước 1 từ v với các cạnh còn lại, ta được một chu trình C' đi qua v. **Ghép C' vào C** tại v, ta được một chu trình dài hơn.
 4. Số cạnh hữu hạn, nên lặp lại sẽ được chu trình Euler.
 
-Chứng minh này cũng chính là một thuật toán, gọi là thuật toán Hierholzer, được học ở chủ đề 25.
+Chứng minh này cũng chính là một thuật toán, gọi là thuật toán Hierholzer, được học ở [chủ đề 25](../25-euler-circuit-algorithm/).
 
 ### Chứng minh định lý 2
 

@@ -59,7 +59,7 @@ Không tự thêm, bớt hay đổi thứ tự chủ đề nếu người dùng 
 
 ### Tuần 9 — Đồ thị Euler
 - [x] 24. `24-euler-graph-fundamentals` — Đồ thị Euler: định nghĩa & định lý — Demo: không
-- [ ] 25. `25-euler-circuit-algorithm` — Thuật toán tìm chu trình, đường đi Euler — Demo: có
+- [x] 25. `25-euler-circuit-algorithm` — Thuật toán tìm chu trình, đường đi Euler — Demo: có
 
 ### Tuần 10 — Đồ thị Hamilton
 - [ ] 26. `26-hamilton-graph-fundamentals` — Đồ thị Hamilton: định nghĩa & định lý — Demo: không
