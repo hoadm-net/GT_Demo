@@ -66,7 +66,7 @@ Không tự thêm, bớt hay đổi thứ tự chủ đề nếu người dùng 
 - [x] 27. `27-hamilton-backtracking` — Tìm chu trình Hamilton bằng quay lui — Demo: có
 
 ### Tuần 11 — Luồng cực đại trong mạng
-- [ ] 28. `28-flow-network-fundamentals` — Mạng, luồng & bài toán luồng cực đại — Demo: không
+- [x] 28. `28-flow-network-fundamentals` — Mạng, luồng & bài toán luồng cực đại — Demo: không
 - [ ] 29. `29-minimum-cut` — Lát cắt nhỏ nhất — Demo: có
 - [ ] 30. `30-ford-fulkerson` — Thuật toán Ford–Fulkerson — Demo: có
 

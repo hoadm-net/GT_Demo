@@ -52,7 +52,7 @@ Tài liệu và demo tương tác cho môn Thuật toán đồ thị (Graph Algo
 - 27. [Tìm chu trình Hamilton bằng quay lui](./27-hamilton-backtracking/) — [demo](./27-hamilton-backtracking/demo.html)
 
 ## Tuần 11 — Luồng cực đại trong mạng
-- 28. Mạng, luồng & bài toán luồng cực đại *(chưa soạn)*
+- 28. [Mạng, luồng & bài toán luồng cực đại](./28-flow-network-fundamentals/)
 - 29. Lát cắt nhỏ nhất *(chưa soạn)*
 - 30. Thuật toán Ford–Fulkerson *(chưa soạn)*
 

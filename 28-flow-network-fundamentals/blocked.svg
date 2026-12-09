@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 212" font-family="-apple-system, Segoe UI, Roboto, sans-serif" role="img" aria-label="Một luồng không thêm được theo đường trực tiếp nhưng chưa cực đại, bên cạnh luồng cực đại">
+<rect width="530" height="212" fill="#fff"/>
+<path d="M40,90 L105.0,46.6" stroke="#e03131" stroke-width="3.6"/><polygon points="113.4,41.1 108.4,51.6 101.7,41.6" fill="#e03131"/>
+<text x="71.0" y="54.0" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2430">1/1</text>
+<path d="M40,90 L105.0,133.4" stroke="#adb5bd" stroke-width="2.2"/><polygon points="113.4,138.9 101.7,138.4 108.4,128.4" fill="#adb5bd"/>
+<text x="71.0" y="138.0" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2430">0/1</text>
+<path d="M130,30 L130.0,120.0" stroke="#e03131" stroke-width="3.6"/><polygon points="130.0,130.0 124.0,120.0 136.0,120.0" fill="#e03131"/>
+<text x="112.0" y="95.0" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2430">1/1</text>
+<path d="M130,30 L195.0,73.4" stroke="#adb5bd" stroke-width="2.2"/><polygon points="203.4,78.9 191.7,78.4 198.4,68.4" fill="#adb5bd"/>
+<text x="191.0" y="54.0" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2430">0/1</text>
+<path d="M130,150 L195.0,106.6" stroke="#e03131" stroke-width="3.6"/><polygon points="203.4,101.1 198.4,111.6 191.7,101.6" fill="#e03131"/>
+<text x="191.0" y="138.0" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2430">1/1</text>
+<circle cx="40" cy="90" r="18" fill="#d3f9d8" stroke="#2f9e44" stroke-width="2"/>
+<text x="40" y="95" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2430">s</text>
+<circle cx="130" cy="30" r="18" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/>
+<text x="130" y="35" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2430">a</text>
+<circle cx="130" cy="150" r="18" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/>
+<text x="130" y="155" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2430">b</text>
+<circle cx="220" cy="90" r="18" fill="#d3f9d8" stroke="#2f9e44" stroke-width="2"/>
+<text x="220" y="95" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2430">t</text>
+<path d="M310,90 L375.0,46.6" stroke="#e03131" stroke-width="3.6"/><polygon points="383.4,41.1 378.4,51.6 371.7,41.6" fill="#e03131"/>
+<text x="341.0" y="54.0" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2430">1/1</text>
+<path d="M310,90 L375.0,133.4" stroke="#e03131" stroke-width="3.6"/><polygon points="383.4,138.9 371.7,138.4 378.4,128.4" fill="#e03131"/>
+<text x="341.0" y="138.0" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2430">1/1</text>
+<path d="M400,30 L400.0,120.0" stroke="#adb5bd" stroke-width="2.2"/><polygon points="400.0,130.0 394.0,120.0 406.0,120.0" fill="#adb5bd"/>
+<text x="382.0" y="95.0" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2430">0/1</text>
+<path d="M400,30 L465.0,73.4" stroke="#e03131" stroke-width="3.6"/><polygon points="473.4,78.9 461.7,78.4 468.4,68.4" fill="#e03131"/>
+<text x="461.0" y="54.0" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2430">1/1</text>
+<path d="M400,150 L465.0,106.6" stroke="#e03131" stroke-width="3.6"/><polygon points="473.4,101.1 468.4,111.6 461.7,101.6" fill="#e03131"/>
+<text x="461.0" y="138.0" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2430">1/1</text>
+<circle cx="310" cy="90" r="18" fill="#d3f9d8" stroke="#2f9e44" stroke-width="2"/>
+<text x="310" y="95" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2430">s</text>
+<circle cx="400" cy="30" r="18" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/>
+<text x="400" y="35" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2430">a</text>
+<circle cx="400" cy="150" r="18" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/>
+<text x="400" y="155" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2430">b</text>
+<circle cx="490" cy="90" r="18" fill="#d3f9d8" stroke="#2f9e44" stroke-width="2"/>
+<text x="490" y="95" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2430">t</text>
+<text x="130" y="195" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2430">Giá trị 1, không thêm được</text>
+<text x="400" y="195" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2430">Giá trị 2, cực đại</text>
+</svg>
