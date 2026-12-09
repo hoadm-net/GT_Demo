@@ -50,7 +50,7 @@ Không tự thêm, bớt hay đổi thứ tự chủ đề nếu người dùng 
 - [x] 19. `19-floyd-warshall` — Thuật toán Floyd–Warshall — Demo: có
 
 ### Tuần 7 — Cây khung
-- [ ] 20. `20-spanning-tree` — Cây khung & thuật toán tìm cây khung — Demo: có
+- [x] 20. `20-spanning-tree` — Cây khung & thuật toán tìm cây khung — Demo: có
 - [ ] 21. `21-minimum-spanning-tree` — Cây khung nhỏ nhất: định nghĩa — Demo: không
 
 ### Tuần 8 — Cây khung nhỏ nhất

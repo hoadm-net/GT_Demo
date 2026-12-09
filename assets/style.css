@@ -110,6 +110,7 @@ td.kind-cross { color: #9c36b5; font-weight: 700; }
 .chip { min-width: 36px; padding: 5px 10px; text-align: center; border: 2px solid var(--done); background: var(--done-bg); border-radius: 6px; font-weight: 700; font-size: 0.88rem; }
 .chip.waiting { border-color: var(--waiting); background: var(--waiting-bg); }
 .chip.current { border-color: var(--current); background: var(--current-bg); }
+.chip.skipped { border-color: var(--border); background: #f1f3f5; color: #adb5bd; }
 .empty { color: var(--muted); font-size: 0.85rem; }
 .table-scroll { overflow-x: auto; }
 table { border-collapse: collapse; font-size: 0.88rem; }

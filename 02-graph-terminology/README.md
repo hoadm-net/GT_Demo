@@ -66,7 +66,7 @@ Cho đồ thị G = (V, E). Đồ thị G' = (V', E') là **đồ thị con** (s
 
 ![Đồ thị H và các đồ thị con](./subgraphs.svg)
 
-Hình thứ hai không phải là đồ thị con cảm sinh vì giữ cả 1 và 3 nhưng lại bỏ cạnh {1, 3}. Hình cuối không có chu trình và vẫn liên thông, nên còn là một **cây khung** của H. Cây khung được học ở tuần 7.
+Hình thứ hai không phải là đồ thị con cảm sinh vì giữ cả 1 và 3 nhưng lại bỏ cạnh {1, 3}. Hình cuối không có chu trình và vẫn liên thông, nên còn là một **cây khung** của H. Cây khung được học ở [chủ đề 20](../20-spanning-tree/).
 
 ## Ví dụ
 

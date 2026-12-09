@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo Cây khung</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <h1>Tìm cây khung</h1>
+  <p class="subtitle">Ba cách chọn n – 1 cạnh nối mọi đỉnh mà không tạo chu trình. Mỗi cách có thể cho một cây khung khác nhau.</p>
+
+  <div class="panel controls">
+    <label>Đồ thị mẫu <select id="preset"></select></label>
+    <label>Cách tìm
+      <select id="method">
+        <option value="bfs">BFS</option>
+        <option value="dfs">DFS</option>
+        <option value="edges">Thêm dần từng cạnh</option>
+      </select>
+    </label>
+    <label id="source-label">Đỉnh bắt đầu <select id="source"></select></label>
+  </div>
+
+  <div class="layout">
+    <div>
+      <div class="panel">
+        <div id="player"></div>
+        <div class="status" id="status" aria-live="polite"></div>
+        <svg id="graph"></svg>
+        <div class="legend" id="legend"></div>
+      </div>
+      <details class="panel" id="graph-input"></details>
+    </div>
+
+    <div>
+      <div class="panel">
+        <h2 id="work-title"></h2>
+        <div class="chips" id="work"></div>
+        <h2 id="tree-title"></h2>
+        <div class="chips" id="tree" style="margin-bottom: 0"></div>
+      </div>
+      <div class="panel" id="outside-panel">
+        <h2>Cạnh ngoài cây</h2>
+        <p class="hint">Bấm vào một cạnh để xem chu trình tạo ra khi thêm cạnh đó vào cây.</p>
+        <div class="controls" id="outside"></div>
+      </div>
+      <div class="panel">
+        <h2>Mã giả</h2>
+        <div class="code" id="code"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/graph.js"></script>
+  <script src="../assets/player.js"></script>
+  <script src="../assets/ui.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>

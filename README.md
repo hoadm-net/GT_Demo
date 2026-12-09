@@ -36,7 +36,7 @@ Tài liệu và demo tương tác cho môn Thuật toán đồ thị (Graph Algo
 - 19. [Thuật toán Floyd–Warshall](./19-floyd-warshall/) — [demo](./19-floyd-warshall/demo.html)
 
 ## Tuần 7 — Cây khung
-- 20. Cây khung & thuật toán tìm cây khung *(chưa soạn)*
+- 20. [Cây khung & thuật toán tìm cây khung](./20-spanning-tree/) — [demo](./20-spanning-tree/demo.html)
 - 21. Cây khung nhỏ nhất: định nghĩa *(chưa soạn)*
 
 ## Tuần 8 — Cây khung nhỏ nhất
