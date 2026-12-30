@@ -14,6 +14,7 @@ Mỗi buổi học một file PowerPoint, theo đúng thứ tự các tuần tro
 | 8 | Chương 6 (6.2). Thuật toán Kruskal và Prim | [week-08.pptx](./week-08.pptx) |
 | 9 | Chương 7 (7.1). Đồ thị Euler | [week-09.pptx](./week-09.pptx) |
 | 10 | Chương 7 (7.2). Đồ thị Hamilton | [week-10.pptx](./week-10.pptx) |
+| 11 | Chương 8. Luồng cực đại trong mạng | [week-11.pptx](./week-11.pptx) |
 
 ## Cách dùng
 

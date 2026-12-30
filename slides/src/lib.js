@@ -141,9 +141,11 @@ function makeTools(pres, C) {
       slide.addText(k, { shape: pres.ShapeType.ellipse, x: cx - r, y: cy - r, w: 2 * r, h: 2 * r, fill: { color: fill }, line: { color: stroke, width: 2 },
         fontSize: 15, bold: true, color: dark ? 'FFFFFF' : C.text1, align: 'center', valign: 'middle', margin: 0, objectName: 'Đỉnh ' + k });
     }
-    for (const [t, lx, ly] of labels)
-      slide.addText(t, { x: lx - 0.15 * lab, y: ly - 0.12 * lab, w: 0.3 * lab, h: 0.24 * lab, fill: { color: C.background1 }, fontSize: 13 * lab, bold: true, color: C.text1,
+    for (const [t, lx, ly] of labels) {
+      const lw = Math.max(0.3, 0.1 * t.length + 0.1) * lab;
+      slide.addText(t, { x: lx - lw / 2, y: ly - 0.12 * lab, w: lw, h: 0.24 * lab, fill: { color: C.background1 }, fontSize: 13 * lab, bold: true, color: C.text1,
         align: 'center', valign: 'middle', margin: 0, isTextBox: true, objectName: name('Trọng số') });
+    }
   }
 
   const ring = (labels, cx, cy, rad) => Object.fromEntries(labels.map((l, i) => {
