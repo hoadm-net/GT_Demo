@@ -19,11 +19,12 @@ const PRESETS = [
 
 const show = x => (x === Infinity ? '∞' : String(x).replace('-', '−'));
 
-function pseudocode(directed, weighted) {
-  const a = weighted ? 'w' : 'a';
+// weighted: ghi trọng số thay cho 1; blank: giá trị của ô không có cạnh (0 hoặc Infinity)
+function pseudocode(directed, weighted, blank) {
+  const a = blank === Infinity ? 'w' : 'a';
   const value = weighted ? 'trọng số của cạnh' : '1';
   return [
-    weighted
+    blank === Infinity
       ? 'for each i, j: w[i][j] = 0 nếu i = j, ngược lại ∞'
       : 'for each i, j: a[i][j] = 0',
     directed ? 'for each cung (u, v)' : 'for each cạnh {u, v}',
@@ -33,17 +34,16 @@ function pseudocode(directed, weighted) {
 }
 
 // ---- Dựng ma trận: mỗi bước ghi một ô ----
-function matrixSteps(graph, weighted) {
+function matrixSteps(graph, weighted, blank) {
   const { vertices, edges, directed } = graph;
   const index = new Map(vertices.map((v, i) => [v, i]));
-  const name = weighted ? 'w' : 'a';
-  const blank = weighted ? Infinity : 0;
+  const name = blank === Infinity ? 'w' : 'a';
   const matrix = vertices.map((_, i) => vertices.map((_, j) => (i === j ? 0 : blank)));
   const steps = [];
   const snap = (line, text, done, edge = null, cell = null) =>
     steps.push({ line, text, done, edge, cell, matrix: matrix.map(r => [...r]) });
 
-  snap(0, weighted
+  snap(0, blank === Infinity
     ? 'Khởi tạo: đường chéo bằng 0, mọi ô khác bằng ∞ vì chưa có cạnh nào.'
     : 'Khởi tạo: mọi ô bằng 0 vì chưa có cạnh nào.', 0);
 
@@ -71,14 +71,15 @@ const view = new GraphView($('graph'));
 const player = new Player($('player'), render);
 let graph;
 
-const isWeighted = () => $('kind').value === 'weight';
+const isWeighted = () => $('kind').value !== 'adjacency';
+const blankValue = () => ($('kind').value === 'weight' ? Infinity : 0);
 // Cạnh đi từ u đến v (hoặc nối u và v nếu vô hướng)
 const findEdge = (u, v) => graph.edges.find(e =>
   (e.from === u && e.to === v) || (!graph.directed && e.from === v && e.to === u));
 
 // cellClass(i, j): class thêm vào ô; scanRow: dòng đang được quét
 function renderMatrix(matrix, cellClass, scanRow = -1) {
-  const blank = isWeighted() ? Infinity : 0;
+  const blank = blankValue();
   const head = document.createElement('thead');
   const body = document.createElement('tbody');
   const top = document.createElement('tr');
@@ -103,7 +104,7 @@ function render(step, last) {
   $('status').textContent = step.text;
   $('status').className = last ? 'status done' : 'status';
   renderMatrix(step.matrix, (i, j) => step.cell && step.cell[0] === i && step.cell[1] === j ? 'current' : '');
-  renderCode($('code'), pseudocode(graph.directed, isWeighted()), step.line);
+  renderCode($('code'), pseudocode(graph.directed, isWeighted(), blankValue()), step.line);
 }
 
 // Tra cứu trên ma trận đã dựng xong. j = null: tra cứu cả dòng i.
@@ -112,7 +113,7 @@ function lookup(i, j) {
   player.go(player.steps.length - 1);
   const { matrix } = player.steps.at(-1);
   const { vertices, directed } = graph;
-  const name = isWeighted() ? 'w' : 'a';
+  const name = blankValue() === Infinity ? 'w' : 'a';
   const u = vertices[i];
   $('status').className = 'status';
 
@@ -132,7 +133,7 @@ function lookup(i, j) {
   const edge = findEdge(u, v);
   const cell = `${name}[${u}][${v}] = ${show(matrix[i][j])}`;
   $('status').textContent = i === j
-    ? `${cell}: ô trên đường chéo chính, bằng 0 ${isWeighted() ? 'theo quy ước' : 'vì đồ thị không có khuyên'}.`
+    ? `${cell}: ô trên đường chéo chính, bằng 0 ${blankValue() === Infinity ? 'theo quy ước' : 'vì đồ thị không có khuyên'}.`
     : `${cell}: ${edge ? 'có' : 'không có'} ${directed ? `cung từ ${u} đến ${v}` : `cạnh nối ${u} và ${v}`}. Chỉ cần đọc 1 ô, tốn O(1).`;
   view.render({
     vertex: x => x === u || x === v ? 'current' : '',
@@ -148,8 +149,8 @@ $('matrix').onclick = ev => {
 };
 
 function start() {
-  $('matrix-title').textContent = isWeighted() ? 'Ma trận trọng số w' : 'Ma trận kề a';
-  player.load(matrixSteps(graph, isWeighted()));
+  $('matrix-title').textContent = $('kind').value === 'weight' ? 'Ma trận trọng số w' : isWeighted() ? 'Ma trận kề a (có trọng số)' : 'Ma trận kề a';
+  player.load(matrixSteps(graph, isWeighted(), blankValue()));
 }
 
 $('kind').onchange = start;
@@ -161,7 +162,7 @@ setupGraphInput({
     graph = g;
     // Chỉ dựng ma trận trọng số khi mọi cạnh đều có trọng số
     const ok = g.edges.length > 0 && g.edges.every(e => e.weight !== null);
-    $('kind').value = ok ? 'weight' : 'adjacency';
+    $('kind').value = ok ? 'weighted' : 'adjacency';
     $('kind').disabled = !ok;
     $('kind-hint').hidden = ok;
     start();

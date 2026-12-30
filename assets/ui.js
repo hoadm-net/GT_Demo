@@ -9,7 +9,7 @@ function el(tag, text = '', className = '') {
   return node;
 }
 
-// Dãy phần tử (hàng đợi, ngăn xếp, thứ tự thăm...)
+// Dãy phần tử (hàng đợi, ngăn xếp, thứ tự viếng thăm...)
 function renderChips(box, items, className = '') {
   box.replaceChildren(...(items.length
     ? items.map(v => el('span', v, `chip ${className}`))
@@ -36,25 +36,46 @@ function renderCode(box, lines, active) {
   box.replaceChildren(...lines.map((text, i) => el('div', text, on.includes(i) ? 'active' : '')));
 }
 
-// Bảng dist từng vòng (Dijkstra, Bellman–Ford; Prim dùng với key thay cho dist): mỗi dòng một vòng, mỗi ô ghi "dist (parent)".
-// rounds: [{ labels: Map v -> { dist, parent }, closed: Set, pick }], pick là đỉnh được chốt ở vòng đó.
-// Dòng đang cập nhật có pick = null, kèm v (đỉnh đang xét) và changed (Set các đỉnh vừa giảm dist).
-// title: tên cột đầu; first: số thứ tự của dòng đầu tiên.
-function renderRounds(table, vertices, rounds, { title = 'Vòng', first = 1 } = {}) {
-  const row = (title, cells) => {
+// Bảng dist theo mẫu giải tay trên lớp (Dijkstra, Bellman–Ford): mỗi ô ghi "(dist,pre)", chưa có đỉnh trước thì pre = -1.
+// rounds: [{ labels: Map v -> { dist, pre }, closed: Set, pick }]. pick là đỉnh có dist nhỏ nhất, được chọn ở bước kế tiếp và
+// đánh dấu *; đỉnh đã chọn thì để trống ô. Dòng đang cập nhật có thêm v (đỉnh đang xét) và changed (Set các đỉnh vừa giảm dist).
+// min: có cột "Đỉnh min" (đỉnh được chọn ở bước đó) hay không; title, first: tên cột đầu và số của dòng đầu khi không có cột đó.
+// result: Map nhãn cuối cùng, nếu có thì thêm dòng "Kết quả".
+function renderRounds(table, vertices, rounds, { min = true, title = 'Bước', first = 0, result = null } = {}) {
+  const row = (name, pick, cells) => {
     const tr = document.createElement('tr');
-    tr.append(el('th', title), ...cells);
+    tr.append(el('th', name), ...(min ? [el('td', pick, 'picked')] : []), ...cells);
     return tr;
   };
+  const label = ({ dist, pre }) => `(${dist === Infinity ? '∞' : dist},${pre ?? -1})`;
   const cell = (r, v) => {
-    if (r.closed.has(v)) return el('td', '–', 'closed');
-    const { dist, parent } = r.labels.get(v);
-    const text = (dist === Infinity ? '∞' : dist) + (parent === null ? '' : ` (${parent})`) + (v === r.pick ? ' *' : '');
+    if (r.closed.has(v)) return el('td', '', 'closed');
+    const text = label(r.labels.get(v)) + (v === r.pick ? '*' : '');
     return el('td', text, v === r.pick ? 'picked' : v === r.v ? 'current' : r.changed?.has(v) ? 'changed' : '');
   };
+  const head = document.createElement('tr');
+  head.append(el('th', title), ...(min ? [el('th', 'Đỉnh min')] : []), ...vertices.map(v => el('th', v)));
   table.replaceChildren(
-    row(title, vertices.map(v => el('th', v))),
-    ...rounds.map((r, i) => row(i + first, vertices.map(v => cell(r, v)))),
+    head,
+    ...rounds.map((r, i) => row(min ? (i === 0 ? 'Kh/tạo' : i) : i + first, i === 0 ? '/' : rounds[i - 1].pick ?? '',
+      vertices.map(v => cell(r, v)))),
+    ...(result ? [row('Kết quả', '', vertices.map(v => el('td', label(result.get(v)))))] : []),
+  );
+}
+
+// Bảng theo dõi theo mẫu giải tay trên lớp. head: tên các cột; rows: các dòng, mỗi dòng là mảng các ô.
+// Dòng đang điền (current, mặc định là dòng cuối) được tô sáng, trừ khi done = true.
+function renderTrace(table, head, rows, done = false, current = rows.length - 1) {
+  const line = (tag, cells, className = '') => {
+    const tr = document.createElement('tr');
+    tr.className = className;
+    tr.append(...cells.map((c, i) => el(i === 0 ? 'th' : tag, c)));
+    return tr;
+  };
+  table.className = 'trace';
+  table.replaceChildren(
+    line('th', head),
+    ...rows.map((r, i) => line('td', r, !done && i === current ? 'current' : '')),
   );
 }
 

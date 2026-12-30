@@ -2,7 +2,7 @@
 
 ## Khái niệm
 
-Khi chạy [DFS](../11-dfs-recursive/), các cạnh (parent[v], v) tạo thành **cây DFS**. Nếu đồ thị có những đỉnh không đến được từ đỉnh bắt đầu, ta chạy lại DFS từ một đỉnh chưa thăm. Khi đó ta thu được nhiều cây, gọi chung là **rừng DFS**.
+Khi chạy [DFS](../11-dfs-recursive/), các cạnh (pre[v], v) tạo thành **cây DFS**. Nếu đồ thị có những đỉnh không đến được từ đỉnh bắt đầu, ta chạy lại DFS từ một đỉnh chưa viếng thăm. Khi đó ta thu được nhiều cây, gọi chung là **rừng DFS**.
 
 Trên cây DFS, u là **tổ tiên** của v (và v là **con cháu** của u) nếu u nằm trên đường đi từ gốc đến v. Trong tài liệu này, tổ tiên của v không tính chính v.
 
@@ -21,7 +21,7 @@ Dùng một bộ đếm time, ban đầu bằng 0. Mỗi khi một lời gọi *
 DFS(u)
     time = time + 1; d[u] = time
     for each đỉnh v kề với u
-        if v chưa thăm: parent[v] = u; DFS(v)
+        if v chưa viếng thăm: pre[v] = u; DFS(v)
     time = time + 1; f[u] = time
 ```
 
@@ -51,17 +51,17 @@ Trong khoảng [d[u], f[u]], mỗi đỉnh thuộc cây con gốc u đóng góp 
 (f[u] – d[u] + 1) / 2
 ```
 
-### Tính chất 3: đường đi gồm các đỉnh chưa thăm
+### Tính chất 3: đường đi gồm các đỉnh chưa viếng thăm
 
-v là con cháu của u trong rừng DFS **khi và chỉ khi** tại thời điểm DFS(u) sắp bắt đầu, có đường đi từ u đến v chỉ gồm các đỉnh chưa thăm (kể cả u và v).
+v là con cháu của u trong rừng DFS **khi và chỉ khi** tại thời điểm DFS(u) sắp bắt đầu, có đường đi từ u đến v chỉ gồm các đỉnh chưa viếng thăm (kể cả u và v).
 
-Nói cách khác, DFS(u) không kết thúc khi chưa thăm hết những đỉnh có thể đến từ u mà không phải đi qua đỉnh đã thăm.
+Nói cách khác, DFS(u) không kết thúc khi chưa viếng thăm hết những đỉnh có thể đến từ u mà không phải đi qua đỉnh đã viếng thăm.
 
 ### Tính chất 4: cạnh ngoài cây của đồ thị vô hướng
 
 Trong đồ thị **vô hướng**, mọi cạnh không thuộc rừng DFS đều nối một đỉnh với **tổ tiên** của nó. Không có cạnh nào nối hai nhánh khác nhau.
 
-**Chứng minh.** Xét cạnh {u, v} và giả sử u được thăm trước. Vì v kề với u, DFS(u) không thể kết thúc khi v chưa được thăm. Do đó v được bắt đầu trong khi DFS(u) chưa kết thúc, và theo tính chất 1, u là tổ tiên của v.
+**Chứng minh.** Xét cạnh {u, v} và giả sử u được viếng thăm trước. Vì v kề với u, DFS(u) không thể kết thúc khi v chưa được viếng thăm. Do đó v được bắt đầu trong khi DFS(u) chưa kết thúc, và theo tính chất 1, u là tổ tiên của v.
 
 **Hệ quả:** đồ thị vô hướng có chu trình khi và chỉ khi có cạnh không thuộc rừng DFS.
 
@@ -89,7 +89,7 @@ Với đồ thị **có hướng**, tính chất này không còn đúng: cung c
 
 | u | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 |---|---|---|---|---|---|---|---|---|
-| parent | – | 0 | 1 | 1 | 3 | 0 | 5 | 5 |
+| pre | – | 0 | 1 | 1 | 3 | 0 | 5 | 5 |
 | d | 1 | 2 | 3 | 5 | 6 | 10 | 11 | 13 |
 | f | 16 | 9 | 4 | 8 | 7 | 15 | 12 | 14 |
 
@@ -119,7 +119,7 @@ class DFSForest
 {
     private readonly List<int>[] adj;
     private int time = 0;
-    public int[] D, F, Parent;           // D[u] = 0 nghĩa là u chưa được thăm
+    public int[] D, F, Pre;           // D[u] = 0 nghĩa là u chưa được viếng thăm
 
     public DFSForest(List<int>[] adj)
     {
@@ -127,8 +127,8 @@ class DFSForest
         int n = adj.Length;
         D = new int[n];
         F = new int[n];
-        Parent = new int[n];
-        Array.Fill(Parent, -1);
+        Pre = new int[n];
+        Array.Fill(Pre, -1);
         for (int s = 0; s < n; s++)
             if (D[s] == 0) Visit(s);
     }
@@ -140,7 +140,7 @@ class DFSForest
         {
             if (D[v] == 0)
             {
-                Parent[v] = u;
+                Pre[v] = u;
                 Visit(v);
             }
         }

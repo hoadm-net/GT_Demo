@@ -12,26 +12,45 @@ Khác với [Kruskal](../22-kruskal/), T ở đây luôn là **một cây duy nh
 
 ### Thuật toán
 
-Nếu mỗi vòng đều duyệt lại mọi cạnh để tìm cạnh nhẹ nhất thì rất chậm. Thay vào đó, với mỗi đỉnh v **ngoài cây**, ta lưu:
+Gọi các đỉnh đã thuộc cây là tập đỉnh của T. Mỗi lần lặp chọn một cạnh (u, v) thỏa ba điều kiện:
 
-- **key[v]**: trọng số của cạnh nhẹ nhất nối v với cây, bằng ∞ nếu chưa có cạnh nào.
-- **parent[v]**: đầu kia của cạnh đó, nằm trong cây.
+1. u thuộc cây.
+2. v không thuộc cây.
+3. Trọng số của (u, v) nhỏ nhất trong các cạnh thỏa hai điều kiện trên.
 
 ```
 Prim(G, s)
-    for each v: key[v] = ∞; parent[v] = null
+    T = ∅; đưa s vào cây
+    lặp n – 1 lần
+        xét các cạnh (u, v) có u thuộc cây, v ngoài cây
+        if không có cạnh nào: dừng   // không liên thông
+        chọn cạnh (u, v) có trọng số nhỏ nhất
+        thêm (u, v) vào T; đưa v vào cây
+    return T
+```
+
+Đây là cách làm khi giải tay. Nếu nhiều cạnh cùng nhẹ nhất, chọn cạnh nào cũng được một cây khung nhỏ nhất.
+
+**Cài đặt nhanh hơn với key và pre.** Mỗi lần lặp duyệt lại mọi cạnh thì chậm. Thay vào đó, với mỗi đỉnh v **ngoài cây**, ta lưu:
+
+- **key[v]**: trọng số của cạnh nhẹ nhất nối v với cây, bằng ∞ nếu chưa có cạnh nào.
+- **pre[v]**: đầu kia của cạnh đó, nằm trong cây.
+
+```
+Prim(G, s)
+    for each v: key[v] = ∞; pre[v] = -1
     key[s] = 0; chưa đỉnh nào thuộc cây
     while còn đỉnh ngoài cây
         u = đỉnh ngoài cây có key nhỏ nhất
         if key[u] = ∞: dừng   // không liên thông
-        đưa u vào cây, cùng với cạnh (parent[u], u)
+        đưa u vào cây, cùng với cạnh (pre[u], u)
         for each đỉnh v kề với u, v ngoài cây
             if w(u, v) < key[v]
                 key[v] = w(u, v)
-                parent[v] = u
+                pre[v] = u
 ```
 
-Khi u vào cây, chỉ các đỉnh kề với u mới có thêm cạnh nối với cây, nên chỉ cần cập nhật key của chúng. Riêng đỉnh s vào cây mà không kèm cạnh nào.
+Khi u vào cây, chỉ các đỉnh kề với u mới có thêm cạnh nối với cây, nên chỉ cần cập nhật key của chúng. Riêng đỉnh s vào cây mà không kèm cạnh nào. Hai cách chọn cùng một cạnh ở mỗi lần lặp, trừ khi có nhiều cạnh cùng nhẹ nhất.
 
 ### Vì sao đúng?
 
@@ -79,20 +98,22 @@ Với đồ thị đầy đủ, m ≈ n²/2. Cách duyệt mảng tốn O(n²), 
 
 Đồ thị của chủ đề 21: (0, 1): 4, (0, 4): 3, (1, 2): 6, (1, 4): 1, (2, 3): 2, (2, 5): 5, (3, 5): 7, (4, 5): 8. Bắt đầu từ s = 0.
 
-Kẻ bảng giống như khi giải Dijkstra: mỗi ô ghi **key (parent)**, dấu * là đỉnh được đưa vào cây ở vòng đó, dấu – là đỉnh đã thuộc cây.
+Kẻ bảng theo mẫu trên lớp. Mỗi cạnh ghi (u,v,w), với u thuộc cây và v ngoài cây:
 
-| Vòng | 0 | 1 | 2 | 3 | 4 | 5 | Cạnh được chọn |
-|---|---|---|---|---|---|---|---|
-| 1 | **0 \*** | ∞ | ∞ | ∞ | ∞ | ∞ | Không có |
-| 2 | – | 4 (0) | ∞ | ∞ | **3 (0) \*** | ∞ | (0, 4): 3 |
-| 3 | – | **1 (4) \*** | ∞ | ∞ | – | 8 (4) | (1, 4): 1 |
-| 4 | – | – | **6 (1) \*** | ∞ | – | 8 (4) | (1, 2): 6 |
-| 5 | – | – | – | **2 (2) \*** | – | 5 (2) | (2, 3): 2 |
-| 6 | – | – | – | – | – | **5 (2) \*** | (2, 5): 5 |
+| Lần lặp | Các cạnh được xét | Cạnh được chọn | Các đỉnh v ∈ T | T |
+|---|---|---|---|---|
+| Khởi tạo | - | - | 0 | ∅ |
+| 1 | (0,1,4); (0,4,3) | (0,4,3) | 0, 4 | (0,4,3) |
+| 2 | (0,1,4); (4,1,1); (4,5,8) | (4,1,1) | 0, 4, 1 | (0,4,3); (4,1,1) |
+| 3 | (4,5,8); (1,2,6) | (1,2,6) | 0, 4, 1, 2 | (0,4,3); (4,1,1); (1,2,6) |
+| 4 | (4,5,8); (2,3,2); (2,5,5) | (2,3,2) | 0, 4, 1, 2, 3 | (0,4,3); (4,1,1); (1,2,6); (2,3,2) |
+| 5 | (4,5,8); (2,5,5); (3,5,7) | (2,5,5) | 0, 4, 1, 2, 3, 5 | (0,4,3); (4,1,1); (1,2,6); (2,3,2); (2,5,5) |
 
-- Tổng trọng số: 3 + 1 + 6 + 2 + 5 = **17**, cùng một cây với Kruskal nhưng các cạnh được chọn theo thứ tự khác.
-- Ở vòng 3, key[1] giảm từ 4 xuống 1, vì đỉnh 4 vừa vào cây và cạnh (1, 4) nhẹ hơn (0, 1). Trọng số được chọn không nhất thiết tăng dần: 3, 1, 6, 2, 5.
-- Nếu tính nhầm theo Dijkstra, giá trị của đỉnh 5 sau khi đưa 4 vào cây sẽ là 3 + 8 = 11, thay vì 8.
+- **Các cạnh được xét** là mọi cạnh nối một đỉnh thuộc cây với một đỉnh ngoài cây. Sau mỗi lần lặp, bỏ các cạnh dẫn đến đỉnh vừa vào cây, rồi thêm các cạnh đi từ đỉnh đó ra ngoài.
+- Cây khung nhỏ nhất là T = {(0,4,3), (4,1,1), (1,2,6), (2,3,2), (2,5,5)}, có tổng trọng số 3 + 1 + 6 + 2 + 5 = **17**. Đây cũng là cây mà Kruskal tìm được, nhưng các cạnh được chọn theo thứ tự khác.
+- Trọng số được chọn không nhất thiết tăng dần: 3, 1, 6, 2, 5.
+- Ở lần lặp 2, cạnh (0,1,4) vẫn được xét nhưng thua cạnh (4,1,1) vừa xuất hiện. Sang lần lặp 3 nó bị bỏ, vì đỉnh 1 đã thuộc cây.
+- Nếu tính nhầm theo Dijkstra, cạnh (4, 5) sẽ được ghi với giá trị 3 + 8 = 11 thay vì 8.
 
 ### Cài đặt bằng C#
 
@@ -108,10 +129,10 @@ static List<(int U, int V, int W)> Prim(List<(int V, int W)>[] adj, int s)
 {
     int n = adj.Length;
     int[] key = new int[n];
-    int[] parent = new int[n];
+    int[] pre = new int[n];
     bool[] inTree = new bool[n];
     Array.Fill(key, INF);
-    Array.Fill(parent, -1);
+    Array.Fill(pre, -1);
     key[s] = 0;
 
     List<(int U, int V, int W)> tree = new List<(int U, int V, int W)>();
@@ -123,13 +144,13 @@ static List<(int U, int V, int W)> Prim(List<(int V, int W)>[] adj, int s)
         if (key[u] == INF) break;            // không liên thông
 
         inTree[u] = true;
-        if (parent[u] != -1) tree.Add((parent[u], u, key[u]));
+        if (pre[u] != -1) tree.Add((pre[u], u, key[u]));
         foreach (var (v, w) in adj[u])
         {
             if (!inTree[v] && w < key[v])
             {
                 key[v] = w;
-                parent[v] = u;
+                pre[v] = u;
             }
         }
     }
@@ -167,20 +188,20 @@ static List<(int U, int V, int W)> PrimHeap(List<(int V, int W)>[] adj, int s)
 }
 ```
 
-Cách này không cần mảng key và parent. Đổi lại, hàng đợi có thể chứa nhiều cạnh cùng dẫn đến một đỉnh, các cạnh thừa sẽ bị bỏ qua khi lấy ra.
+Cách này không cần mảng key và pre. Đổi lại, hàng đợi có thể chứa nhiều cạnh cùng dẫn đến một đỉnh, các cạnh thừa sẽ bị bỏ qua khi lấy ra.
 
 ### Câu hỏi tự kiểm tra
 
 1. Chạy Prim từ đỉnh 3 trên đồ thị ví dụ. Các cạnh được chọn theo thứ tự nào?
-2. Nếu quên điều kiện "v ngoài cây" khi cập nhật key và parent thì có thể sai thế nào?
+2. Nếu quên điều kiện "v ngoài cây" khi cập nhật key và pre thì có thể sai thế nào?
 3. Đồ thị đầy đủ 1000 đỉnh. Nên dùng Prim hay Kruskal?
 4. Đường đi từ s đến v trên cây của Prim có phải là đường đi ngắn nhất không?
 
 <details>
 <summary>Đáp án</summary>
 
-1. (2, 3): 2, (2, 5): 5, (1, 2): 6, (1, 4): 1, (0, 4): 3. Vẫn là cây đó, trọng số 17.
-2. Parent của một đỉnh đã thuộc cây có thể bị ghi đè. Trong ví dụ, sau khi 1 vào cây với parent[1] = 4, xét cạnh (1, 4) theo chiều ngược lại: w = 1 < key[4] = 3, nên parent[4] bị đổi thành 1. Khi đó 1 và 4 là cha của nhau, cạnh (0, 4) bị mất và mảng parent không còn biểu diễn một cây.
+1. (3,2,2), (2,5,5), (2,1,6), (1,4,1), (4,0,3). Vẫn là cây đó, trọng số 17.
+2. pre của một đỉnh đã thuộc cây có thể bị ghi đè. Trong ví dụ, sau khi 1 vào cây với pre[1] = 4, xét cạnh (1, 4) theo chiều ngược lại: w = 1 < key[4] = 3, nên pre[4] bị đổi thành 1. Khi đó 1 và 4 là cha của nhau, cạnh (0, 4) bị mất và mảng pre không còn biểu diễn một cây.
 3. Prim với cách duyệt mảng: khoảng 1000² = 1 triệu thao tác. Kruskal phải sắp xếp gần 500 nghìn cạnh, khoảng 9,5 triệu thao tác.
 4. Không nhất thiết. Trên cây trong ví dụ, đường từ 0 đến 5 là 0, 4, 1, 2, 5 có trọng số 15, trong khi đường ngắn nhất 0, 4, 5 có trọng số 11.
 
@@ -190,6 +211,6 @@ Cách này không cần mảng key và parent. Đổi lại, hàng đợi có th
 
 Mở [demo.html](./demo.html) trực tiếp bằng trình duyệt. Các đồ thị mẫu giống chủ đề 22, nên có thể mở hai demo cạnh nhau để so sánh với Kruskal.
 
-- Bảng bên phải được điền dần giống cách giải tay. Nếu nhiều đỉnh có cùng key nhỏ nhất, demo chọn đỉnh có nhãn nhỏ hơn.
-- Các cạnh nét chấm màu xanh dương là cạnh (parent[v], v) của các đỉnh ngoài cây. Cạnh được chọn ở vòng sau luôn là cạnh nhẹ nhất trong số này.
+- Bảng theo dõi dưới hình vẽ được điền dần theo đúng mẫu ở phần ví dụ. Nếu nhiều cạnh cùng nhẹ nhất, demo chọn cạnh đứng trước trong cột "Các cạnh được xét".
+- Các cạnh nét chấm màu xanh dương là các cạnh được xét. Cạnh được chọn luôn là cạnh nhẹ nhất trong số này.
 - Đổi đỉnh bắt đầu để thấy thứ tự chọn cạnh thay đổi, còn tổng trọng số thì không.

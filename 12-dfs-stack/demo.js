@@ -34,10 +34,10 @@ function pseudocode({ descending, markOnPush }) {
     '  visited[v] = false với mọi đỉnh v',
     '  visited[s] = true; Push(S, s)',
     '  while S khác rỗng',
-    '    u = Pop(S); thăm u',
+    '    u = Pop(S); viếng thăm u',
     loop,
     '      if not visited[v]',
-    '        visited[v] = true; parent[v] = u',
+    '        visited[v] = true; pre[v] = u',
     '        Push(S, v)',
   ] : [
     'DFS(G, s)',
@@ -46,14 +46,14 @@ function pseudocode({ descending, markOnPush }) {
     '  while S khác rỗng',
     '    u = Pop(S)',
     '    if visited[u]: bỏ qua u, quay lại while',
-    '    visited[u] = true; thăm u',
+    '    visited[u] = true; viếng thăm u',
     loop,
     '      if not visited[v]',
-    '        parent[v] = u; Push(S, v)',
+    '        pre[v] = u; Push(S, v)',
   ];
 }
 
-// Một thứ tự là thứ tự DFS nếu đỉnh tiếp theo luôn kề với đỉnh sâu nhất còn đỉnh kề chưa thăm
+// Một thứ tự là thứ tự DFS nếu đỉnh tiếp theo luôn kề với đỉnh sâu nhất còn đỉnh kề chưa viếng thăm
 function isDfsOrder(adj, order) {
   const seen = new Set([order[0]]);
   const path = [order[0]];
@@ -66,52 +66,64 @@ function isDfsOrder(adj, order) {
   return true;
 }
 
+// Các cột của bảng theo dõi, theo mẫu giải tay trên lớp
+const TRACE_HEAD = ['Lần lặp', 'u', 'Stack (→ Top) sau khi lấy đỉnh u', 'Đánh dấu đã viếng thăm u', 'Các đỉnh v kề u và chưa viếng thăm', 'Stack (→ Top) sau khi thêm các đỉnh v'];
+
 // ---- Thuật toán DFS dùng ngăn xếp ----
 function stackDfsSteps(graph, s, { descending, markOnPush }) {
   const adj = graph.adjacency();
   const visited = new Map(graph.vertices.map(v => [v, false]));
-  const parent = new Map(graph.vertices.map(v => [v, null]));
-  const via = new Map();      // đỉnh v -> cạnh nối parent[v] với v
+  const pre = new Map(graph.vertices.map(v => [v, null]));
+  const via = new Map();      // đỉnh v -> cạnh nối pre[v] với v
   const stack = [];           // mỗi phần tử: { v, from }
   const order = [], steps = [];
   let u = null;
+  const trace = [];           // các dòng của bảng theo dõi
+  const show = () => (stack.length ? stack.map(x => x.v).join('→') : '∅');
   const snap = (line, text) => steps.push({
-    line, text, u,
-    visited: new Map(visited), parent: new Map(parent), stack: [...stack], order: [...order],
+    line, text, u, trace: trace.map(r => [...r]),
+    visited: new Map(visited), pre: new Map(pre), stack: [...stack], order: [...order],
     tree: new Set(order.filter(v => via.has(v)).map(v => via.get(v).id)),
   });
 
-  snap(1, 'Khởi tạo: chưa đỉnh nào được thăm, ngăn xếp rỗng.');
+  snap(1, 'Khởi tạo: chưa đỉnh nào được viếng thăm, ngăn xếp rỗng.');
   if (markOnPush) visited.set(s, true);
   stack.push({ v: s, from: null });
+  trace.push(['Kh/tạo', s, '-', '-', '-', s]);
   snap(2, `${markOnPush ? `Đánh dấu ${s} và đưa` : 'Đưa'} ${s} vào ngăn xếp.`);
 
   while (stack.length > 0) {
     u = stack.pop().v;
+    const row = [trace.length, u, show(), '-', '-', show()];
+    trace.push(row);
     if (!markOnPush && visited.get(u)) {
-      snap([4, 5], `Lấy ${u} ra khỏi đỉnh ngăn xếp: ${u} đã được thăm nên bỏ qua.`);
+      row[1] = `${u} (*)`;
+      snap([4, 5], `Lấy ${u} ra khỏi đỉnh ngăn xếp: ${u} đã được viếng thăm nên bỏ qua.`);
       continue;
     }
     visited.set(u, true);
     order.push(u);
-    snap(markOnPush ? 4 : [4, 6], `Lấy ${u} ra khỏi đỉnh ngăn xếp${markOnPush ? '' : ', đánh dấu'} và thăm ${u}.`);
+    row[3] = u;
+    snap(markOnPush ? 4 : [4, 6], `Lấy ${u} ra khỏi đỉnh ngăn xếp${markOnPush ? '' : ', đánh dấu'} và viếng thăm ${u}.`);
 
     const fresh = adj.get(u).filter(x => !visited.get(x.to));
     if (descending) fresh.reverse();
     for (const { to: v, edge } of fresh) {
       if (markOnPush) visited.set(v, true);
-      parent.set(v, u);
+      pre.set(v, u);
       via.set(v, edge);
       stack.push({ v, from: u });
     }
     const names = fresh.map(x => x.to);
+    row.splice(4, 2, names.length ? names.join(', ') : '∅', show());
     snap(markOnPush ? [5, 6, 7, 8] : [7, 8, 9], names.length
-      ? `Đưa các đỉnh kề ${markOnPush ? 'chưa đánh dấu' : 'chưa thăm'} của ${u} vào ngăn xếp: ${names.join(', ')}. Đỉnh ngăn xếp bây giờ là ${names.at(-1)}.`
-      : `${u} không còn đỉnh kề nào ${markOnPush ? 'chưa đánh dấu' : 'chưa thăm'}, không đưa thêm gì vào ngăn xếp.`);
+      ? `Đưa các đỉnh kề ${markOnPush ? 'chưa đánh dấu' : 'chưa viếng thăm'} của ${u} vào ngăn xếp: ${names.join(', ')}. Đỉnh ngăn xếp bây giờ là ${names.at(-1)}.`
+      : `${u} không còn đỉnh kề nào ${markOnPush ? 'chưa đánh dấu' : 'chưa viếng thăm'}, không đưa thêm gì vào ngăn xếp.`);
   }
 
   u = null;
-  snap(3, `Ngăn xếp rỗng. Thứ tự thăm: ${order.join(', ')}. ` + (isDfsOrder(adj, order)
+  trace.push(['Kết thúc', '', '', '', '', '']);
+  snap(3, `Ngăn xếp rỗng. Thứ tự viếng thăm: ${order.join(', ')}. ` + (isDfsOrder(adj, order)
     ? 'Đây là một thứ tự DFS hợp lệ.'
     : 'Đây KHÔNG phải là thứ tự DFS: có lúc thuật toán bỏ dở một nhánh còn đi sâu được.'));
   return steps;
@@ -137,15 +149,16 @@ function render(step, last) {
   $('stack').replaceChildren(...(step.stack.length ? [...step.stack].reverse().map(({ v, from }) => {
     const stale = done.has(v);
     const box = el('div', '', stale ? 'frame stale' : 'frame');
-    box.append(el('b', v), el('span', stale ? 'đã thăm, sẽ bị bỏ qua' : from === null ? 'đỉnh bắt đầu' : `đưa vào khi xét ${from}`));
+    box.append(el('b', v), el('span', stale ? 'đã viếng thăm, sẽ bị bỏ qua' : from === null ? 'đỉnh bắt đầu' : `đưa vào khi xét ${from}`));
     return box;
   }) : [el('span', '(rỗng)', 'empty')]));
 
   renderChips($('order'), step.order);
   renderVertexTable($('table'), graph.vertices, [
     ['visited', v => step.visited.get(v) ? 'T' : 'F'],
-    ['parent', v => step.parent.get(v) ?? '–'],
+    ['pre', v => step.pre.get(v) ?? -1],
   ], v => v === step.u ? 'current' : '');
+  renderTrace($('trace'), TRACE_HEAD, step.trace, last);
   renderCode($('code'), pseudocode(variant()), step.line);
 }
 

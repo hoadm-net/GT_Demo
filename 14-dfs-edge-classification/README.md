@@ -6,7 +6,7 @@ Khi chạy DFS trên đồ thị **có hướng**, mỗi cung (u, v) thuộc đ�
 
 | Loại cung | Ý nghĩa |
 |---|---|
-| **Cung cây** (tree edge) | v được thăm lần đầu nhờ cung này, tức parent[v] = u |
+| **Cung cây** (tree edge) | v được viếng thăm lần đầu nhờ cung này, tức pre[v] = u |
 | **Cung ngược** (back edge) | Đi từ u **lên** tổ tiên v của nó |
 | **Cung tới** (forward edge) | Đi từ u **xuống** con cháu v của nó, nhưng không phải cung cây |
 | **Cung chéo** (cross edge) | Các cung còn lại: u và v không phải tổ tiên của nhau, có thể thuộc hai cây khác nhau |
@@ -23,7 +23,7 @@ Khi DFS(u) xét cung (u, v), chỉ cần nhìn **trạng thái của v** tại t
 
 | Trạng thái của v | Loại cung |
 |---|---|
-| Chưa thăm | Cung cây |
+| Chưa viếng thăm | Cung cây |
 | Đang xử lý (DFS(v) chưa kết thúc) | Cung ngược |
 | Đã xong và d[u] < d[v] | Cung tới |
 | Đã xong và d[u] > d[v] | Cung chéo |
@@ -42,15 +42,15 @@ Nếu đã có d và f, có thể phân loại bằng cách so sánh các khoả
 | Cung ngược | d[v] < d[u] < f[u] < f[v] |
 | Cung chéo | d[v] < f[v] < d[u] < f[u] |
 
-Cung cây và cung tới có cùng điều kiện. Muốn phân biệt, kiểm tra thêm parent[v] = u.
+Cung cây và cung tới có cùng điều kiện. Muốn phân biệt, kiểm tra thêm pre[v] = u.
 
-Trường hợp còn lại, d[u] < f[u] < d[v] < f[v], **không thể xảy ra**: nếu có cung (u, v) thì DFS(u) không thể kết thúc khi v chưa được thăm. Vì vậy cung chéo luôn đi từ đỉnh được thăm **sau** về đỉnh được thăm **trước**.
+Trường hợp còn lại, d[u] < f[u] < d[v] < f[v], **không thể xảy ra**: nếu có cung (u, v) thì DFS(u) không thể kết thúc khi v chưa được viếng thăm. Vì vậy cung chéo luôn đi từ đỉnh được viếng thăm **sau** về đỉnh được viếng thăm **trước**.
 
 ### Đồ thị vô hướng
 
 Đồ thị vô hướng **chỉ có cạnh cây và cạnh ngược**. Đây chính là tính chất 4 ở chủ đề 13: mọi cạnh ngoài cây đều nối một đỉnh với tổ tiên của nó.
 
-Khi cài đặt, mỗi cạnh {u, v} xuất hiện trong cả adj[u] và adj[v], nên phải cẩn thận để không xét hai lần. Đặc biệt, khi từ u nhìn lại parent[u], đó là **chính cạnh cây vừa đi qua**, không phải cạnh ngược.
+Khi cài đặt, mỗi cạnh {u, v} xuất hiện trong cả adj[u] và adj[v], nên phải cẩn thận để không xét hai lần. Đặc biệt, khi từ u nhìn lại pre[u], đó là **chính cạnh cây vừa đi qua**, không phải cạnh ngược.
 
 ### Ứng dụng 1: phát hiện chu trình
 
@@ -59,9 +59,9 @@ Khi cài đặt, mỗi cạnh {u, v} xuất hiện trong cả adj[u] và adj[v],
 **Chứng minh.**
 
 - *Có cung ngược thì có chu trình:* nếu (u, v) là cung ngược, v là tổ tiên của u. Đường đi từ v xuống u trên cây cùng với cung (u, v) tạo thành chu trình.
-- *Có chu trình thì có cung ngược:* gọi v là đỉnh được thăm đầu tiên trên chu trình, u là đỉnh đứng ngay trước v. Khi DFS(v) bắt đầu, các đỉnh khác trên chu trình đều chưa thăm, nên u trở thành con cháu của v. Khi xét cung (u, v), v vẫn đang xử lý, nên (u, v) là cung ngược.
+- *Có chu trình thì có cung ngược:* gọi v là đỉnh được viếng thăm đầu tiên trên chu trình, u là đỉnh đứng ngay trước v. Khi DFS(v) bắt đầu, các đỉnh khác trên chu trình đều chưa viếng thăm, nên u trở thành con cháu của v. Khi xét cung (u, v), v vẫn đang xử lý, nên (u, v) là cung ngược.
 
-**Sai lầm thường gặp:** kết luận có chu trình mỗi khi gặp một đỉnh đã thăm. Điều đó sai với đồ thị có hướng, vì cung tới và cung chéo cũng dẫn đến đỉnh đã thăm mà không tạo ra chu trình nào.
+**Sai lầm thường gặp:** kết luận có chu trình mỗi khi gặp một đỉnh đã viếng thăm. Điều đó sai với đồ thị có hướng, vì cung tới và cung chéo cũng dẫn đến đỉnh đã viếng thăm mà không tạo ra chu trình nào.
 
 ### Ứng dụng 2: sắp xếp tô-pô
 
@@ -88,7 +88,7 @@ Các cung: (0, 1), (0, 2), (0, 3), (1, 2), (2, 0), (3, 2), (4, 3), (4, 5) (đồ
 
 | Cung | Loại | Lý do |
 |---|---|---|
-| (0, 1), (1, 2), (0, 3), (4, 5) | Cây | Đỉnh cuối chưa thăm |
+| (0, 1), (1, 2), (0, 3), (4, 5) | Cây | Đỉnh cuối chưa viếng thăm |
 | (2, 0) | Ngược | 0 đang xử lý |
 | (0, 2) | Tới | 2 đã xong, d[0] = 1 < d[2] = 3 |
 | (3, 2) | Chéo | 2 đã xong, d[3] = 6 > d[2] = 3 |
@@ -127,7 +127,7 @@ class EdgeClassifier
         d[u] = ++time;
         foreach (int v in adj[u])
         {
-            if (d[v] == 0)                       // v chưa thăm
+            if (d[v] == 0)                       // v chưa viếng thăm
             {
                 Result.Add((u, v, "cây"));
                 Visit(v);
@@ -152,7 +152,7 @@ static class Topological
     // Trả về false nếu đồ thị có chu trình
     public static bool TrySort(List<int>[] adj, out List<int> order)
     {
-        int[] state = new int[adj.Length];       // 0: chưa thăm, 1: đang xử lý, 2: đã xong
+        int[] state = new int[adj.Length];       // 0: chưa viếng thăm, 1: đang xử lý, 2: đã xong
         order = new List<int>();
         for (int s = 0; s < adj.Length; s++)
             if (state[s] == 0 && !Visit(adj, s, state, order)) return false;
@@ -188,7 +188,7 @@ static class Topological
 1. Cung ngược, vì khoảng của u nằm trong khoảng của v: v là tổ tiên của u.
 2. Không, vì không có cung ngược.
 3. Có thể. Ví dụ, với đồ thị chỉ có hai cung (0, 1) và (1, 0), cung (0, 1) là cung cây nếu bắt đầu từ 0, nhưng là cung ngược nếu bắt đầu từ 1. Tuy vậy, việc **có hay không** có cung ngược thì không đổi, vì nó chỉ phụ thuộc vào đồ thị có chu trình hay không.
-4. Giả sử cạnh {u, v} có u được thăm trước. Vì v kề với u, v phải được thăm trước khi DFS(u) kết thúc, nên v là con cháu của u. Hai đỉnh không thể thuộc hai nhánh khác nhau.
+4. Giả sử cạnh {u, v} có u được viếng thăm trước. Vì v kề với u, v phải được viếng thăm trước khi DFS(u) kết thúc, nên v là con cháu của u. Hai đỉnh không thể thuộc hai nhánh khác nhau.
 
 </details>
 

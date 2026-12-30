@@ -57,8 +57,8 @@ Tài liệu và demo tương tác cho môn Thuật toán đồ thị (Graph Algo
 - 30. [Thuật toán Ford–Fulkerson](./30-ford-fulkerson/) — [demo](./30-ford-fulkerson/demo.html)
 
 ## Tuần 12 — Ôn tập
-- [Bộ câu hỏi ôn tập](./review/)
-- [Đề thi thử](./review/mock-exam.md)
+- [Ôn tập cuối kỳ](./review/): cấu trúc đề thi, câu hỏi trắc nghiệm, bài tập tự luận có lời giải
+- [Đề thi thử](./review/mock-exam.md): 90 phút, trắc nghiệm 30% và tự luận 70%
 
 ---
 

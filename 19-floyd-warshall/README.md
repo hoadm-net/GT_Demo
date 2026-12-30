@@ -31,13 +31,13 @@ Lập luận này cần giả thiết không có chu trình âm, để luôn có
 ```
 FloydWarshall(W)
     D = W
-    next[i][j] = j nếu có cạnh (i, j), ngược lại null
+    pre[i][j] = i với mọi i, j
     for each k
         for each i
             for each j
                 if D[i][k] + D[k][j] < D[i][j]
                     D[i][j] = D[i][k] + D[k][j]
-                    next[i][j] = next[i][k]
+                    pre[i][j] = pre[k][j]
         if có D[i][i] < 0: return false   // chu trình âm
     return true
 ```
@@ -65,18 +65,21 @@ Vậy D[0][1] = ∞ và không bao giờ được sửa lại. Hai vòng lặp i
 
 ### Lấy ra đường đi
 
-**next[i][j]** là đỉnh đứng ngay sau i trên đường ngắn nhất từ i đến j. Khi đường từ i đến j đổi sang đi qua k, bước đầu tiên của nó chính là bước đầu tiên trên đường từ i đến k, nên next[i][j] = next[i][k].
+**pre[i][j]** là đỉnh đứng **ngay trước j** trên đường ngắn nhất từ i đến j. Lúc khởi tạo, đường từ i đến j chỉ là cạnh (i, j), nên pre[i][j] = i. Khi đường từ i đến j đổi sang đi qua k, đoạn cuối của nó chính là đường từ k đến j, nên pre[i][j] = pre[k][j].
+
+Muốn có đường đi từ i đến j, lần ngược từ j về i theo **dòng i** của ma trận pre, rồi đảo ngược kết quả:
 
 ```
 Path(i, j)
-    if i ≠ j và next[i][j] = null: không có đường đi
-    ghi i
-    while i ≠ j
-        i = next[i][j]
-        ghi i
+    if D[i][j] = ∞: không có đường đi
+    u = j; ghi u
+    while u ≠ i
+        u = pre[i][u]
+        ghi u
+    đảo ngược dãy vừa ghi
 ```
 
-Khác với parent ở các chủ đề trước, next cho đường đi theo chiều xuôi, không phải đảo ngược lại.
+Cách lần ngược này giống với mảng pre ở các chủ đề trước. Điểm khác là mỗi đỉnh nguồn i có một dòng pre riêng.
 
 ### Phát hiện chu trình âm
 
@@ -84,20 +87,10 @@ Ban đầu D[i][i] = 0. Nếu có lúc D[i][i] < 0 thì có cách đi từ i v�
 
 Nên kiểm tra ngay sau **mỗi vòng k** và dừng lại. Nếu chạy tiếp, các số âm cộng dồn vào nhau có thể tăng theo hàm mũ và gây tràn số.
 
-### Bài toán bao đóng bắc cầu
-
-Nếu chỉ cần biết từ i **có đến được** j hay không, thay phép cộng và phép min bằng phép logic:
-
-```
-reach[i][j] = reach[i][j] or (reach[i][k] and reach[k][j])
-```
-
-Đây là **thuật toán Warshall**, có cùng cấu trúc ba vòng lặp.
-
 ## Độ phức tạp
 
 - **Thời gian:** O(n³), không phụ thuộc số cạnh.
-- **Bộ nhớ:** O(n²) cho D và next.
+- **Bộ nhớ:** O(n²) cho D và pre.
 
 So sánh với việc chạy thuật toán một nguồn từ từng đỉnh:
 
@@ -156,16 +149,16 @@ So sánh với việc chạy thuật toán một nguồn từ từng đỉnh:
 | **2** | **3** | **6** | 0 | 1 |
 | **3** | 2 | 5 | 3 | 0 |
 
-**Ma trận next** khi kết thúc:
+**Ma trận pre** khi kết thúc:
 
 | | 0 | 1 | 2 | 3 |
 |---|---|---|---|---|
-| **0** | – | 1 | 1 | 1 |
-| **1** | 2 | – | 2 | 2 |
-| **2** | 3 | 3 | – | 3 |
-| **3** | 0 | 0 | 0 | – |
+| **0** | 0 | 0 | 1 | 2 |
+| **1** | 3 | 1 | 1 | 2 |
+| **2** | 3 | 0 | 2 | 2 |
+| **3** | 3 | 0 | 1 | 3 |
 
-Đường đi từ 2 đến 1: next[2][1] = 3, next[3][1] = 0, next[0][1] = 1. Vậy đường đi là **2 → 3 → 0 → 1**, trọng số 1 + 2 + 3 = 6, đúng bằng D[2][1].
+Đường đi từ 2 đến 1, lần ngược từ đỉnh đích: pre[2][1] = 0, pre[2][0] = 3, pre[2][3] = 2 là đỉnh đầu nên dừng. Đảo ngược lại, đường đi là **2 → 3 → 0 → 1**, trọng số 1 + 2 + 3 = 6, đúng bằng D[2][1].
 
 ### Cài đặt bằng C#
 
@@ -175,14 +168,14 @@ Ma trận `w` được dựng bằng `BuildWeightMatrix` ở [chủ đề 05](..
 const int INF = int.MaxValue / 2;
 
 // Trả về false nếu đồ thị có chu trình âm
-static bool FloydWarshall(int[,] w, out int[,] dist, out int[,] next)
+static bool FloydWarshall(int[,] w, out int[,] dist, out int[,] pre)
 {
     int n = w.GetLength(0);
     dist = (int[,])w.Clone();
-    next = new int[n, n];
+    pre = new int[n, n];
     for (int i = 0; i < n; i++)
         for (int j = 0; j < n; j++)
-            next[i, j] = (i != j && w[i, j] != INF) ? j : -1;
+            pre[i, j] = i;
 
     for (int k = 0; k < n; k++)
     {
@@ -194,7 +187,7 @@ static bool FloydWarshall(int[,] w, out int[,] dist, out int[,] next)
                 if (dist[k, j] != INF && dist[i, k] + dist[k, j] < dist[i, j])
                 {
                     dist[i, j] = dist[i, k] + dist[k, j];
-                    next[i, j] = next[i, k];
+                    pre[i, j] = pre[k, j];
                 }
             }
         }
@@ -205,16 +198,18 @@ static bool FloydWarshall(int[,] w, out int[,] dist, out int[,] next)
 }
 
 // Danh sách rỗng nếu không có đường đi. Chỉ gọi khi FloydWarshall trả về true.
-static List<int> GetPath(int[,] next, int i, int j)
+static List<int> GetPath(int[,] dist, int[,] pre, int i, int j)
 {
     List<int> path = new List<int>();
-    if (i != j && next[i, j] == -1) return path;
-    path.Add(i);
-    while (i != j)
+    if (dist[i, j] == INF) return path;
+    int u = j;
+    path.Add(u);
+    while (u != i)
     {
-        i = next[i, j];
-        path.Add(i);
+        u = pre[i, u];                   // lần ngược theo dòng i
+        path.Add(u);
     }
+    path.Reverse();
     return path;
 }
 ```
@@ -224,7 +219,7 @@ Phải kiểm tra `INF` trước khi cộng. Nếu không, INF + (–2) < INF, v
 ### Câu hỏi tự kiểm tra
 
 1. Trong ví dụ, D⁽²⁾[0][3] = 7 có ý nghĩa gì? Vì sao nó lớn hơn kết quả cuối cùng là 2?
-2. Dùng ma trận next, tìm đường đi ngắn nhất từ 1 đến 0.
+2. Dùng ma trận pre, tìm đường đi ngắn nhất từ 1 đến 0.
 3. Đồ thị có 1000 đỉnh, 5000 cạnh, trọng số không âm, cần khoảng cách giữa mọi cặp đỉnh. Nên dùng cách nào?
 4. Với đồ thị vô hướng có trọng số không âm, ma trận D có gì đặc biệt?
 
@@ -232,7 +227,7 @@ Phải kiểm tra `INF` trước khi cộng. Nếu không, INF + (–2) < INF, v
 <summary>Đáp án</summary>
 
 1. Đó là trọng số nhỏ nhất của đường đi từ 0 đến 3 khi chỉ được đi qua các đỉnh trung gian 0 và 1, ở đây là cạnh trực tiếp. Đường ngắn nhất 0 → 1 → 2 → 3 cần đi qua đỉnh 2, đến vòng k = 2 mới được phép.
-2. next[1][0] = 2, next[2][0] = 3, next[3][0] = 0. Đường đi là 1 → 2 → 3 → 0, trọng số –2 + 1 + 2 = 1.
+2. Lần ngược theo dòng 1: pre[1][0] = 3, pre[1][3] = 2, pre[1][2] = 1. Đảo ngược lại, đường đi là 1 → 2 → 3 → 0, trọng số –2 + 1 + 2 = 1.
 3. Chạy Dijkstra từ từng đỉnh: khoảng 1000 · 6000 · 10 = 60 triệu thao tác, so với 1000³ = 1 tỉ của Floyd–Warshall.
 4. D luôn đối xứng qua đường chéo chính, ở mọi vòng k. Khi giải tay chỉ cần tính một nửa.
 
@@ -240,7 +235,7 @@ Phải kiểm tra `INF` trước khi cộng. Nếu không, INF + (–2) < INF, v
 
 ## Demo
 
-Mở [demo.html](./demo.html) trực tiếp bằng trình duyệt. Hai ma trận D và next được cập nhật theo từng bước, đồ thị tô đường đi qua k đang được xét.
+Mở [demo.html](./demo.html) trực tiếp bằng trình duyệt. Hai ma trận D và pre được cập nhật theo từng bước, đồ thị tô đường đi qua k đang được xét.
 
 - **Một cặp (i, j)** mỗi bước: xem chi tiết từng phép so sánh. Demo bỏ qua các cặp chắc chắn không giảm được: dòng k, cột k, và các cặp có một đoạn bằng ∞.
 - **Cả một vòng k** mỗi bước: cho lần lượt các ma trận D⁽⁰⁾, D⁽¹⁾, …, dùng để đối chiếu bài giải tay.

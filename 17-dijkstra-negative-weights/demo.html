@@ -33,7 +33,7 @@
           <span class="waiting">Đã có dist, chưa chốt</span>
           <span class="current">Đang xét</span>
           <span class="done">Đã chốt</span>
-          <span class="tree">Cạnh (parent[v], v)</span>
+          <span class="tree">Cạnh (pre[v], v)</span>
           <span class="back">Cạnh cho thấy đã chốt sai</span>
         </div>
       </div>
@@ -42,9 +42,9 @@
 
     <div>
       <div class="panel">
-        <h2>Bảng giải từng vòng</h2>
+        <h2>Bảng giải từng bước</h2>
         <div class="table-scroll" id="rounds-box" style="max-height: 260px"><table class="rounds" id="rounds"></table></div>
-        <p class="hint" style="margin-bottom: 0">Mỗi ô ghi dist (parent). Ô có dấu * là đỉnh được chốt ở vòng đó.</p>
+        <p class="hint" style="margin-bottom: 0">Ghi như ở chủ đề 16: mỗi ô là (dist,pre), dấu * là đỉnh sẽ được chọn ở bước kế tiếp, cột "Đỉnh min" là đỉnh được chọn ở bước đó.</p>
       </div>
       <div class="panel" id="result-panel">
         <h2>So với khoảng cách đúng</h2>

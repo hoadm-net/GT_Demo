@@ -1,6 +1,6 @@
 const CODE = [
   'Dijkstra(G, s)',
-  '  for each v: dist[v] = ∞; parent[v] = null',
+  '  for each v: dist[v] = ∞; pre[v] = -1',
   '  dist[s] = 0; chưa chốt đỉnh nào',
   '  while còn đỉnh chưa chốt',
   '    u = đỉnh chưa chốt có dist nhỏ nhất',
@@ -9,7 +9,7 @@ const CODE = [
   '    for each đỉnh v kề với u, v chưa chốt',
   '      if dist[u] + w(u, v) < dist[v]',
   '        dist[v] = dist[u] + w(u, v)',
-  '        parent[v] = u',
+  '        pre[v] = u',
 ];
 
 const PRESETS = [
@@ -35,8 +35,8 @@ const show = x => (x === Infinity ? '∞' : x);
 // ---- Thuật toán Dijkstra: chốt một đỉnh hoặc nới lỏng một cạnh là một bước ----
 function dijkstraSteps(graph, s) {
   const adj = graph.adjacency();
-  const label = new Map(graph.vertices.map(v => [v, { dist: Infinity, parent: null }]));
-  const via = new Map();      // v -> cạnh nối parent[v] với v
+  const label = new Map(graph.vertices.map(v => [v, { dist: Infinity, pre: null }]));
+  const via = new Map();      // v -> cạnh nối pre[v] với v
   const done = new Set();
   const rounds = [];          // các vòng đã xong: { labels, closed, pick }
   const steps = [];
@@ -48,7 +48,7 @@ function dijkstraSteps(graph, s) {
   });
 
   snap(1, 'Khởi tạo: dist của mọi đỉnh bằng ∞.');
-  label.set(s, { dist: 0, parent: null });
+  label.set(s, { dist: 0, pre: null });
   snap(2, `Đỉnh nguồn ${s} có dist = 0.`, null, s);
 
   while (done.size < graph.vertices.length) {
@@ -70,10 +70,10 @@ function dijkstraSteps(graph, s) {
       const sum = `${dist(u)} + ${edge.weight} = ${next}`;
       if (next < dist(v)) {
         const old = dist(v);
-        label.set(v, { dist: next, parent: u });
+        label.set(v, { dist: next, pre: u });
         via.set(v, edge);
         changed.add(v);
-        snap([8, 9, 10], `Nới lỏng (${u}, ${v}): ${sum} < ${show(old)}, nên dist[${v}] = ${next}, parent[${v}] = ${u}.`, u, v, edge);
+        snap([8, 9, 10], `Nới lỏng (${u}, ${v}): ${sum} < ${show(old)}, nên dist[${v}] = ${next}, pre[${v}] = ${u}.`, u, v, edge);
       } else {
         snap(8, `Nới lỏng (${u}, ${v}): ${sum} không nhỏ hơn dist[${v}] = ${dist(v)}, giữ nguyên.`, u, v, edge);
       }
@@ -86,7 +86,7 @@ function dijkstraSteps(graph, s) {
 function pathTo(labels, t) {
   const path = [];
   if (labels.get(t).dist === Infinity) return path;
-  for (let v = t; v !== null; v = labels.get(v).parent) path.unshift(v);
+  for (let v = t; v !== null; v = labels.get(v).pre) path.unshift(v);
   return path;
 }
 
@@ -110,10 +110,9 @@ function render(step, last) {
     ? `${step.text} Đường đi ngắn nhất đến ${t}: ${path.join(' → ')}, trọng số ${step.labels.get(t).dist}.`
     : `${step.text} Không có đường đi đến ${t}.`;
   $('status').className = last ? 'status done' : 'status';
-  // Dòng cuối là nhãn sẽ dùng để chọn đỉnh ở vòng kế tiếp
+  // Dòng cuối là dòng đang điền: nhãn hiện tại, chưa chọn đỉnh min kế tiếp
   const live = { labels: step.labels, closed: step.done, pick: null, v: step.v, changed: step.changed };
-  const finished = last || step.done.size === graph.vertices.length;
-  renderRounds($('rounds'), graph.vertices, finished ? step.rounds : [...step.rounds, live]);
+  renderRounds($('rounds'), graph.vertices, [...step.rounds, live], { result: last ? step.labels : null });
   renderCode($('code'), CODE, step.line);
 }
 

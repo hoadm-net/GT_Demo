@@ -22,21 +22,25 @@
         <div class="status" id="status" aria-live="polite"></div>
         <svg id="graph"></svg>
         <div class="legend">
-          <span>Chưa thăm</span>
+          <span>Chưa viếng thăm</span>
           <span class="current">Lời gọi đang chạy</span>
           <span class="waiting">Lời gọi đang tạm dừng</span>
           <span class="done">Lời gọi đã kết thúc</span>
           <span class="tree">Cạnh của cây DFS</span>
         </div>
       </div>
+      <div class="panel">
+        <h2>Bảng theo dõi (theo mẫu giải tay trên lớp)</h2>
+        <div class="table-scroll"><table id="trace"></table></div>
+      </div>
       <details class="panel" id="graph-input"></details>
     </div>
 
     <div>
       <div class="panel">
-        <h2>Thứ tự thăm</h2>
+        <h2>Thứ tự viếng thăm</h2>
         <div class="chips" id="order"></div>
-        <h2>Mảng visited và parent</h2>
+        <h2>Mảng visited và pre</h2>
         <div class="table-scroll"><table id="table"></table></div>
       </div>
       <div class="panel">

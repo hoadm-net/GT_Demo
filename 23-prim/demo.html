@@ -8,7 +8,7 @@
 </head>
 <body>
   <h1>Thuật toán Prim</h1>
-  <p class="subtitle">Cây lớn dần từ một đỉnh, mỗi vòng thêm cạnh nhẹ nhất nối cây với bên ngoài. Con số ghi bên mỗi đỉnh ngoài cây là key.</p>
+  <p class="subtitle">Cây lớn dần từ một đỉnh. Mỗi lần lặp xét các cạnh nối cây với bên ngoài và thêm cạnh nhẹ nhất trong số đó.</p>
 
   <div class="panel controls">
     <label>Đồ thị mẫu <select id="preset"></select></label>
@@ -23,12 +23,17 @@
         <svg id="graph"></svg>
         <div class="legend">
           <span>Chưa có cạnh nối với cây</span>
-          <span class="waiting">Ngoài cây, đã có key</span>
-          <span class="current">Đang xét</span>
+          <span class="waiting">Ngoài cây, kề với cây</span>
+          <span class="current">Vừa được chọn</span>
           <span class="done">Thuộc cây</span>
           <span class="tree">Cạnh của cây</span>
-          <span class="forward">Cạnh (parent[v], v) đang chờ, với v ngoài cây</span>
+          <span class="forward">Cạnh được xét</span>
         </div>
+      </div>
+      <div class="panel">
+        <h2>Bảng theo dõi (theo mẫu giải tay trên lớp)</h2>
+        <div class="table-scroll"><table id="trace"></table></div>
+        <p class="hint" style="margin-bottom: 0">Mỗi cạnh ghi (u,v,w), với u thuộc cây và v ngoài cây. Nếu nhiều cạnh cùng nhẹ nhất, demo chọn cạnh đứng trước trong cột "Các cạnh được xét".</p>
       </div>
       <details class="panel" id="graph-input"></details>
     </div>
@@ -36,10 +41,7 @@
     <div>
       <div class="panel">
         <h2 id="tree-title"></h2>
-        <div class="chips" id="tree"></div>
-        <h2>Bảng giải từng vòng</h2>
-        <div class="table-scroll"><table class="rounds" id="rounds"></table></div>
-        <p class="hint" style="margin-bottom: 0">Mỗi ô ghi key (parent). Ô có dấu * là đỉnh được đưa vào cây ở vòng đó.</p>
+        <div class="chips" id="tree" style="margin-bottom: 0"></div>
       </div>
       <div class="panel">
         <h2>Mã giả</h2>

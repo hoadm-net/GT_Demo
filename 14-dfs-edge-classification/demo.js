@@ -19,7 +19,7 @@ const pseudocode = directed => [
   'DFS(u)',
   '  time = time + 1; d[u] = time; u đang xử lý',
   `  for each ${directed ? 'cung (u, v)' : 'cạnh {u, v} chưa phân loại'}`,
-  `    if v chưa thăm: ${directed ? 'CUNG' : 'CẠNH'} CÂY, gọi DFS(v)`,
+  `    if v chưa viếng thăm: ${directed ? 'CUNG' : 'CẠNH'} CÂY, gọi DFS(v)`,
   `    else if v đang xử lý: ${directed ? 'CUNG' : 'CẠNH'} NGƯỢC`,
   ...(directed ? ['    else if d[u] < d[v]: CUNG TỚI', '    else: CUNG CHÉO'] : []),
   '  time = time + 1; f[u] = time; u đã xong',
@@ -30,14 +30,14 @@ function classifySteps(graph) {
   const { directed, vertices } = graph;
   const adj = graph.adjacency();
   const d = new Map(), f = new Map();
-  const parent = new Map(vertices.map(v => [v, null]));
+  const pre = new Map(vertices.map(v => [v, null]));
   const kinds = new Map();      // id của cạnh -> { u, v, kind, why }, theo thứ tự phân loại
   const order = [], finished = [], steps = [];
   const word = directed ? 'cung' : 'cạnh';
   const lastLine = directed ? 7 : 5;
   let time = 0, cycle = null;
   const snap = (line, text, u = null, edge = null) => steps.push({
-    line, text, u, edge, d: new Map(d), f: new Map(f), parent: new Map(parent), kinds: new Map(kinds),
+    line, text, u, edge, d: new Map(d), f: new Map(f), pre: new Map(pre), kinds: new Map(kinds),
     order: [...order], finished: [...finished], cycle,
   });
   const name = (u, v) => (directed ? `(${u}, ${v})` : `{${u}, ${v}}`);
@@ -53,13 +53,13 @@ function classifySteps(graph) {
         snap(line, `Xét ${word} ${name(u, v)}: ${why}, nên là ${word.toUpperCase()} ${KINDS[kind].toUpperCase()}.`, u, edge.id);
       };
       if (!d.has(v)) {
-        parent.set(v, u);
-        say(3, 'tree', `${v} chưa thăm`);
+        pre.set(v, u);
+        say(3, 'tree', `${v} chưa viếng thăm`);
         dfs(v);
       } else if (!f.has(v)) {
         if (!cycle) {
           cycle = [u];
-          while (cycle[0] !== v) cycle.unshift(parent.get(cycle[0]));
+          while (cycle[0] !== v) cycle.unshift(pre.get(cycle[0]));
           cycle.push(v);
         }
         say(4, 'back', `${v} đang xử lý`);
@@ -74,7 +74,7 @@ function classifySteps(graph) {
     snap(lastLine, `Kết thúc ${u}: f[${u}] = ${time}.`, u);
   }
 
-  snap(null, 'Khởi tạo: chưa đỉnh nào được thăm. DFS sẽ chạy từ mọi đỉnh chưa thăm, theo nhãn tăng dần.');
+  snap(null, 'Khởi tạo: chưa đỉnh nào được viếng thăm. DFS sẽ chạy từ mọi đỉnh chưa viếng thăm, theo nhãn tăng dần.');
   for (const s of vertices) if (!d.has(s)) dfs(s);
   snap(null, cycle
     ? `DFS hoàn tất. Có ${word} ngược nên đồ thị có chu trình, ví dụ: ${cycle.join(directed ? ' → ' : ' – ')}.`
@@ -114,8 +114,8 @@ function render(step, last) {
 
 function arrange() {
   if ($('as-tree').checked) {
-    const { order, parent } = player.steps.at(-1);
-    const { pos, bend } = treeLayout(order, parent, graph.edges);
+    const { order, pre } = player.steps.at(-1);
+    const { pos, bend } = treeLayout(order, pre, graph.edges);
     view.bend = bend;
     view.setGraph(graph, pos);
   } else {

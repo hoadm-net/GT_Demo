@@ -124,19 +124,19 @@ Ký hiệu b ⇠ a nghĩa là đi từ b sang a bằng cách đi ngược cung (
 
 ### Cài đặt bằng C#
 
-Lưu c và f bằng ma trận như ở chủ đề 28, tìm đường bằng BFS. Mảng `parent` thay cho phần "đến từ đâu" của nhãn.
+Lưu c và f bằng ma trận như ở chủ đề 28, tìm đường bằng BFS. Mảng `pre` thay cho phần "đến từ đâu" của nhãn.
 
 ```csharp
 // Lượng còn có thể đưa từ u sang v: thêm vào (u, v) và rút khỏi (v, u)
 static int Residual(int[,] c, int[,] f, int u, int v) => c[u, v] - f[u, v] + f[v, u];
 
-// BFS trong mạng thặng dư. parent[v] = -1 nếu v không có nhãn.
+// BFS trong mạng thặng dư. pre[v] = -1 nếu v không có nhãn.
 static int[] FindPath(int[,] c, int[,] f, int s)
 {
     int n = c.GetLength(0);
-    int[] parent = new int[n];
-    Array.Fill(parent, -1);
-    parent[s] = s;
+    int[] pre = new int[n];
+    Array.Fill(pre, -1);
+    pre[s] = s;
     Queue<int> queue = new Queue<int>();
     queue.Enqueue(s);
     while (queue.Count > 0)
@@ -144,12 +144,12 @@ static int[] FindPath(int[,] c, int[,] f, int s)
         int u = queue.Dequeue();
         for (int v = 0; v < n; v++)
         {
-            if (parent[v] != -1 || Residual(c, f, u, v) == 0) continue;
-            parent[v] = u;
+            if (pre[v] != -1 || Residual(c, f, u, v) == 0) continue;
+            pre[v] = u;
             queue.Enqueue(v);
         }
     }
-    return parent;
+    return pre;
 }
 
 // Trả về luồng cực đại
@@ -159,16 +159,16 @@ static int[,] FordFulkerson(int[,] c, int s, int t)
     int[,] f = new int[n, n];
     while (true)
     {
-        int[] parent = FindPath(c, f, s);
-        if (parent[t] == -1) return f;
+        int[] pre = FindPath(c, f, s);
+        if (pre[t] == -1) return f;
 
         int delta = int.MaxValue;
-        for (int v = t; v != s; v = parent[v])
-            delta = Math.Min(delta, Residual(c, f, parent[v], v));
+        for (int v = t; v != s; v = pre[v])
+            delta = Math.Min(delta, Residual(c, f, pre[v], v));
 
-        for (int v = t; v != s; v = parent[v])
+        for (int v = t; v != s; v = pre[v])
         {
-            int u = parent[v];
+            int u = pre[v];
             int back = Math.Min(f[v, u], delta);   // rút bớt trên cung ngược trước
             f[v, u] -= back;
             f[u, v] += delta - back;               // phần còn lại thêm vào cung xuôi

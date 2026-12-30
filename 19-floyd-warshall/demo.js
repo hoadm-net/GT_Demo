@@ -1,13 +1,13 @@
 const CODE = [
   'FloydWarshall(W)',
   '  D = W',
-  '  next[i][j] = j nếu có cạnh (i, j), ngược lại null',
+  '  pre[i][j] = i với mọi i, j',
   '  for each k',
   '    for each i',
   '      for each j',
   '        if D[i][k] + D[k][j] < D[i][j]',
   '          D[i][j] = D[i][k] + D[k][j]',
-  '          next[i][j] = next[i][k]',
+  '          pre[i][j] = pre[k][j]',
   '    if có D[i][i] < 0: return false   // chu trình âm',
   '  return true',
 ];
@@ -39,12 +39,10 @@ const show = x => (x === Infinity ? '∞' : x);
 const term = x => (x < 0 ? `(${x})` : show(x));
 const copy = m => m.map(row => [...row]);
 
-// Đường đi từ i đến j theo ma trận next, dạng dãy chỉ số. [] nếu không có đường đi.
-function pathOf(next, i, j) {
-  if (i === j) return [i];
-  if (next[i][j] === null) return [];
-  const path = [i];
-  while (i !== j) path.push(i = next[i][j]);
+// Đường đi từ i đến j, lần ngược từ j theo dòng i của ma trận pre. Chỉ gọi khi có đường đi từ i đến j.
+function pathOf(pre, i, j) {
+  const path = [j];
+  for (let u = j; u !== i && path.length <= pre.length;) path.unshift(u = pre[i][u]);
   return path;
 }
 
@@ -55,14 +53,12 @@ function floydWarshallSteps(graph, byRound = false) {
   const n = names.length;
   const index = new Map(names.map((v, i) => [v, i]));
   const dist = names.map((_, i) => names.map((_, j) => (i === j ? 0 : Infinity)));
-  const next = names.map(() => names.map(() => null));
+  const pre = names.map((_, i) => names.map(() => i));
   for (const e of graph.edges) {
     const u = index.get(e.from), v = index.get(e.to);
     dist[u][v] = e.weight;
-    next[u][v] = v;
     if (!graph.directed) {
       dist[v][u] = e.weight;
-      next[v][u] = u;
     }
   }
 
@@ -70,13 +66,13 @@ function floydWarshallSteps(graph, byRound = false) {
   let k = -1;
   let changed = [];     // các ô [i, j] giảm ở vòng k hiện tại
   const snap = (line, text, more = {}) => steps.push({
-    line, text, k, changed: [...changed], dist: copy(dist), next: copy(next), cell: null, path: [], cycle: null, ...more,
+    line, text, k, changed: [...changed], dist: copy(dist), pre: copy(pre), cell: null, path: [], cycle: null, ...more,
   });
 
   snap([1, 2], 'Khởi tạo: D là ma trận trọng số, tức là chỉ đi trực tiếp bằng một cạnh, chưa qua đỉnh trung gian nào.');
   for (k = 0; k < n; k++) {
     const K = names[k];
-    const before = copy(next);
+    const before = copy(pre);
     changed = [];
     if (!byRound) snap(3, `Vòng k = ${K}: cho phép đi qua đỉnh ${K}. Dòng ${K} và cột ${K} không đổi trong vòng này.`);
 
@@ -92,12 +88,12 @@ function floydWarshallSteps(graph, byRound = false) {
         const expr = `D[${I}][${K}] + D[${K}][${J}] = ${dist[i][k]} + ${term(dist[k][j])} = ${sum}`;
         if (better) {
           dist[i][j] = sum;
-          next[i][j] = next[i][k];
+          pre[i][j] = pre[k][j];
           changed.push([i, j]);
         }
         if (!byRound) {
           snap(better ? [6, 7, 8] : 6, better
-            ? `Từ ${I} đến ${J} qua ${K}: ${expr} < ${show(old)}, nên D[${I}][${J}] = ${sum}, next[${I}][${J}] = ${names[next[i][j]]}.`
+            ? `Từ ${I} đến ${J} qua ${K}: ${expr} < ${show(old)}, nên D[${I}][${J}] = ${sum}, pre[${I}][${J}] = ${names[pre[i][j]]}.`
             : `Từ ${I} đến ${J} qua ${K}: ${expr} không nhỏ hơn D[${I}][${J}] = ${show(old)}, giữ nguyên.`,
           { cell: [i, j], path: [...pathOf(before, i, k), ...pathOf(before, k, j).slice(1)] });
         }
@@ -155,7 +151,7 @@ function render(step, last) {
   const names = graph.vertices;
   const answer = last && !step.cycle;
   const i = names.indexOf($('from').value), j = names.indexOf($('to').value);
-  const path = (step.cycle ?? (answer ? pathOf(step.next, i, j) : step.path)).map(x => names[x]);
+  const path = (step.cycle ?? (answer ? (step.dist[i][j] === Infinity ? [] : pathOf(step.pre, i, j)) : step.path)).map(x => names[x]);
   const onPath = e => path.some((v, x) => x > 0 && (
     (e.from === path[x - 1] && e.to === v) || (!graph.directed && e.to === path[x - 1] && e.from === v)));
   const ends = step.cell ? step.cell.map(x => names[x]) : [];
@@ -170,7 +166,7 @@ function render(step, last) {
   });
   const picked = answer ? [i, j] : null;
   renderMatrix($('dist'), step.dist, show, step, picked);
-  renderMatrix($('next'), step.next, x => (x === null ? '–' : names[x]), step, picked);
+  renderMatrix($('pre'), step.pre, x => names[x], step, picked);
   renderCode($('code'), CODE, step.line);
 
   $('status').textContent = !answer ? step.text : path.length

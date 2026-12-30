@@ -1,15 +1,12 @@
 const CODE = [
   'Prim(G, s)',
-  '  for each v: key[v] = ∞; parent[v] = null',
-  '  key[s] = 0; chưa đỉnh nào thuộc cây',
-  '  while còn đỉnh ngoài cây',
-  '    u = đỉnh ngoài cây có key nhỏ nhất',
-  '    if key[u] = ∞: dừng   // không liên thông',
-  '    đưa u vào cây, cùng với cạnh (parent[u], u)',
-  '    for each đỉnh v kề với u, v ngoài cây',
-  '      if w(u, v) < key[v]',
-  '        key[v] = w(u, v)',
-  '        parent[v] = u',
+  '  T = ∅; đưa s vào cây',
+  '  lặp n – 1 lần',
+  '    xét các cạnh (u, v) có u thuộc cây, v ngoài cây',
+  '    if không có cạnh nào: dừng   // không liên thông',
+  '    chọn cạnh (u, v) có trọng số nhỏ nhất',
+  '    thêm (u, v) vào T; đưa v vào cây',
+  '  return T',
 ];
 
 const PRESETS = [
@@ -35,63 +32,50 @@ const PRESETS = [
   },
 ];
 
-const show = x => (x === Infinity ? '∞' : x);
-const name = e => `(${e.from}, ${e.to})`;
+// Các cột của bảng theo dõi, theo mẫu giải tay trên lớp
+const TRACE_HEAD = ['Lần lặp', 'Các cạnh được xét', 'Cạnh được chọn', 'Các đỉnh v ∈ T', 'T'];
+const triple = c => `(${c.u},${c.v},${c.edge.weight})`;
+const list = items => (items.length ? items.map(triple).join('; ') : '∅');
 const total = edges => +edges.reduce((sum, e) => sum + e.weight, 0).toFixed(6);
 
-// ---- Thuật toán Prim: đưa một đỉnh vào cây hoặc xét một cạnh là một bước ----
-// Nhãn của mỗi đỉnh là { dist, parent } để dùng chung renderRounds; dist ở đây chính là key
+// ---- Thuật toán Prim: mỗi lần lặp gồm hai bước, xét các cạnh rồi chọn cạnh nhẹ nhất ----
+// Mỗi cạnh được xét là { u, v, edge } với u thuộc cây, v ngoài cây. Danh sách giữ thứ tự: theo lúc u vào cây,
+// rồi theo nhãn của v. Nếu nhiều cạnh cùng nhẹ nhất thì chọn cạnh đứng trước trong danh sách.
 function primSteps(graph, s) {
   const adj = graph.adjacency();
   const n = graph.vertices.length;
-  const label = new Map(graph.vertices.map(v => [v, { dist: Infinity, parent: null }]));
-  const via = new Map();      // v -> cạnh nối parent[v] với v
-  const inTree = new Set();
-  const tree = [];
-  const rounds = [];
+  const inTree = [s];
+  const tree = [];            // các cạnh đã chọn, dạng { u, v, edge }
+  const trace = [['Khởi tạo', '-', '-', s, '∅']];
   const steps = [];
-  let changed = new Set();    // các đỉnh có key giảm trong vòng hiện tại
-  const key = v => label.get(v).dist;
-  const snap = (line, text, u = null, v = null, edge = null) => steps.push({
-    line, text, u, v, edge, labels: new Map(label), via: new Map(via), inTree: new Set(inTree),
-    tree: [...tree], rounds: [...rounds], changed: new Set(changed),
+  const leaving = u => adj.get(u).filter(x => !inTree.includes(x.to)).map(x => ({ u, v: x.to, edge: x.edge }));
+  let considered = leaving(s);
+  const snap = (line, text, u = null, edge = null) => steps.push({
+    line, text, u, edge, inTree: new Set(inTree), tree: tree.map(c => c.edge),
+    considered: considered.map(c => c.edge), reach: new Set(considered.map(c => c.v)), trace: trace.map(r => [...r]),
   });
 
-  label.set(s, { dist: 0, parent: null });
-  snap([1, 2], `Khởi tạo: key[${s}] = 0, các đỉnh khác có key = ∞. Chưa đỉnh nào thuộc cây.`, null, s);
-
-  while (inTree.size < n) {
-    const out = graph.vertices.filter(v => !inTree.has(v));
-    const u = out.reduce((a, b) => (key(b) < key(a) ? b : a));    // bằng nhau thì chọn nhãn nhỏ hơn
-    if (key(u) === Infinity) {
-      snap([4, 5], `Không còn cạnh nào nối cây với các đỉnh bên ngoài (${out.join(', ')}). Dừng thuật toán.`);
+  snap(1, `Khởi tạo: T chưa có cạnh nào, cây chỉ gồm đỉnh ${s}.`, s);
+  while (inTree.length < n) {
+    if (considered.length === 0) {
+      const out = graph.vertices.filter(v => !inTree.includes(v));
+      snap(4, `Không còn cạnh nào nối cây với các đỉnh bên ngoài (${out.join(', ')}). Dừng thuật toán.`);
       break;
     }
-    rounds.push({ labels: new Map(label), closed: new Set(inTree), pick: u });
-    inTree.add(u);
-    changed = new Set();
-    const { parent } = label.get(u);
-    if (parent !== null) tree.push(via.get(u));
-    snap([4, 6], parent === null
-      ? `Bắt đầu cây từ đỉnh ${u}.`
-      : `Đỉnh ngoài cây có key nhỏ nhất là ${u}, key = ${key(u)}. Đưa ${u} vào cây cùng với cạnh (${parent}, ${u}).`, u);
+    const row = [tree.length + 1, list(considered), '', inTree.join(', '), list(tree)];
+    trace.push(row);
+    snap(3, `Lần lặp ${row[0]}: có ${considered.length} cạnh nối một đỉnh thuộc cây với một đỉnh ngoài cây.`);
 
-    for (const { to: v, edge } of adj.get(u)) {
-      if (inTree.has(v)) continue;
-      if (edge.weight < key(v)) {
-        const old = key(v);
-        label.set(v, { dist: edge.weight, parent: u });
-        via.set(v, edge);
-        changed.add(v);
-        snap([8, 9, 10], `Cạnh (${u}, ${v}): ${edge.weight} < key[${v}] = ${show(old)}, nên key[${v}] = ${edge.weight}, parent[${v}] = ${u}.`, u, v, edge);
-      } else {
-        snap(8, `Cạnh (${u}, ${v}): ${edge.weight} không nhỏ hơn key[${v}] = ${key(v)}, giữ nguyên.`, u, v, edge);
-      }
-    }
+    const best = considered.reduce((a, b) => (b.edge.weight < a.edge.weight ? b : a));
+    tree.push(best);
+    inTree.push(best.v);
+    row.splice(2, 3, triple(best), inTree.join(', '), list(tree));
+    considered = considered.filter(c => c.v !== best.v).concat(leaving(best.v));
+    snap([5, 6], `Cạnh nhẹ nhất trong các cạnh được xét là ${triple(best)}. Thêm cạnh này vào T và đưa ${best.v} vào cây.`, best.v, best.edge);
   }
-  snap(null, tree.length === n - 1
-    ? `Mọi đỉnh đã thuộc cây. Cây khung nhỏ nhất có trọng số ${total(tree)}.`
-    : `Đồ thị không liên thông nên không có cây khung. Đã tìm được cây khung nhỏ nhất của phần chứa ${s}, trọng số ${total(tree)}.`);
+  snap(tree.length === n - 1 ? 7 : null, tree.length === n - 1
+    ? `Mọi đỉnh đã thuộc cây. Cây khung nhỏ nhất có trọng số ${total(steps.at(-1).tree)}.`
+    : `Đồ thị không liên thông nên không có cây khung. Đã tìm được cây khung nhỏ nhất của phần chứa ${s}, trọng số ${total(steps.at(-1).tree)}.`);
   return steps;
 }
 
@@ -101,21 +85,14 @@ const player = new Player($('player'), render);
 let graph;
 
 function render(step, last) {
-  // Với mỗi đỉnh ngoài cây, cạnh nhẹ nhất đã biết nối nó với cây
-  const candidates = new Set(graph.vertices.filter(v => !step.inTree.has(v)).map(v => step.via.get(v)));
   view.render({
-    vertex: v => v === step.u ? 'current' : step.inTree.has(v) ? 'done'
-      : step.labels.get(v).dist < Infinity ? 'waiting' : '',
-    edge: e => e === step.edge ? 'current' : step.tree.includes(e) ? 'tree' : candidates.has(e) ? 'forward' : '',
-    note: v => (step.inTree.has(v) ? undefined : show(step.labels.get(v).dist)),
+    vertex: v => v === step.u ? 'current' : step.inTree.has(v) ? 'done' : step.reach.has(v) ? 'waiting' : '',
+    edge: e => e === step.edge ? 'current' : step.tree.includes(e) ? 'tree' : step.considered.includes(e) ? 'forward' : '',
   });
 
   $('tree-title').textContent = `T có ${step.tree.length} / ${graph.vertices.length - 1} cạnh, trọng số ${total(step.tree)}`;
-  renderChips($('tree'), step.tree.map(name));
-  // Dòng cuối là nhãn sẽ dùng để chọn đỉnh ở vòng kế tiếp
-  const live = { labels: step.labels, closed: step.inTree, pick: null, v: step.v, changed: step.changed };
-  const finished = last || step.inTree.size === graph.vertices.length;
-  renderRounds($('rounds'), graph.vertices, finished ? step.rounds : [...step.rounds, live]);
+  renderChips($('tree'), step.tree.map(e => `(${e.from}, ${e.to})`));
+  renderTrace($('trace'), TRACE_HEAD, step.trace, last);
   renderCode($('code'), CODE, step.line);
   $('status').textContent = step.text;
   $('status').className = `status ${last ? (step.tree.length === graph.vertices.length - 1 ? 'done' : 'wrong') : ''}`;

@@ -34,7 +34,7 @@
           <span>Chưa đến được</span>
           <span class="waiting">Đã có dist</span>
           <span class="current">Đang xét, hoặc thuộc đường đi</span>
-          <span class="tree">Cạnh (parent[v], v)</span>
+          <span class="tree">Cạnh (pre[v], v)</span>
           <span class="back">Chu trình âm</span>
         </div>
       </div>
@@ -45,7 +45,7 @@
       <div class="panel">
         <h2>Bảng giải từng lượt</h2>
         <div class="table-scroll"><table class="rounds" id="rounds"></table></div>
-        <p class="hint" style="margin-bottom: 0">Mỗi ô ghi dist (parent) khi hết lượt. Ô màu xanh là dist giảm trong lượt đó. Lượt 0 là lúc khởi tạo.</p>
+        <p class="hint" style="margin-bottom: 0">Mỗi ô ghi (dist,pre) khi hết lượt, chưa có đỉnh trước thì pre = -1. Ô màu xanh là dist giảm trong lượt đó. Lượt 0 là lúc khởi tạo.</p>
       </div>
       <div class="panel">
         <h2>Mã giả</h2>

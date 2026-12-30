@@ -178,3 +178,8 @@ td.current { background: var(--current-bg); font-weight: 700; }
 .search-tree .open { color: var(--waiting); font-weight: 700; }
 .search-tree .top { background: var(--current-bg); border-left-color: var(--current); }
 .search-tree .found { color: var(--done); font-weight: 700; }
+.trace { width: 100%; }
+.trace th, .trace td { padding: 5px 8px; font-size: 0.84rem; }
+.trace th:first-child, .trace td:nth-child(2) { white-space: nowrap; }
+.trace tr:first-child th { font-weight: 600; line-height: 1.25; }
+.trace tr.current td { background: var(--current-bg); font-weight: 700; }

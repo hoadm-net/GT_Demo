@@ -3,8 +3,8 @@ const codeFor = cycle => [
   '  if k = n',
   cycle ? '    if X[n–1] kề với X[0]: ghi nhận chu trình X' : '    ghi nhận đường đi X',
   '    return',
-  '  for each đỉnh v kề với X[k–1], v chưa thăm',
-  '    X[k] = v; đánh dấu v đã thăm',
+  '  for each đỉnh v kề với X[k–1], v chưa viếng thăm',
+  '    X[k] = v; đánh dấu v đã viếng thăm',
   '    Try(k + 1)',
   '    bỏ đánh dấu v   // quay lui',
 ];
@@ -80,7 +80,7 @@ function hamiltonSteps(graph, s, { cycle = true, all = false } = {}) {
       if (stop) return;
       if (path.includes(v)) continue;
       const child = open(v);
-      snap([4, 5, 6], `Từ ${u} đi tiếp đến ${v} chưa thăm. X có ${path.length} / ${n} đỉnh.`);
+      snap([4, 5, 6], `Từ ${u} đi tiếp đến ${v} chưa viếng thăm. X có ${path.length} / ${n} đỉnh.`);
       if (stop) return;
       attempt(child);
       if (stop) return;
@@ -90,7 +90,7 @@ function hamiltonSteps(graph, s, { cycle = true, all = false } = {}) {
     }
     if (nodes.length === before && !stop) {
       node.note = '✗ kẹt';
-      snap(4, `Mọi đỉnh kề với ${u} đều đã thăm mà X mới có ${path.length} / ${n} đỉnh: bị kẹt.`);
+      snap(4, `Mọi đỉnh kề với ${u} đều đã viếng thăm mà X mới có ${path.length} / ${n} đỉnh: bị kẹt.`);
     }
   };
 

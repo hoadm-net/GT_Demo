@@ -1,606 +1,694 @@
 # Ôn tập cuối kỳ
 
-Bộ câu hỏi ôn tập cho tuần 12, gồm 24 câu theo thứ tự các tuần học, và một [đề thi thử](./mock-exam.md) tự luận 90 phút.
+Tài liệu ôn tập bám theo **nội dung ôn thi của lớp**. Mọi bảng giải tay đều kẻ theo mẫu đã dùng trong bài giảng.
 
-**Cách dùng:**
+## Cấu trúc đề thi
 
-- Tự làm ra giấy trước, rồi mới mở phần **Đáp án**.
-- Mọi bài giải tay đều **xét đỉnh kề theo nhãn tăng dần**, giống các bài học.
-- Muốn xem từng bước, mở demo của chủ đề tương ứng và nhập đồ thị của bài vào ô "Tự nhập đồ thị".
+- **Thời gian:** 90 phút, làm bài trên giấy.
+- **Sinh viên không được sử dụng tài liệu.**
 
-| Phần | Câu | Xem lại chủ đề |
+| Phần | Tỉ lệ | Nội dung |
 |---|---|---|
-| [1. Khái niệm và biểu diễn](#phần-1-khái-niệm-và-biểu-diễn) | 1 – 4 | 01 – 07 |
-| [2. BFS và DFS](#phần-2-bfs-và-dfs) | 5 – 8 | 08 – 14 |
-| [3. Đường đi ngắn nhất](#phần-3-đường-đi-ngắn-nhất) | 9 – 12 | 15 – 19 |
-| [4. Cây khung nhỏ nhất](#phần-4-cây-khung-nhỏ-nhất) | 13 – 15 | 20 – 23 |
-| [5. Euler và Hamilton](#phần-5-euler-và-hamilton) | 16 – 18 | 24 – 27 |
-| [6. Luồng cực đại](#phần-6-luồng-cực-đại) | 19 – 21 | 28 – 30 |
-| [7. Mô hình hóa và lập trình](#phần-7-mô-hình-hóa-và-lập-trình) | 22 – 24 | Tổng hợp |
+| A. Trắc nghiệm | 30% | Tất cả nội dung đã học, **trừ** luồng cực đại trong mạng, thuật toán Bellman–Ford và thuật toán Floyd–Warshall |
+| B. Tự luận | 70% | 1. Các phương pháp biểu diễn đồ thị trên máy tính |
+| | | 2. Thuật toán tìm kiếm trên đồ thị: BFS, DFS |
+| | | 3. Thuật toán tìm đường đi ngắn nhất: Dijkstra |
+| | | 4. Thuật toán tìm chu trình/đường đi Euler |
 
-## Phần 1. Khái niệm và biểu diễn
+Sau khi ôn xong, làm thử [đề thi thử](./mock-exam.md) trong 90 phút.
 
-**Câu 1.** Với mỗi dãy sau, có đơn đồ thị vô hướng 5 đỉnh nào có các bậc như vậy không? Nếu có thì vẽ một đồ thị, nếu không thì giải thích.
+## Phần A. Câu hỏi trắc nghiệm
 
-- a) 3, 3, 3, 2, 2
-- b) 4, 4, 4, 1, 1
-- c) 3, 2, 2, 2, 1
+Gồm 41 câu, xếp theo thứ tự các chương. Đáp án ở cuối phần.
+
+**Câu 1.** Một đồ thị vô hướng có 6 đỉnh với bậc lần lượt là 2, 2, 3, 3, 4, 4. Đồ thị có bao nhiêu cạnh?
+
+- A. 8
+- B. 9
+- C. 12
+- D. 18
+
+**Câu 2.** Dãy nào sau đây **không thể** là dãy bậc của một đồ thị vô hướng?
+
+- A. 1, 1, 2, 2
+- B. 3, 3, 3, 3
+- C. 1, 2, 3, 3, 4
+- D. 2, 2, 2
+
+**Câu 3.** Đồ thị đầy đủ K₇ có bao nhiêu cạnh?
+
+- A. 14
+- B. 21
+- C. 42
+- D. 49
+
+**Câu 4.** Đồ thị bánh xe W₆ (6 đỉnh, gồm 1 đỉnh tâm và vòng C₅) có bao nhiêu cạnh?
+
+- A. 6
+- B. 10
+- C. 12
+- D. 15
+
+**Câu 5.** Đỉnh treo là đỉnh
+
+- A. không có cạnh nào liên thuộc với nó
+- B. có đúng một cạnh liên thuộc với nó
+- C. kề với mọi đỉnh khác
+- D. có bậc chẵn
+
+**Câu 6.** Một đồ thị có hướng có tổng bậc ra của các đỉnh bằng 12. Số cung của đồ thị là
+
+- A. 6
+- B. 12
+- C. 24
+- D. Không xác định được
+
+**Câu 7.** Đồ thị nào sau đây là đồ thị hai phía?
+
+- A. K₃
+- B. C₅
+- C. C₆
+- D. W₅
+
+**Câu 8.** Đơn đồ thị là đồ thị
+
+- A. không có khuyên và không có cạnh song song
+- B. không có chu trình
+- C. liên thông
+- D. không có trọng số
+
+**Câu 9.** Trong một cây có ít nhất 2 đỉnh, phát biểu nào đúng?
+
+- A. Không có cạnh nào là cạnh cầu
+- B. Mọi cạnh đều là cạnh cầu
+- C. Chỉ các cạnh nối với đỉnh treo là cạnh cầu
+- D. Mọi đỉnh đều là đỉnh khớp
+
+**Câu 10.** Một đồ thị vô hướng có 10 đỉnh, 3 thành phần liên thông và không có chu trình. Đồ thị có bao nhiêu cạnh?
+
+- A. 7
+- B. 9
+- C. 10
+- D. 13
+
+**Câu 11.** Đường đi đơn đỉnh là đường đi
+
+- A. đi qua mỗi cạnh đúng một lần
+- B. đi qua mỗi đỉnh tối đa một lần
+- C. có đỉnh đầu trùng đỉnh cuối
+- D. đi qua mọi đỉnh của đồ thị
+
+**Câu 12.** Ma trận kề của đồ thị vô hướng luôn
+
+- A. có mọi phần tử bằng 1
+- B. đối xứng qua đường chéo chính
+- C. có đường chéo chính khác 0
+- D. có số phần tử khác 0 bằng số cạnh
+
+**Câu 13.** Với ma trận kề của đồ thị có hướng, bậc vào của đỉnh u bằng
+
+- A. số phần tử khác 0 trên dòng u
+- B. số phần tử khác 0 trên cột u
+- C. tổng dòng u cộng tổng cột u
+- D. phần tử a[u,u]
+
+**Câu 14.** Một đồ thị vô hướng có 9 cạnh. Tổng số phần tử trong các danh sách kề của nó là
+
+- A. 9
+- B. 18
+- C. 27
+- D. 81
+
+**Câu 15.** Cách biểu diễn nào kiểm tra hai đỉnh có kề nhau hay không trong O(1)?
+
+- A. Ma trận kề
+- B. Danh sách kề
+- C. Danh sách cạnh
+- D. Cả ba cách
+
+**Câu 16.** Thuật toán Kruskal cần duyệt các cạnh theo trọng số tăng dần. Cách biểu diễn thuận tiện nhất là
+
+- A. Ma trận kề
+- B. Danh sách kề
+- C. Danh sách cạnh
+- D. Ma trận trọng số
+
+**Câu 17.** Ma trận kề của đồ thị n đỉnh cần bao nhiêu ô nhớ?
+
+- A. O(n)
+- B. O(n + m)
+- C. O(m)
+- D. O(n²)
+
+**Câu 18.** Cấu trúc dữ liệu dùng trong BFS và trong DFS khử đệ quy lần lượt là
+
+- A. Stack, Queue
+- B. Queue, Stack
+- C. Queue, Queue
+- D. Stack, Stack
+
+**Câu 19.** Độ phức tạp của BFS và DFS khi đồ thị lưu bằng danh sách kề là
+
+- A. O(V)
+- B. O(V + E)
+- C. O(V · E)
+- D. O(V²)
+
+**Câu 20.** Trên đồ thị không có trọng số, thuật toán nào tìm được đường đi có ít cạnh nhất từ s đến t?
+
+- A. DFS
+- B. BFS
+- C. Cả hai
+- D. Không thuật toán nào
+
+**Câu 21.** Cho đồ thị vô hướng có các cạnh 1–2, 1–3, 2–4, 3–4, 4–5. Xét các đỉnh kề từ nhỏ đến lớn, thứ tự viếng thăm của DFS xuất phát từ đỉnh 1 là
+
+- A. 1, 2, 3, 4, 5
+- B. 1, 2, 4, 3, 5
+- C. 1, 3, 4, 2, 5
+- D. 1, 2, 4, 5, 3
+
+**Câu 22.** Với đồ thị ở câu trên, thứ tự viếng thăm của BFS xuất phát từ đỉnh 1 là
+
+- A. 1, 2, 3, 4, 5
+- B. 1, 2, 4, 3, 5
+- C. 1, 3, 2, 4, 5
+- D. 1, 2, 4, 5, 3
+
+**Câu 23.** Khi cài đặt DFS bằng Stack, muốn thứ tự viếng thăm giống bản đệ quy thì phải
+
+- A. đánh dấu đỉnh ngay khi thêm vào stack
+- B. thêm các đỉnh kề vào stack theo thứ tự đảo ngược
+- C. thay stack bằng queue
+- D. chỉ thêm đỉnh kề nhỏ nhất vào stack
+
+**Câu 24.** Duyệt đồ thị bằng cách gọi BFS (hoặc DFS) từ mỗi đỉnh chưa viếng thăm. Số lần gọi bằng
+
+- A. số đỉnh
+- B. số cạnh
+- C. số thành phần liên thông
+- D. số chu trình
+
+**Câu 25.** Để kiểm tra cạnh e có phải là cạnh cầu hay không, ta
+
+- A. đếm số cạnh kề với e
+- B. xóa e rồi kiểm tra số thành phần liên thông có tăng không
+- C. kiểm tra hai đầu của e có bậc 1 không
+- D. kiểm tra e có trọng số nhỏ nhất không
+
+**Câu 26.** Thuật toán Dijkstra **không** áp dụng được khi đồ thị
+
+- A. có hướng
+- B. có chu trình
+- C. có cạnh trọng số âm
+- D. không liên thông
+
+**Câu 27.** Ở mỗi lần lặp, thuật toán Dijkstra chọn
+
+- A. đỉnh chưa xét có dist nhỏ nhất
+- B. đỉnh chưa xét có nhãn nhỏ nhất
+- C. cạnh có trọng số nhỏ nhất
+- D. đỉnh kề với đỉnh vừa xét
+
+**Câu 28.** Trong Dijkstra, dist[v] được cập nhật qua đỉnh u khi
+
+- A. dist[v] < dist[u] + w(u,v)
+- B. dist[v] > dist[u] + w(u,v)
+- C. dist[v] > w(u,v)
+- D. dist[u] > dist[v] + w(u,v)
+
+**Câu 29.** Trong bảng giải Dijkstra, ô (8,B) ở cột C có nghĩa là
+
+- A. đường đi ngắn nhất tạm thời từ nguồn đến C dài 8 và đỉnh đứng ngay trước C là B
+- B. cạnh (B, C) có trọng số 8
+- C. từ C đến B dài 8
+- D. C là đỉnh thứ 8 được chọn
+
+**Câu 30.** Một cây có n đỉnh thì có bao nhiêu cạnh?
+
+- A. n
+- B. n – 1
+- C. n + 1
+- D. n(n – 1)/2
+
+**Câu 31.** Đồ thị liên thông có 8 đỉnh và 15 cạnh. Mỗi cây khung của nó có
+
+- A. 7 cạnh
+- B. 8 cạnh
+- C. 14 cạnh
+- D. 15 cạnh
+
+**Câu 32.** Cho đồ thị có các cạnh (a, b, 1), (b, c, 2), (a, c, 3), (c, d, 4), (b, d, 5). Trọng số của cây khung nhỏ nhất là
+
+- A. 6
+- B. 7
+- C. 8
+- D. 10
+
+**Câu 33.** Phát biểu nào đúng về thuật toán Kruskal?
+
+- A. Bắt đầu từ một đỉnh và mở rộng dần cây
+- B. Lần lượt chọn cạnh nhỏ nhất không tạo thành chu trình với các cạnh đã chọn
+- C. Chỉ dùng cho đồ thị có hướng
+- D. Mỗi lần chọn đỉnh có dist nhỏ nhất
+
+**Câu 34.** Trong thuật toán Prim, cạnh (u, v) được chọn ở mỗi lần lặp phải thỏa
+
+- A. u và v đều thuộc cây
+- B. u và v đều không thuộc cây
+- C. u thuộc cây, v không thuộc cây và trọng số nhỏ nhất
+- D. có trọng số nhỏ nhất trong toàn bộ đồ thị
+
+**Câu 35.** Đồ thị vô hướng có chu trình Euler khi và chỉ khi các đỉnh có bậc lớn hơn 0 thuộc cùng một thành phần liên thông và
+
+- A. mọi đỉnh có bậc chẵn
+- B. có đúng 2 đỉnh bậc lẻ
+- C. mọi đỉnh có bậc lẻ
+- D. số cạnh là số chẵn
+
+**Câu 36.** Một đồ thị vô hướng liên thông có bậc các đỉnh là 2, 2, 3, 3, 4. Đồ thị này
+
+- A. có chu trình Euler
+- B. có đường đi Euler nhưng không có chu trình Euler
+- C. không có đường đi Euler
+- D. là đồ thị Hamilton
+
+**Câu 37.** Đồ thị nào sau đây có chu trình Euler?
+
+- A. K₄
+- B. K₅
+- C. K₆
+- D. W₅
+
+**Câu 38.** Đồ thị có hướng liên thông có chu trình Euler khi và chỉ khi mọi đỉnh có
+
+- A. bán bậc vào bằng bán bậc ra
+- B. bán bậc vào là số chẵn
+- C. tổng bậc là số chẵn
+- D. bán bậc ra lớn hơn bán bậc vào
+
+**Câu 39.** Chu trình Hamilton là chu trình đi qua
+
+- A. mỗi cạnh đúng một lần
+- B. mỗi đỉnh đúng một lần
+- C. mỗi cạnh ít nhất một lần
+- D. mỗi đỉnh ít nhất hai lần
+
+**Câu 40.** Đơn đồ thị vô hướng 8 đỉnh. Theo định lý Dirac, đồ thị chắc chắn có chu trình Hamilton nếu mọi đỉnh có bậc ít nhất là
+
+- A. 2
+- B. 3
+- C. 4
+- D. 7
+
+**Câu 41.** Phát biểu nào đúng?
+
+- A. Định lý Dirac là điều kiện cần và đủ để có chu trình Hamilton
+- B. Hiện chưa có điều kiện cần và đủ đơn giản để kiểm tra đồ thị có chu trình Hamilton
+- C. Đồ thị Euler luôn là đồ thị Hamilton
+- D. Đồ thị Hamilton luôn là đồ thị Euler
 
 <details>
-<summary>Đáp án</summary>
+<summary>Đáp án phần A</summary>
 
-- a) **Không.** Tổng các bậc là 13, số lẻ, trái với định lý bắt tay.
-- b) **Không.** Tổng là 14, số chẵn, nhưng ba đỉnh bậc 4 đều kề với mọi đỉnh khác, nên đỉnh nào cũng phải có bậc ít nhất 3. Tổng chẵn chỉ là điều kiện cần.
-- c) **Có.** Ví dụ các cạnh 0–1, 0–2, 0–3, 1–2, 3–4.
-
-</details>
-
-**Câu 2.** Tính:
-
-- a) Số đỉnh của đồ thị đầy đủ có 45 cạnh.
-- b) Số đỉnh của đồ thị có 15 cạnh, mọi đỉnh đều bậc 3.
-- c) Số cạnh của K₄,₆.
-- d) Số cạnh của một rừng có 20 đỉnh và 4 cây.
-
-<details>
-<summary>Đáp án</summary>
-
-- a) n(n – 1)/2 = 45, nên n = **10**.
-- b) 3n = 2 · 15, nên n = **10**.
-- c) 4 · 6 = **24**.
-- d) Mỗi cây có số cạnh ít hơn số đỉnh 1, nên có 20 – 4 = **16** cạnh.
-
-</details>
-
-**Câu 3.** Đồ thị có hướng có ma trận kề sau:
-
-| | 0 | 1 | 2 | 3 |
-|---|---|---|---|---|
-| **0** | 0 | 1 | 1 | 0 |
-| **1** | 0 | 0 | 1 | 1 |
-| **2** | 0 | 0 | 0 | 1 |
-| **3** | 1 | 0 | 0 | 0 |
-
-- a) Viết danh sách kề và danh sách cạnh.
-- b) Tính bán bậc ra và bán bậc vào của mỗi đỉnh. Trên ma trận, chúng ứng với gì?
-
-<details>
-<summary>Đáp án</summary>
-
-a) Danh sách kề: 0: 1, 2; 1: 2, 3; 2: 3; 3: 0. Danh sách cạnh: (0, 1), (0, 2), (1, 2), (1, 3), (2, 3), (3, 0).
-
-b) Bán bậc ra là tổng của dòng, bán bậc vào là tổng của cột:
-
-| Đỉnh | 0 | 1 | 2 | 3 |
-|---|---|---|---|---|
-| Bán bậc ra | 2 | 2 | 1 | 1 |
-| Bán bậc vào | 1 | 1 | 2 | 2 |
-
-Cả hai dòng đều có tổng bằng 6, đúng bằng số cung.
-
-</details>
-
-**Câu 4.** Chọn cách biểu diễn cho mỗi trường hợp và giải thích:
-
-- a) Mạng xã hội có 100 000 người, mỗi người có trung bình 50 bạn, cần chạy BFS.
-- b) Đồ thị 500 đỉnh, gần như đầy đủ, phải kiểm tra rất nhiều lần hai đỉnh có kề nhau không.
-- c) Chạy thuật toán Kruskal.
-
-<details>
-<summary>Đáp án</summary>
-
-- a) **Danh sách kề.** Chỉ có 100 000 · 50 / 2 = 2,5 triệu cạnh, tức 5 triệu phần tử trong các danh sách. Ma trận kề cần 10¹⁰ ô.
-- b) **Ma trận kề.** Kiểm tra một cặp tốn O(1), và 250 000 ô là nhỏ. Đồ thị dày nên danh sách kề không tiết kiệm được bộ nhớ.
-- c) **Danh sách cạnh.** Kruskal chỉ cần sắp xếp rồi duyệt các cạnh.
-
-</details>
-
-## Phần 2. BFS và DFS
-
-Đồ thị dùng cho câu 5 và 6:
-
-![Đồ thị 8 đỉnh: 0–1, 0–3, 1–2, 1–4, 2–5, 3–4, 3–6, 4–7, 6–7](./traverse.svg)
-
-**Câu 5.** Chạy BFS từ đỉnh 0.
-
-- a) Lập bảng hàng đợi, ghi thứ tự thăm.
-- b) Ghi khoảng cách và đỉnh cha của mỗi đỉnh. Tìm đường đi ít cạnh nhất từ 0 đến 7.
-- c) Đồ thị có phải là đồ thị hai phía không? Nếu thêm cạnh 0–4 thì sao?
-
-<details>
-<summary>Đáp án</summary>
-
-a)
-
-| Lấy ra | Đỉnh mới đưa vào | Hàng đợi sau bước này |
+| Câu | Đáp án | Giải thích |
 |---|---|---|
-| (khởi tạo) | 0 | 0 |
-| 0 | 1, 3 | 1, 3 |
-| 1 | 2, 4 | 3, 2, 4 |
-| 3 | 6 | 2, 4, 6 |
-| 2 | 5 | 4, 6, 5 |
-| 4 | 7 | 6, 5, 7 |
-| 6 | – | 5, 7 |
-| 5 | – | 7 |
-| 7 | – | (rỗng) |
-
-Thứ tự thăm: **0, 1, 3, 2, 4, 6, 5, 7**.
-
-b)
-
-| v | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
-|---|---|---|---|---|---|---|---|---|
-| dist | 0 | 1 | 2 | 1 | 2 | 3 | 2 | 3 |
-| parent | – | 0 | 1 | 0 | 1 | 2 | 3 | 4 |
-
-Lần ngược 7 ← 4 ← 1 ← 0, được đường **0, 1, 4, 7** có 3 cạnh.
-
-c) **Có.** Chia theo khoảng cách chẵn, lẻ: {0, 2, 4, 6} và {1, 3, 5, 7}. Mọi cạnh đều nối hai phía. Thêm cạnh 0–4 thì **không còn** là đồ thị hai phía, vì có chu trình lẻ 0, 1, 4, 0.
-
-</details>
-
-**Câu 6.** Chạy DFS đệ quy từ đỉnh 0 trên cùng đồ thị.
-
-- a) Ghi thứ tự thăm, thời điểm d và f của mỗi đỉnh.
-- b) Những cạnh nào nằm ngoài cây DFS? Mỗi cạnh đó cho biết chu trình nào?
-
-<details>
-<summary>Đáp án</summary>
-
-a) Thứ tự thăm: **0, 1, 2, 5, 4, 3, 6, 7**.
-
-| u | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
-|---|---|---|---|---|---|---|---|---|
-| parent | – | 0 | 1 | 4 | 1 | 2 | 3 | 6 |
-| d | 1 | 2 | 3 | 8 | 7 | 4 | 9 | 10 |
-| f | 16 | 15 | 6 | 13 | 14 | 5 | 12 | 11 |
-
-b) Có 9 – 7 = 2 cạnh ngoài cây, đều là cạnh ngược:
-
-- 3–0 cho chu trình 0, 1, 4, 3, 0.
-- 7–4 cho chu trình 4, 3, 6, 7, 4.
+| 1 | B | Tổng bậc là 18 = 2m, nên m = 9 (định lý bắt tay). |
+| 2 | C | Tổng bậc là 13, một số lẻ. Tổng bậc luôn bằng 2m nên phải chẵn. |
+| 3 | B | n(n – 1)/2 = 7 · 6 / 2 = 21. |
+| 4 | B | 5 cạnh trên vòng và 5 cạnh nối với tâm. |
+| 5 | B | Đỉnh treo có bậc 1. Đỉnh không có cạnh nào là đỉnh cô lập. |
+| 6 | B | Tổng bậc vào = tổng bậc ra = số cung. |
+| 7 | C | Đồ thị hai phía không có chu trình độ dài lẻ. K₃, C₅ và W₅ đều chứa chu trình lẻ. |
+| 8 | A | Đồ thị có khuyên hoặc cạnh song song là đa đồ thị. |
+| 9 | B | Bỏ một cạnh bất kỳ thì cây mất tính liên thông. Đỉnh treo không phải là đỉnh khớp. |
+| 10 | A | Mỗi thành phần là một cây. Rừng n đỉnh, k cây có n – k = 7 cạnh. |
+| 11 | B | Theo định nghĩa. Chu trình là đường đi có đỉnh đầu trùng đỉnh cuối. |
+| 12 | B | a[u,v] = a[v,u]. Số phần tử khác 0 bằng 2 lần số cạnh. |
+| 13 | B | Cột u ghi các cung đi vào u, dòng u ghi các cung đi ra từ u. |
+| 14 | B | Mỗi cạnh (u, v) xuất hiện trong danh sách kề của cả u và v. |
+| 15 | A | Chỉ cần đọc ô a[u,v]. Hai cách còn lại phải duyệt danh sách. |
+| 16 | C | Danh sách cạnh sắp xếp và duyệt trực tiếp được. |
+| 17 | D | Ma trận n × n, không phụ thuộc số cạnh. |
+| 18 | B | BFS dùng hàng đợi, DFS dùng ngăn xếp. |
+| 19 | B | Mỗi đỉnh và mỗi danh sách kề được duyệt một lần. |
+| 20 | B | BFS viếng thăm các đỉnh theo từng mức, từ gần đến xa. |
+| 21 | B | 1 → 2 → 4 → 3, quay lui về 4 rồi đi tiếp 5. |
+| 22 | A | Mức 1 gồm 2 và 3, mức 2 gồm 4, mức 3 gồm 5. |
+| 23 | B | Stack lấy ra phần tử thêm vào sau cùng, nên đỉnh kề nhỏ nhất phải được thêm cuối. |
+| 24 | C | Mỗi lần gọi viếng thăm trọn một thành phần liên thông. |
+| 25 | B | Theo định nghĩa cạnh cầu. |
+| 26 | C | Dijkstra giả định dist của đỉnh đã chọn không giảm nữa, điều này sai khi có cạnh âm. |
+| 27 | A | Đây là bước tham lam của thuật toán. |
+| 28 | B | Khi đó gán dist[v] = dist[u] + w(u,v) và pre[v] = u. |
+| 29 | A | Mỗi ô ghi (dist,pre). |
+| 30 | B | Cây là đồ thị liên thông, không có chu trình, có n – 1 cạnh. |
+| 31 | A | Cây khung chứa mọi đỉnh nên có n – 1 = 7 cạnh. |
+| 32 | B | Chọn (a, b, 1), (b, c, 2), (c, d, 4). Cạnh (a, c, 3) tạo chu trình. |
+| 33 | B | Phương án A mô tả thuật toán Prim. |
+| 34 | C | Nhờ vậy không bao giờ tạo thành chu trình. |
+| 35 | A | Định lý Euler 1. |
+| 36 | B | Có đúng 2 đỉnh bậc lẻ nên là đồ thị nửa Euler. |
+| 37 | B | K₅ có mọi đỉnh bậc 4. K₄, K₆ và W₅ có đỉnh bậc lẻ. |
+| 38 | A | Định lý Euler 3. |
+| 39 | B | Đi qua mỗi cạnh đúng một lần là chu trình Euler. |
+| 40 | C | deg(v) ≥ n/2 = 4. |
+| 41 | B | Dirac và Ore chỉ là điều kiện đủ. Euler và Hamilton là hai tính chất độc lập. |
 
 </details>
 
-**Câu 7.** Chạy DFS trên đồ thị có hướng sau, bắt đầu từ các đỉnh theo nhãn tăng dần.
+## Phần B. Bài tập tự luận
 
-![Đồ thị có hướng: (0, 1), (0, 2), (0, 3), (1, 3), (2, 3), (3, 1), (4, 2), (4, 5)](./arcs.svg)
+Cho đồ thị vô hướng, có trọng số G = (V, E), có số đỉnh n = 9, số cạnh m = 17 như hình sau:
 
-- a) Tính d, f và phân loại từng cung.
-- b) Đồ thị có chu trình không? Cần bỏ ít nhất mấy cung để sắp xếp tô-pô được? Ghi một thứ tự tô-pô sau khi bỏ cung (3, 1).
+![Đồ thị ôn tập gồm 9 đỉnh A đến I và 17 cạnh có trọng số](./class-graph.svg)
+
+Trong quá trình duyệt đồ thị, các đỉnh và các cạnh được xét theo thứ tự alphabet: A → B → C → D → E → F → G → H → I.
+
+Hãy tự làm từng câu trước khi mở lời giải. Có thể nhập đồ thị này vào các demo để xem từng bước. Danh sách cạnh ở câu 1.3 (bỏ dòng đầu) dán được thẳng vào ô "Tự nhập đồ thị".
+
+### 1. Biểu diễn đồ thị trên máy tính
+
+Biểu diễn G bằng: **1.1** ma trận kề, **1.2** danh sách kề, **1.3** danh sách cạnh.
 
 <details>
-<summary>Đáp án</summary>
+<summary>Lời giải câu 1</summary>
 
-a)
+**1.1. Ma trận kề.** Ô có cạnh ghi trọng số, ô không có cạnh ghi 0. Ma trận đối xứng qua đường chéo chính vì đồ thị vô hướng.
 
-| u | 0 | 1 | 2 | 3 | 4 | 5 |
-|---|---|---|---|---|---|---|
-| d | 1 | 2 | 6 | 3 | 9 | 10 |
-| f | 8 | 5 | 7 | 4 | 12 | 11 |
+|  | A | B | C | D | E | F | G | H | I |
+|---|---|---|---|---|---|---|---|---|---|
+| **A** | 0 | 2 | 0 | 0 | 0 | 0 | 5 | 4 | 0 |
+| **B** | 2 | 0 | 6 | 0 | 0 | 0 | 0 | 3 | 15 |
+| **C** | 0 | 6 | 0 | 7 | 10 | 0 | 0 | 0 | 4 |
+| **D** | 0 | 0 | 7 | 0 | 2 | 0 | 0 | 0 | 0 |
+| **E** | 0 | 0 | 10 | 2 | 0 | 8 | 0 | 0 | 7 |
+| **F** | 0 | 0 | 0 | 0 | 8 | 0 | 5 | 0 | 2 |
+| **G** | 5 | 0 | 0 | 0 | 0 | 5 | 0 | 6 | 3 |
+| **H** | 4 | 3 | 0 | 0 | 0 | 0 | 6 | 0 | 9 |
+| **I** | 0 | 15 | 4 | 0 | 7 | 2 | 3 | 9 | 0 |
 
-| Loại | Cung |
+**1.2. Danh sách kề.** Mỗi đỉnh kề v ghi kèm trọng số w của cạnh (u, v).
+
+| Đỉnh u | Danh sách kề của u, mỗi phần tử là (v, w) |
 |---|---|
-| Cây | (0, 1), (1, 3), (0, 2), (4, 5) |
-| Ngược | (3, 1) |
-| Tới | (0, 3) |
-| Chéo | (2, 3), (4, 2) |
+| A | (B, 2), (G, 5), (H, 4) |
+| B | (A, 2), (C, 6), (H, 3), (I, 15) |
+| C | (B, 6), (D, 7), (E, 10), (I, 4) |
+| D | (C, 7), (E, 2) |
+| E | (C, 10), (D, 2), (F, 8), (I, 7) |
+| F | (E, 8), (G, 5), (I, 2) |
+| G | (A, 5), (F, 5), (H, 6), (I, 3) |
+| H | (A, 4), (B, 3), (G, 6), (I, 9) |
+| I | (B, 15), (C, 4), (E, 7), (F, 2), (G, 3), (H, 9) |
 
-b) **Có**, vì có cung ngược (3, 1): chu trình 1 → 3 → 1. Chỉ cần bỏ **một** cung, (3, 1) hoặc (1, 3). Bỏ (3, 1) rồi xếp các đỉnh theo f giảm dần: **4, 5, 0, 2, 1, 3**. Có thể có thứ tự khác cũng đúng.
+**1.3. Danh sách cạnh.** Dòng đầu là số cạnh, mỗi dòng sau là một cạnh (u, v, w).
 
-</details>
+```
+17
+A B 2
+A G 5
+A H 4
+B C 6
+B H 3
+B I 15
+C D 7
+C E 10
+C I 4
+D E 2
+E F 8
+E I 7
+F G 5
+F I 2
+G H 6
+G I 3
+H I 9
+```
 
-**Câu 8.** Đúng hay sai? Giải thích ngắn gọn hoặc nêu phản ví dụ.
-
-- a) Nếu DFS và BFS bắt đầu từ cùng một đỉnh thì thăm cùng một tập đỉnh.
-- b) Đường đi từ s đến v trên cây DFS luôn có ít cạnh nhất.
-- c) Đồ thị vô hướng liên thông có n đỉnh và n cạnh thì có đúng một chu trình đơn.
-- d) Trong đồ thị có hướng, nếu từ s đến được v thì từ v đến được s.
-
-<details>
-<summary>Đáp án</summary>
-
-- a) **Đúng.** Cả hai đều thăm mọi đỉnh đến được từ s.
-- b) **Sai.** Trên tam giác 0, 1, 2, DFS từ 0 đi đến 2 theo 0, 1, 2, trong khi có cạnh 0–2.
-- c) **Đúng.** Cây khung có n – 1 cạnh, thêm một cạnh còn lại tạo đúng một chu trình.
-- d) **Sai.** Đồ thị chỉ có một cung (s, v).
-
-</details>
-
-## Phần 3. Đường đi ngắn nhất
-
-**Câu 9.** Chạy Dijkstra từ đỉnh 0. Lập bảng từng vòng và ghi đường đi ngắn nhất đến 6.
-
-![Đồ thị có trọng số 7 đỉnh: (0, 1): 9, (0, 2): 3, (1, 2): 2, (1, 3): 7, (2, 4): 11, (3, 4): 1, (3, 5): 6, (4, 5): 4, (4, 6): 8, (5, 6): 5](./weighted.svg)
-
-<details>
-<summary>Đáp án</summary>
-
-| Vòng | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
-|---|---|---|---|---|---|---|---|
-| 1 | **0 \*** | ∞ | ∞ | ∞ | ∞ | ∞ | ∞ |
-| 2 | – | 9 (0) | **3 (0) \*** | ∞ | ∞ | ∞ | ∞ |
-| 3 | – | **5 (2) \*** | – | ∞ | 14 (2) | ∞ | ∞ |
-| 4 | – | – | – | **12 (1) \*** | 14 (2) | ∞ | ∞ |
-| 5 | – | – | – | – | **13 (3) \*** | 18 (3) | ∞ |
-| 6 | – | – | – | – | – | **17 (4) \*** | 21 (4) |
-| 7 | – | – | – | – | – | – | **21 (4) \*** |
-
-Lần ngược 6 ← 4 ← 3 ← 1 ← 2 ← 0, được đường **0, 2, 1, 3, 4, 6**, trọng số **21**.
+Demo: [ma trận kề](../05-adjacency-matrix/demo.html), [danh sách kề](../06-adjacency-list/demo.html), [danh sách cạnh](../07-edge-list/demo.html).
 
 </details>
 
-**Câu 10.** Cho đồ thị có hướng sau, nguồn s = 0.
+### 2. Thuật toán duyệt đồ thị
 
-![Đồ thị có hướng có trọng số âm: (0, 1): 4, (0, 2): 6, (1, 3): 5, (2, 1): –4, (3, 4): –2, (4, 2): 3](./negative.svg)
+**2.1.** Duyệt G bằng thuật toán BFS, xuất phát từ đỉnh C.
 
-- a) Chạy Bellman–Ford, mỗi lượt xét các cung theo thứ tự (0, 1), (0, 2), (1, 3), (2, 1), (3, 4), (4, 2). Dừng sớm nếu một lượt không có thay đổi.
-- b) Đổi trọng số của (4, 2) từ 3 thành 0. Điều gì xảy ra?
+**2.2.** Duyệt G bằng thuật toán DFS cài đặt bằng Stack, xuất phát từ đỉnh C. Khi thêm các đỉnh vào stack, thêm theo thứ tự đảo ngược để kết quả duyệt các đỉnh theo thứ tự alphabet.
 
 <details>
-<summary>Đáp án</summary>
+<summary>Lời giải câu 2</summary>
 
-a)
+**2.1. BFS từ C**
 
-| Lượt | 0 | 1 | 2 | 3 | 4 |
+| Lần lặp | Xét đỉnh u | Queue đầu vòng lặp | Các đỉnh v kề u và chưa viếng thăm | Các đỉnh đã viếng thăm | Queue cuối vòng lặp |
 |---|---|---|---|---|---|
-| 0 | 0 | ∞ | ∞ | ∞ | ∞ |
-| 1 | 0 | **2 (2)** | **6 (0)** | **9 (1)** | **7 (3)** |
-| 2 | 0 | 2 (2) | 6 (0) | **7 (1)** | **5 (3)** |
-| 3 | 0 | 2 (2) | 6 (0) | 7 (1) | 5 (3) |
+| Kh/tạo | C | C | - | C | C |
+| 1 | C | ∅ | B, D, E, I | C, B, D, E, I | B, D, E, I |
+| 2 | B | D, E, I | A, H | C, B, D, E, I, A, H | D, E, I, A, H |
+| 3 | D | E, I, A, H | ∅ | C, B, D, E, I, A, H | E, I, A, H |
+| 4 | E | I, A, H | F | C, B, D, E, I, A, H, F | I, A, H, F |
+| 5 | I | A, H, F | G | C, B, D, E, I, A, H, F, G | A, H, F, G |
+| 6 | A | H, F, G | ∅ | C, B, D, E, I, A, H, F, G | H, F, G |
+| 7 | H | F, G | ∅ | C, B, D, E, I, A, H, F, G | F, G |
+| 8 | F | G | ∅ | C, B, D, E, I, A, H, F, G | G |
+| 9 | G | ∅ | ∅ | C, B, D, E, I, A, H, F, G | ∅ |
+| Kết thúc |  |  |  |  |  |
 
-Lượt 3 không thay đổi nên dừng. Đường đến 4 là 0 → 2 → 1 → 3 → 4, trọng số 6 – 4 + 5 – 2 = **5**.
+Thứ tự các đỉnh được duyệt: **C, B, D, E, I, A, H, F, G**.
 
-b) Chu trình 2 → 1 → 3 → 4 → 2 có trọng số –4 + 5 – 2 + 0 = **–1**, là chu trình âm đến được từ 0. Sau n – 1 = 4 lượt vẫn còn cung nới lỏng được, nên thuật toán báo có chu trình âm. Không có đường đi ngắn nhất đến 1, 2, 3, 4.
+**2.2. DFS dùng Stack từ C**
 
-</details>
+| Lần lặp | u | Stack (→ Top) sau khi lấy đỉnh u | Đánh dấu đã viếng thăm u | Các đỉnh v kề u và chưa viếng thăm | Stack (→ Top) sau khi thêm các đỉnh v |
+|---|---|---|---|---|---|
+| Kh/tạo | C | - | - | - | C |
+| 1 | C | ∅ | C | I, E, D, B | I→E→D→B |
+| 2 | B | I→E→D | B | I, H, A | I→E→D→I→H→A |
+| 3 | A | I→E→D→I→H | A | H, G | I→E→D→I→H→H→G |
+| 4 | G | I→E→D→I→H→H | G | I, H, F | I→E→D→I→H→H→I→H→F |
+| 5 | F | I→E→D→I→H→H→I→H | F | I, E | I→E→D→I→H→H→I→H→I→E |
+| 6 | E | I→E→D→I→H→H→I→H→I | E | I, D | I→E→D→I→H→H→I→H→I→I→D |
+| 7 | D | I→E→D→I→H→H→I→H→I→I | D | ∅ | I→E→D→I→H→H→I→H→I→I |
+| 8 | I | I→E→D→I→H→H→I→H→I | I | H | I→E→D→I→H→H→I→H→I→H |
+| 9 | H | I→E→D→I→H→H→I→H→I | H | ∅ | I→E→D→I→H→H→I→H→I |
+| 10 | I (\*) | I→E→D→I→H→H→I→H | - | - | I→E→D→I→H→H→I→H |
+| 11 | H (\*) | I→E→D→I→H→H→I | - | - | I→E→D→I→H→H→I |
+| 12 | I (\*) | I→E→D→I→H→H | - | - | I→E→D→I→H→H |
+| 13 | H (\*) | I→E→D→I→H | - | - | I→E→D→I→H |
+| 14 | H (\*) | I→E→D→I | - | - | I→E→D→I |
+| 15 | I (\*) | I→E→D | - | - | I→E→D |
+| 16 | D (\*) | I→E | - | - | I→E |
+| 17 | E (\*) | I | - | - | I |
+| 18 | I (\*) | ∅ | - | - | ∅ |
+| Kết thúc |  |  |  |  |  |
 
-**Câu 11.** Chạy Floyd–Warshall trên đồ thị sau. Ghi ma trận D sau mỗi vòng k, và tìm đường đi ngắn nhất từ 2 đến 1.
+Dấu (\*) nghĩa là đỉnh đã được viếng thăm từ trước nên bị bỏ qua.
 
-![Đồ thị có hướng 4 đỉnh: (0, 1): 2, (0, 3): 9, (1, 2): 3, (2, 0): 4, (2, 3): 1, (3, 1): 2](./all-pairs.svg)
+Thứ tự các đỉnh được duyệt: **C, B, A, G, F, E, D, I, H**.
 
-<details>
-<summary>Đáp án</summary>
+**Tham khảo: DFS cài đặt đệ quy từ C**, cho cùng thứ tự duyệt:
 
-Chữ đậm là ô vừa giảm.
+| Call Stack DFS(u) | Đỉnh u | Các đỉnh đã viếng thăm | Đỉnh v kề u và chưa viếng thăm (chọn đỉnh nhỏ nhất) |
+|---|---|---|---|
+| C | C | C | B |
+| C→B | B | C, B | A |
+| C→B→A | A | C, B, A | G |
+| C→B→A→G | G | C, B, A, G | F |
+| C→B→A→G→F | F | C, B, A, G, F | E |
+| C→B→A→G→F→E | E | C, B, A, G, F, E | D |
+| C→B→A→G→F→E→D | D | C, B, A, G, F, E, D | - |
+| C→B→A→G→F→E | E | - | I |
+| C→B→A→G→F→E→I | I | C, B, A, G, F, E, D, I | H |
+| C→B→A→G→F→E→I→H | H | C, B, A, G, F, E, D, I, H | - |
+| C→B→A→G→F→E→I | I | - | - |
+| C→B→A→G→F→E | E | - | - |
+| C→B→A→G→F | F | - | - |
+| C→B→A→G | G | - | - |
+| C→B→A | A | - | - |
+| C→B | B | - | - |
+| C | C | - | - |
+| - |  |  |  |
 
-**Ban đầu**
-
-| | 0 | 1 | 2 | 3 |
-|---|---|---|---|---|
-| **0** | 0 | 2 | ∞ | 9 |
-| **1** | ∞ | 0 | 3 | ∞ |
-| **2** | 4 | ∞ | 0 | 1 |
-| **3** | ∞ | 2 | ∞ | 0 |
-
-**k = 0**
-
-| | 0 | 1 | 2 | 3 |
-|---|---|---|---|---|
-| **0** | 0 | 2 | ∞ | 9 |
-| **1** | ∞ | 0 | 3 | ∞ |
-| **2** | 4 | **6** | 0 | 1 |
-| **3** | ∞ | 2 | ∞ | 0 |
-
-**k = 1**
-
-| | 0 | 1 | 2 | 3 |
-|---|---|---|---|---|
-| **0** | 0 | 2 | **5** | 9 |
-| **1** | ∞ | 0 | 3 | ∞ |
-| **2** | 4 | 6 | 0 | 1 |
-| **3** | ∞ | 2 | **5** | 0 |
-
-**k = 2**
-
-| | 0 | 1 | 2 | 3 |
-|---|---|---|---|---|
-| **0** | 0 | 2 | 5 | **6** |
-| **1** | **7** | 0 | 3 | **4** |
-| **2** | 4 | 6 | 0 | 1 |
-| **3** | **9** | 2 | 5 | 0 |
-
-**k = 3**, kết quả cuối cùng
-
-| | 0 | 1 | 2 | 3 |
-|---|---|---|---|---|
-| **0** | 0 | 2 | 5 | 6 |
-| **1** | 7 | 0 | 3 | 4 |
-| **2** | 4 | **3** | 0 | 1 |
-| **3** | 9 | 2 | 5 | 0 |
-
-D[2][1] giảm từ 6 xuống 3 ở vòng k = 3, nên đường đi qua đỉnh 3: **2 → 3 → 1**, trọng số 1 + 2 = 3.
-
-</details>
-
-**Câu 12.** Chọn thuật toán phù hợp nhất và ghi độ phức tạp:
-
-- a) Bản đồ giao thông, trọng số là thời gian đi, tìm đường nhanh nhất giữa hai điểm.
-- b) Mạng máy tính, tìm đường qua ít trạm trung gian nhất.
-- c) Đồ thị có hướng có trọng số âm, tìm khoảng cách từ một đỉnh, hoặc phát hiện chu trình âm.
-- d) Đồ thị 200 đỉnh, gần như đầy đủ, cần bảng khoảng cách giữa mọi cặp đỉnh.
-
-<details>
-<summary>Đáp án</summary>
-
-- a) **Dijkstra** với hàng đợi ưu tiên, O((n + m) log n). Trọng số không âm và đồ thị thưa.
-- b) **BFS**, O(n + m). Mọi cạnh coi như có trọng số bằng nhau.
-- c) **Bellman–Ford**, O(n · m).
-- d) **Floyd–Warshall**, O(n³). Với n = 200 chỉ có 8 triệu bước, và cài đặt rất ngắn.
+Demo: [BFS](../08-breadth-first-search/demo.html), [DFS đệ quy](../11-dfs-recursive/demo.html), [DFS dùng stack](../12-dfs-stack/demo.html).
 
 </details>
 
-## Phần 4. Cây khung nhỏ nhất
+### 3. Thuật toán tìm đường đi ngắn nhất
 
-Câu 13 và 14 dùng lại đồ thị của câu 9.
-
-**Câu 13.** Chạy Kruskal. Ghi từng cạnh được xét, quyết định chọn hay loại, và các tập đỉnh sau đó.
+**3.1.** Dùng thuật toán Dijkstra tìm đường đi ngắn nhất từ đỉnh A đến tất cả các đỉnh còn lại của G. Vẽ cây đường đi ngắn nhất từ A.
 
 <details>
-<summary>Đáp án</summary>
+<summary>Lời giải câu 3</summary>
 
-| Cạnh | Trọng số | Quyết định | Các tập sau đó | Tổng |
-|---|---|---|---|---|
-| (3, 4) | 1 | Chọn | {0} {1} {2} {3, 4} {5} {6} | 1 |
-| (1, 2) | 2 | Chọn | {0} {1, 2} {3, 4} {5} {6} | 3 |
-| (0, 2) | 3 | Chọn | {0, 1, 2} {3, 4} {5} {6} | 6 |
-| (4, 5) | 4 | Chọn | {0, 1, 2} {3, 4, 5} {6} | 10 |
-| (5, 6) | 5 | Chọn | {0, 1, 2} {3, 4, 5, 6} | 15 |
-| (3, 5) | 6 | Loại, tạo chu trình 3, 4, 5, 3 | {0, 1, 2} {3, 4, 5, 6} | 15 |
-| (1, 3) | 7 | Chọn, đủ 6 cạnh nên dừng | {0, 1, 2, 3, 4, 5, 6} | 22 |
+| Bước | Đỉnh min | A (dist,pre) | B (dist,pre) | C (dist,pre) | D (dist,pre) | E (dist,pre) | F (dist,pre) | G (dist,pre) | H (dist,pre) | I (dist,pre) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Kh/tạo | / | (0,-1)\* | (∞,-1) | (∞,-1) | (∞,-1) | (∞,-1) | (∞,-1) | (∞,-1) | (∞,-1) | (∞,-1) |
+| 1 | A |  | (2,A)\* | (∞,-1) | (∞,-1) | (∞,-1) | (∞,-1) | (5,A) | (4,A) | (∞,-1) |
+| 2 | B |  |  | (8,B) | (∞,-1) | (∞,-1) | (∞,-1) | (5,A) | (4,A)\* | (17,B) |
+| 3 | H |  |  | (8,B) | (∞,-1) | (∞,-1) | (∞,-1) | (5,A)\* |  | (13,H) |
+| 4 | G |  |  | (8,B)\* | (∞,-1) | (∞,-1) | (10,G) |  |  | (8,G) |
+| 5 | C |  |  |  | (15,C) | (18,C) | (10,G) |  |  | (8,G)\* |
+| 6 | I |  |  |  | (15,C) | (15,I) | (10,G)\* |  |  |  |
+| 7 | F |  |  |  | (15,C)\* | (15,I) |  |  |  |  |
+| 8 | D |  |  |  |  | (15,I)\* |  |  |  |  |
+| 9 | E |  |  |  |  |  |  |  |  |  |
+| Kết quả |  | (0,-1) | (2,A) | (8,B) | (15,C) | (15,I) | (10,G) | (5,A) | (4,A) | (8,G) |
 
-Trọng số cây khung nhỏ nhất là **22**.
+- Mỗi ô ghi (dist,pre). Dấu \* là đỉnh có dist nhỏ nhất, được chọn làm đỉnh min ở bước kế tiếp. Đỉnh đã chọn thì để trống.
+- Ở bước 4, C và I cùng có dist = 8. Ở bước 7, D và E cùng có dist = 15. Khi bằng nhau, chọn đỉnh đứng trước theo alphabet.
 
-</details>
+**Kết quả:**
 
-**Câu 14.** Chạy Prim từ đỉnh 0. So sánh cây tìm được với cây đường đi ngắn nhất ở câu 9: khác nhau ở đâu, và vì sao?
-
-<details>
-<summary>Đáp án</summary>
-
-| Vòng | 0 | 1 | 2 | 3 | 4 | 5 | 6 | Cạnh được chọn |
-|---|---|---|---|---|---|---|---|---|
-| 1 | **0 \*** | ∞ | ∞ | ∞ | ∞ | ∞ | ∞ | Không có |
-| 2 | – | 9 (0) | **3 (0) \*** | ∞ | ∞ | ∞ | ∞ | (0, 2): 3 |
-| 3 | – | **2 (2) \*** | – | ∞ | 11 (2) | ∞ | ∞ | (1, 2): 2 |
-| 4 | – | – | – | **7 (1) \*** | 11 (2) | ∞ | ∞ | (1, 3): 7 |
-| 5 | – | – | – | – | **1 (3) \*** | 6 (3) | ∞ | (3, 4): 1 |
-| 6 | – | – | – | – | – | **4 (4) \*** | 8 (4) | (4, 5): 4 |
-| 7 | – | – | – | – | – | – | **5 (5) \*** | (5, 6): 5 |
-
-Tổng trọng số là 22, cùng một cây với Kruskal.
-
-Hai cây chỉ khác ở đỉnh 6. Prim nối 6 bằng cạnh (5, 6), vì 5 < 8. Dijkstra nối 6 bằng cạnh (4, 6), vì tính từ nguồn thì 13 + 8 = 21 nhỏ hơn 17 + 5 = 22. Prim so trọng số của **một cạnh**, Dijkstra so độ dài của **cả đường đi**.
-
-</details>
-
-**Câu 15.** G liên thông, các trọng số đôi một khác nhau. Đúng hay sai?
-
-- a) G có đúng một cây khung nhỏ nhất.
-- b) Cạnh nặng nhất của G không bao giờ thuộc cây khung nhỏ nhất.
-- c) Cạnh nặng nhất của một chu trình không thuộc cây khung nhỏ nhất.
-- d) Bình phương mọi trọng số, biết chúng đều dương, thì cây khung nhỏ nhất không đổi.
-
-<details>
-<summary>Đáp án</summary>
-
-- a) **Đúng.** Với trọng số khác nhau, cạnh nhẹ nhất qua mỗi lát cắt là duy nhất, nên cây khung nhỏ nhất là duy nhất.
-- b) **Sai.** Nếu cạnh đó là cầu thì mọi cây khung đều phải chứa nó.
-- c) **Đúng.** Nếu cây chứa cạnh đó, bỏ nó đi thì cây tách làm hai phần. Chu trình có một cạnh khác nối hai phần này, nhẹ hơn, nên thay vào được cây tốt hơn.
-- d) **Đúng.** Với số dương, bình phương giữ nguyên thứ tự các cạnh, mà Kruskal chỉ dựa vào thứ tự.
-
-</details>
-
-## Phần 5. Euler và Hamilton
-
-**Câu 16.** Cho đồ thị:
-
-![Đồ thị 6 đỉnh: 0–1, 0–2, 1–2, 1–3, 1–4, 2–4, 3–4, 3–5, 4–5](./euler.svg)
-
-- a) Đồ thị có chu trình Euler không? Có đường đi Euler không?
-- b) Tìm một đường đi Euler bằng Hierholzer, bắt đầu từ 2.
-- c) Thêm một cạnh nào thì có chu trình Euler mà vẫn là đơn đồ thị?
-- d) Đồ thị ban đầu có chu trình Hamilton không?
-
-<details>
-<summary>Đáp án</summary>
-
-a) Đồ thị liên thông, các bậc là 2, 4, 3, 3, 4, 2. Có đúng hai đỉnh bậc lẻ là 2 và 3, nên **không** có chu trình Euler nhưng **có** đường đi Euler, đi từ 2 đến 3 hoặc ngược lại.
-
-b) **2, 0, 1, 2, 4, 1, 3, 4, 5, 3**. Dãy có 10 đỉnh, đi qua đủ 9 cạnh. Các đáp án khác cũng đúng nếu mỗi cạnh xuất hiện đúng một lần.
-
-c) Thêm cạnh **2–3**, hiện chưa có. Khi đó mọi đỉnh đều có bậc chẵn.
-
-d) **Có**, ví dụ 0, 1, 3, 5, 4, 2, 0.
-
-</details>
-
-**Câu 17.** Với m, n ≥ 2, khi nào Kₘ,ₙ có chu trình Euler? Khi nào có chu trình Hamilton?
-
-<details>
-<summary>Đáp án</summary>
-
-- **Euler:** khi **m và n đều chẵn**. Đồ thị liên thông, các đỉnh một phía có bậc n, phía kia có bậc m, và mọi bậc phải chẵn.
-- **Hamilton:** khi **m = n**. Chu trình luân phiên giữa hai phía nên hai phía phải có số đỉnh bằng nhau. Ngược lại, nếu m = n thì đi luân phiên lần lượt qua các đỉnh là được.
-
-</details>
-
-**Câu 18.** Nêu điểm khác nhau giữa chu trình Euler và chu trình Hamilton về định nghĩa, cách kiểm tra và độ khó. Cho ví dụ một đồ thị có chu trình Euler nhưng không có chu trình Hamilton, và một đồ thị ngược lại.
-
-<details>
-<summary>Đáp án</summary>
-
-| | Euler | Hamilton |
+| Đến đỉnh | Độ dài | Đường đi ngắn nhất từ A |
 |---|---|---|
-| Định nghĩa | Qua mỗi **cạnh** đúng một lần | Qua mỗi **đỉnh** đúng một lần |
-| Kiểm tra | Có điều kiện cần và đủ: các cạnh liên thông, mọi bậc chẵn | Chỉ có các điều kiện cần, hoặc đủ, như Dirac và Ore |
-| Tìm | O(n + m) bằng Hierholzer | Chưa có thuật toán đa thức, quay lui tốn thời gian hàm mũ |
+| B | 2 | A → B |
+| C | 8 | A → B → C |
+| D | 15 | A → B → C → D |
+| E | 15 | A → G → I → E |
+| F | 10 | A → G → F |
+| G | 5 | A → G |
+| H | 4 | A → H |
+| I | 8 | A → G → I |
 
-- **Euler, không Hamilton:** hai tam giác chung một đỉnh. Mọi bậc chẵn, nhưng muốn sang tam giác kia rồi quay về thì phải qua đỉnh chung hai lần.
-- **Hamilton, không Euler:** K₄. Có chu trình 0, 1, 2, 3, 0, nhưng mọi đỉnh đều có bậc 3.
+**Cây đường đi ngắn nhất** gồm các cạnh (pre[v], v): (A, B), (B, C), (C, D), (I, E), (G, F), (A, G), (A, H), (G, I).
+
+![Cây đường đi ngắn nhất từ A, các cạnh của cây được tô đậm](./class-graph-tree.svg)
+
+Demo: [Dijkstra](../16-dijkstra/demo.html).
 
 </details>
 
-## Phần 6. Luồng cực đại
+**3.2. Thuật toán Bellman–Ford** và **3.3. Thuật toán Floyd–Warshall** không có trong đề thi. Nếu muốn xem lại: [chủ đề 18](../18-bellman-ford/), [chủ đề 19](../19-floyd-warshall/).
 
-Mạng dùng cho câu 19 và 20:
+### 4. Cây khung nhỏ nhất
 
-![Mạng 6 đỉnh: (s, a): 8, (s, b): 6, (a, c): 5, (a, d): 2, (b, c): 2, (b, d): 9, (c, t): 10, (d, t): 4](./network.svg)
+Hai thuật toán này không nằm trong phần tự luận, nhưng có thể xuất hiện trong phần trắc nghiệm.
 
-**Câu 19.** Tìm luồng cực đại bằng Ford–Fulkerson, tìm đường tăng luồng bằng BFS. Ghi nhãn ở mỗi vòng.
+**4.1.** Tìm cây khung nhỏ nhất của G bằng thuật toán Kruskal.
+
+**4.2.** Tìm cây khung nhỏ nhất của G bằng thuật toán Prim, bắt đầu từ đỉnh A.
 
 <details>
-<summary>Đáp án</summary>
+<summary>Lời giải câu 4</summary>
 
-| Vòng | a | b | c | d | t | Đường tăng luồng | δ | \|f\| |
-|---|---|---|---|---|---|---|---|---|
-| 1 | (+s, 8) | (+s, 6) | (+a, 5) | (+a, 2) | (+c, 5) | s → a → c → t | 5 | 5 |
-| 2 | (+s, 3) | (+s, 6) | (+b, 2) | (+a, 2) | (+d, 2) | s → a → d → t | 2 | 7 |
-| 3 | (+s, 1) | (+s, 6) | (+b, 2) | (+b, 6) | (+c, 2) | s → b → c → t | 2 | 9 |
-| 4 | (+s, 1) | (+s, 4) | | (+b, 4) | (+d, 2) | s → b → d → t | 2 | 11 |
-| 5 | (+s, 1) | (+s, 2) | | (+b, 2) | | không có | | 11 |
+**4.1. Kruskal.** Cần chọn n – 1 = 8 cạnh. Các cạnh cùng trọng số xếp theo alphabet.
 
-Luồng cực đại có giá trị **11**:
+| Bước 1: danh sách cạnh xếp tăng dần theo trọng số | Bước 2: lần lượt chọn cạnh không tạo thành chu trình |
+|---|---|
+| (A, B, 2) | Chọn (1) |
+| (D, E, 2) | Chọn (2) |
+| (F, I, 2) | Chọn (3) |
+| (B, H, 3) | Chọn (4) |
+| (G, I, 3) | Chọn (5) |
+| (A, H, 4) | Không chọn vì tạo thành chu trình với các cạnh (1) và (4) |
+| (C, I, 4) | Chọn (6) |
+| (A, G, 5) | Chọn (7) |
+| (F, G, 5) | Không chọn vì tạo thành chu trình với các cạnh (3) và (5) |
+| (B, C, 6) | Không chọn vì tạo thành chu trình với các cạnh (1), (5), (6) và (7) |
+| (G, H, 6) | Không chọn vì tạo thành chu trình với các cạnh (1), (4) và (7) |
+| (C, D, 7) | Chọn (8). Đã chọn đủ 8 cạnh nên dừng thuật toán |
+| (E, I, 7) |  |
+| (E, F, 8) |  |
+| (H, I, 9) |  |
+| (C, E, 10) |  |
+| (B, I, 15) |  |
 
-| Cung | (s, a) | (s, b) | (a, c) | (a, d) | (b, c) | (b, d) | (c, t) | (d, t) |
-|---|---|---|---|---|---|---|---|---|
-| Luồng | 7 | 4 | 5 | 2 | 2 | 2 | 7 | 4 |
+Cây khung nhỏ nhất là T = {(A, B, 2), (D, E, 2), (F, I, 2), (B, H, 3), (G, I, 3), (C, I, 4), (A, G, 5), (C, D, 7)}, có tổng trọng số = 2 + 2 + 2 + 3 + 3 + 4 + 5 + 7 = **28**.
 
-Ở vòng 2, đỉnh d nhận nhãn trước t và có ε(d) = 2. Từ d thêm được tối đa 4 vào (d, t), nên ε(t) = min(2, 4) = 2.
+**4.2. Prim từ A.** Mỗi cạnh ghi (u,v,w), với u thuộc cây và v ngoài cây.
+
+| Lần lặp | Các cạnh được xét | Cạnh được chọn | Các đỉnh v ∈ T | T |
+|---|---|---|---|---|
+| Khởi tạo | - | - | A | ∅ |
+| 1 | (A,B,2); (A,G,5); (A,H,4) | (A,B,2) | A, B | (A,B,2) |
+| 2 | (A,G,5); (A,H,4); (B,C,6); (B,H,3); (B,I,15) | (B,H,3) | A, B, H | (A,B,2); (B,H,3) |
+| 3 | (A,G,5); (B,C,6); (B,I,15); (H,G,6); (H,I,9) | (A,G,5) | A, B, H, G | (A,B,2); (B,H,3); (A,G,5) |
+| 4 | (B,C,6); (B,I,15); (H,I,9); (G,F,5); (G,I,3) | (G,I,3) | A, B, H, G, I | (A,B,2); (B,H,3); (A,G,5); (G,I,3) |
+| 5 | (B,C,6); (G,F,5); (I,C,4); (I,E,7); (I,F,2) | (I,F,2) | A, B, H, G, I, F | (A,B,2); (B,H,3); (A,G,5); (G,I,3); (I,F,2) |
+| 6 | (B,C,6); (I,C,4); (I,E,7); (F,E,8) | (I,C,4) | A, B, H, G, I, F, C | (A,B,2); (B,H,3); (A,G,5); (G,I,3); (I,F,2); (I,C,4) |
+| 7 | (I,E,7); (F,E,8); (C,D,7); (C,E,10) | (I,E,7) | A, B, H, G, I, F, C, E | (A,B,2); (B,H,3); (A,G,5); (G,I,3); (I,F,2); (I,C,4); (I,E,7) |
+| 8 | (C,D,7); (E,D,2) | (E,D,2) | A, B, H, G, I, F, C, E, D | (A,B,2); (B,H,3); (A,G,5); (G,I,3); (I,F,2); (I,C,4); (I,E,7); (E,D,2) |
+
+Cây khung nhỏ nhất có tổng trọng số = 2 + 3 + 5 + 3 + 2 + 4 + 7 + 2 = **28**, bằng với kết quả của Kruskal.
+
+Demo: [Kruskal](../22-kruskal/demo.html), [Prim](../23-prim/demo.html).
 
 </details>
 
-**Câu 20.** Tiếp câu 19:
+### 5. Đồ thị Euler và Hamilton
 
-- a) Chỉ ra lát cắt nhỏ nhất và kiểm tra khả năng thông qua của nó.
-- b) Tăng khả năng thông qua của (s, b) từ 6 lên 20 thì luồng cực đại thay đổi thế nào?
-- c) Thay vào đó, tăng (d, t) từ 4 lên 10. Luồng cực đại có tăng thêm 6 không?
+**5.1.** G có chu trình Euler không? Có đường đi Euler không? Vì sao?
+
+**5.2.** Nếu có, dùng thuật toán Hierholzer (sử dụng Stack) để tìm chu trình hoặc đường đi Euler.
 
 <details>
-<summary>Đáp án</summary>
+<summary>Lời giải câu 5</summary>
 
-a) Các đỉnh có nhãn ở vòng 5: **S = {s, a, b, d}**, T = {c, t}. Các cung từ S sang T là (a, c), (b, c), (d, t), khả năng thông qua 5 + 2 + 4 = **11**, bằng giá trị luồng.
+**5.1.** Bậc của các đỉnh:
 
-b) **Không đổi.** Cung (s, b) nằm trong S, không thuộc lát cắt này, nên lát cắt vẫn là 11 và chặn luồng ở 11.
+| Đỉnh | A | B | C | D | E | F | G | H | I |
+|---|---|---|---|---|---|---|---|---|---|
+| Bậc | 3 | 4 | 4 | 2 | 4 | 3 | 4 | 4 | 6 |
 
-c) **Không.** Lát cắt {s, a, b, d} tăng lên 17, nhưng lát cắt {s, a} có khả năng thông qua 6 + 5 + 2 = 13. Luồng cực đại mới là **13**, chỉ tăng thêm 2.
+- G liên thông, nên các đỉnh có bậc lớn hơn 0 thuộc cùng một thành phần liên thông.
+- Có đúng 2 đỉnh bậc lẻ là **A** và **F**, các đỉnh còn lại có bậc chẵn.
 
-</details>
+Vậy G **không có chu trình Euler** (vì có đỉnh bậc lẻ) nhưng **có đường đi Euler** (định lý Euler 2). G là đồ thị nửa Euler. Đường đi Euler bắt đầu tại một trong hai đỉnh A, F và kết thúc tại đỉnh còn lại.
 
-**Câu 21.** Một bạn chạy thuật toán nhưng **không dùng cung ngược**: chỉ tìm các đường từ s đến t gồm toàn cung xuôi chưa bão hòa. Kết quả có luôn đúng không? Nêu ví dụ nhỏ nhất bạn nghĩ ra được.
+**5.2.** Bắt đầu từ đỉnh bậc lẻ A. Mỗi dòng xét đỉnh u trên cùng của Stack. Nếu u còn cạnh (u, v) chưa đi qua thì đẩy v vào Stack, với v nhỏ nhất theo alphabet. Nếu không còn, chuyển u sang eulerStack.
 
-<details>
-<summary>Đáp án</summary>
+| Stack | u | v | eulerStack |
+|---|---|---|---|
+| A | A | B | ∅ |
+| A, B | B | C | ∅ |
+| A, B, C | C | D | ∅ |
+| A, B, C, D | D | E | ∅ |
+| A, B, C, D, E | E | C | ∅ |
+| A, B, C, D, E, C | C | I | ∅ |
+| A, B, C, D, E, C, I | I | B | ∅ |
+| A, B, C, D, E, C, I, B | B | H | ∅ |
+| A, B, C, D, E, C, I, B, H | H | A | ∅ |
+| A, B, C, D, E, C, I, B, H, A | A | G | ∅ |
+| A, B, C, D, E, C, I, B, H, A, G | G | F | ∅ |
+| A, B, C, D, E, C, I, B, H, A, G, F | F | E | ∅ |
+| A, B, C, D, E, C, I, B, H, A, G, F, E | E | I | ∅ |
+| A, B, C, D, E, C, I, B, H, A, G, F, E, I | I | F | ∅ |
+| A, B, C, D, E, C, I, B, H, A, G, F, E, I, F | F | - | F |
+| A, B, C, D, E, C, I, B, H, A, G, F, E, I | I | G | F |
+| A, B, C, D, E, C, I, B, H, A, G, F, E, I, G | G | H | F |
+| A, B, C, D, E, C, I, B, H, A, G, F, E, I, G, H | H | I | F |
+| A, B, C, D, E, C, I, B, H, A, G, F, E, I, G, H, I | I | - | F, I |
+| A, B, C, D, E, C, I, B, H, A, G, F, E, I, G, H | H | - | F, I, H |
+| A, B, C, D, E, C, I, B, H, A, G, F, E, I, G | G | - | F, I, H, G |
+| A, B, C, D, E, C, I, B, H, A, G, F, E, I | I | - | F, I, H, G, I |
+| A, B, C, D, E, C, I, B, H, A, G, F, E | E | - | F, I, H, G, I, E |
+| A, B, C, D, E, C, I, B, H, A, G, F | F | - | F, I, H, G, I, E, F |
+| A, B, C, D, E, C, I, B, H, A, G | G | - | F, I, H, G, I, E, F, G |
+| A, B, C, D, E, C, I, B, H, A | A | - | F, I, H, G, I, E, F, G, A |
+| A, B, C, D, E, C, I, B, H | H | - | F, I, H, G, I, E, F, G, A, H |
+| A, B, C, D, E, C, I, B | B | - | F, I, H, G, I, E, F, G, A, H, B |
+| A, B, C, D, E, C, I | I | - | F, I, H, G, I, E, F, G, A, H, B, I |
+| A, B, C, D, E, C | C | - | F, I, H, G, I, E, F, G, A, H, B, I, C |
+| A, B, C, D, E | E | - | F, I, H, G, I, E, F, G, A, H, B, I, C, E |
+| A, B, C, D | D | - | F, I, H, G, I, E, F, G, A, H, B, I, C, E, D |
+| A, B, C | C | - | F, I, H, G, I, E, F, G, A, H, B, I, C, E, D, C |
+| A, B | B | - | F, I, H, G, I, E, F, G, A, H, B, I, C, E, D, C, B |
+| A | A | - | F, I, H, G, I, E, F, G, A, H, B, I, C, E, D, C, B, A |
+| ∅ |  |  | F, I, H, G, I, E, F, G, A, H, B, I, C, E, D, C, B, A |
 
-**Không.** Lấy mạng (s, a), (s, b), (a, b), (a, t), (b, t), mọi khả năng thông qua bằng 1. Nếu đường đầu tiên là s → a → b → t thì không còn đường nào chỉ gồm cung xuôi, và kết quả là 1. Luồng cực đại là 2, đạt được nhờ đi ngược cung (a, b) ở đường thứ hai: s → b → a → t.
+Lấy lần lượt từng phần tử từ đỉnh eulerStack, ta được đường đi Euler qua đủ 17 cạnh:
 
-</details>
+**A → B → C → D → E → C → I → B → H → A → G → F → E → I → G → H → I → F**
 
-## Phần 7. Mô hình hóa và lập trình
-
-**Câu 22.** Với mỗi bài toán, cho biết đỉnh là gì, cạnh là gì, có hướng hay trọng số không, và dùng thuật toán nào.
-
-- a) Sắp xếp thứ tự học các môn, biết một số môn phải học trước môn khác.
-- b) Nối mạng cáp cho các tòa nhà với chi phí thấp nhất, biết một số đoạn cáp đã có sẵn.
-- c) Mỗi đường truyền có xác suất hoạt động p, với 0 < p ≤ 1, độc lập với nhau. Tìm đường từ A đến B có xác suất hoạt động cao nhất.
-- d) Phân công coi thi: mỗi giảng viên coi tối đa 2 ca và chỉ nhận những ca mình rảnh, mỗi ca cần đúng 2 giảng viên khác nhau. Có phân công đủ được không?
-
-<details>
-<summary>Đáp án</summary>
-
-- a) Đỉnh là môn học, cung (u, v) nghĩa là u phải học trước v. Có hướng, không trọng số. **Sắp xếp tô-pô bằng DFS.** Nếu có cung ngược thì các điều kiện mâu thuẫn nhau.
-- b) Đỉnh là tòa nhà, cạnh là đoạn cáp có thể kéo, trọng số là chi phí. Vô hướng. Các đoạn đã có sẵn cho trọng số **0**, rồi tìm **cây khung nhỏ nhất** bằng Kruskal hoặc Prim.
-- c) Đỉnh là thiết bị, cạnh là đường truyền. Xác suất của cả đường là **tích** các p. Đặt trọng số là **–log p**, không âm vì p ≤ 1. Khi đó tích lớn nhất ứng với tổng nhỏ nhất, nên dùng **Dijkstra**.
-- d) **Luồng cực đại.** Nối s đến mỗi giảng viên với khả năng thông qua 2, mỗi giảng viên đến những ca mình rảnh với khả năng thông qua 1, mỗi ca đến t với khả năng thông qua 2. Phân công đủ được khi và chỉ khi luồng cực đại bằng 2 lần số ca. Khả năng thông qua 1 ở giữa bảo đảm hai người trong một ca là khác nhau.
-
-</details>
-
-**Câu 23.** Hàm BFS sau in ra thứ tự thăm, nhưng có lỗi:
-
-```csharp
-static void Bfs(List<int>[] adj, int s)
-{
-    bool[] visited = new bool[adj.Length];
-    Queue<int> queue = new Queue<int>();
-    queue.Enqueue(s);
-    while (queue.Count > 0)
-    {
-        int u = queue.Dequeue();
-        visited[u] = true;
-        Console.Write(u + " ");
-        foreach (int v in adj[u])
-            if (!visited[v]) queue.Enqueue(v);
-    }
-}
-```
-
-- a) Chạy trên đồ thị của câu 5 từ đỉnh 0. Đỉnh nào bị in lặp đầu tiên, và vì sao?
-- b) Sửa lại cho đúng.
-
-<details>
-<summary>Đáp án</summary>
-
-a) Đỉnh **4**. Khi xét 1, đỉnh 4 được đưa vào hàng đợi nhưng chưa được đánh dấu. Sau đó xét 3, đỉnh 4 vẫn "chưa thăm" nên được đưa vào lần nữa. Chương trình in `0 1 3 2 4 4 6 5 7 7 7`.
-
-b) Đánh dấu **ngay khi đưa vào** hàng đợi, không phải khi lấy ra:
-
-```csharp
-static void BfsFixed(List<int>[] adj, int s)
-{
-    bool[] visited = new bool[adj.Length];
-    Queue<int> queue = new Queue<int>();
-    visited[s] = true;
-    queue.Enqueue(s);
-    while (queue.Count > 0)
-    {
-        int u = queue.Dequeue();
-        Console.Write(u + " ");
-        foreach (int v in adj[u])
-        {
-            if (visited[v]) continue;
-            visited[v] = true;
-            queue.Enqueue(v);
-        }
-    }
-}
-```
+Demo: [tìm chu trình, đường đi Euler](../25-euler-circuit-algorithm/demo.html).
 
 </details>
 
-**Câu 24.** Viết hàm C# kiểm tra một đơn đồ thị vô hướng, cho bằng danh sách kề, có phải là **cây** không. Nêu độ phức tạp.
+**5.3. Thuật toán tìm chu trình Hamilton** không có trong phần tự luận. Phần định nghĩa và các định lý vẫn có thể xuất hiện trong trắc nghiệm: [chủ đề 26](../26-hamilton-graph-fundamentals/).
 
-<details>
-<summary>Đáp án</summary>
+## Nội dung không thi
 
-Đồ thị là cây khi và chỉ khi có đúng n – 1 cạnh và liên thông.
-
-```csharp
-static bool IsTree(List<int>[] adj)
-{
-    int n = adj.Length, degreeSum = 0;
-    foreach (List<int> list in adj) degreeSum += list.Count;
-    if (degreeSum != 2 * (n - 1)) return false;   // tổng bậc bằng 2m
-
-    bool[] visited = new bool[n];
-    Stack<int> stack = new Stack<int>();
-    visited[0] = true;
-    stack.Push(0);
-    int count = 0;
-    while (stack.Count > 0)
-    {
-        int u = stack.Pop();
-        count++;
-        foreach (int v in adj[u])
-        {
-            if (visited[v]) continue;
-            visited[v] = true;
-            stack.Push(v);
-        }
-    }
-    return count == n;                            // đến được mọi đỉnh
-}
-```
-
-Độ phức tạp là O(n), vì nếu số cạnh khác n – 1 thì hàm dừng ngay, còn nếu bằng thì phần duyệt tốn O(n + m) = O(n). Hàm giả sử đồ thị có ít nhất một đỉnh.
-
-</details>
+| Nội dung | Bài học |
+|---|---|
+| Thuật toán Bellman–Ford | [Chủ đề 17](../17-dijkstra-negative-weights/), [18](../18-bellman-ford/) |
+| Thuật toán Floyd–Warshall | [Chủ đề 19](../19-floyd-warshall/) |
+| Luồng cực đại trong mạng | [Chủ đề 28](../28-flow-network-fundamentals/), [29](../29-minimum-cut/), [30](../30-ford-fulkerson/) |

@@ -1,27 +1,19 @@
-const CODES = {
-  hierholzer: [
-    'Hierholzer(G, s)',
-    '  S = ngăn xếp chỉ có s; C = danh sách rỗng',
-    '  while S không rỗng',
-    '    u = đỉnh trên cùng của S',
-    '    if u còn cạnh (u, v) chưa dùng',
-    '      đánh dấu cạnh (u, v) đã dùng',
-    '      đẩy v vào S',
-    '    else',
-    '      lấy u ra khỏi S, ghi u vào cuối C',
-    '  return C theo thứ tự ngược lại',
-  ],
-  fleury: [
-    'Fleury(G, s)',
-    '  u = s; C = danh sách chỉ có s',
-    '  while u còn cạnh',
-    '    if u chỉ còn một cạnh: chọn cạnh đó',
-    '    else: chọn một cạnh (u, v) không phải là cầu',
-    '    xóa cạnh (u, v) khỏi G',
-    '    ghi v vào cuối C; u = v',
-    '  return C',
-  ],
-};
+const CODE = [
+  'Hierholzer(G, s)',
+  '  Stack = ngăn xếp chỉ có s; eulerStack = rỗng',
+  '  while Stack không rỗng',
+  '    u = đỉnh trên cùng của Stack',
+  '    if u còn cạnh (u, v) chưa đi qua',
+  '      đánh dấu cạnh (u, v) đã đi qua',
+  '      đẩy v vào Stack',
+  '    else',
+  '      lấy u ra khỏi Stack, đẩy u vào eulerStack',
+  '  return các đỉnh lấy lần lượt từ đỉnh eulerStack',
+];
+
+// Các cột của bảng theo dõi, theo mẫu giải tay trên lớp
+const TRACE_HEAD = ['Stack', 'u', 'v', 'eulerStack'];
+const list = items => (items.length ? items.join(', ') : '∅');
 
 const HOUSE = '0 1\n0 2\n1 2\n1 3\n1 4\n2 3\n2 4\n3 4';
 const PRESETS = [
@@ -87,7 +79,7 @@ function classify(graph) {
   };
 }
 
-// ---- Hierholzer. Mỗi bước: { line, text, u, edge, used, onStack, stack, result, rejected } ----
+// ---- Hierholzer. Mỗi bước: { line, text, u, edge, used, onStack, stack, result, trace } ----
 function hierholzerSteps(graph, s, reason) {
   const adj = graph.adjacency();
   const stack = [s];
@@ -95,8 +87,10 @@ function hierholzerSteps(graph, s, reason) {
   const used = new Set();
   const result = [];
   const steps = [];
+  const trace = [];           // các dòng của bảng theo dõi: mỗi lần xét đỉnh trên cùng của Stack là một dòng
   const snap = (line, text, u = null, edge = null) => steps.push({
-    line, text, u, edge, used: new Set(used), onStack: new Set(via), stack: [...stack], result: [...result], rejected: null,
+    line, text, u, edge, used: new Set(used), onStack: new Set(via), stack: [...stack], result: [...result],
+    trace: trace.map(r => [...r]),
   });
 
   snap(1, `${reason} Bắt đầu từ ${s}.`, s);
@@ -104,69 +98,35 @@ function hierholzerSteps(graph, s, reason) {
     const u = stack.at(-1);
     const next = adj.get(u).find(x => !used.has(x.edge));
     if (next) {
+      trace.push([list(stack), u, next.to, list(result)]);
       used.add(next.edge);
       stack.push(next.to);
       via.push(next.edge);
-      snap([4, 5, 6], `Đi theo cạnh (${u}, ${next.to}) chưa dùng, đẩy ${next.to} vào S.`, next.to, next.edge);
+      snap([4, 5, 6], `Đi theo cạnh (${u}, ${next.to}) chưa dùng, đẩy ${next.to} vào Stack.`, next.to, next.edge);
     } else {
       stack.pop();
       const edge = via.pop();
       result.push(u);
+      trace.push([list([...stack, u]), u, '-', list(result)]);
       const top = stack.at(-1);
       const left = top !== undefined && adj.get(top).some(x => !used.has(x.edge));
-      snap(8, `Đỉnh ${u} không còn cạnh chưa dùng: lấy ${u} ra khỏi S và ghi vào C.${
+      snap(8, `Đỉnh ${u} không còn cạnh chưa dùng: lấy ${u} ra khỏi Stack và đẩy vào eulerStack.${
         left ? ` Lùi về ${top}, ở đây vẫn còn cạnh chưa dùng.` : ''}`, top ?? null, edge);
     }
   }
-  return { steps, walk: result.reverse() };
-}
-
-// ---- Fleury, chỉ cho đồ thị vô hướng ----
-function fleurySteps(graph, s, reason) {
-  const adj = graph.adjacency();
-  const used = new Set();
-  const result = [s];
-  const steps = [];
-  const snap = (line, text, u, edge = null, rejected = null) => steps.push({
-    line, text, u, edge, used: new Set(used), onStack: new Set(), stack: [], result: [...result], rejected,
-  });
-  const free = u => adj.get(u).filter(x => !used.has(x.edge));
-  // Cạnh e = (u, v) là cầu nếu bỏ e đi thì từ v không về được u
-  const isBridge = (e, u, v) => {
-    const seen = new Set([v]);
-    for (const x of seen) for (const { to, edge } of free(x)) if (edge !== e) seen.add(to);
-    return !seen.has(u);
-  };
-
-  snap(1, `${reason} Bắt đầu từ ${s}.`, s);
-  for (let u = s; free(u).length;) {
-    const options = free(u);
-    for (const { to: v, edge } of options) {
-      if (options.length > 1 && isBridge(edge, u, v)) {
-        snap(4, `Cạnh (${u}, ${v}) là cầu của phần còn lại. Đi qua bây giờ thì không quay lại được, nên tạm tránh.`, u, null, edge);
-        continue;
-      }
-      used.add(edge);
-      result.push(v);
-      snap(options.length > 1 ? [4, 5, 6] : [3, 5, 6], options.length > 1
-        ? `Cạnh (${u}, ${v}) không phải là cầu: đi qua và xóa cạnh này.`
-        : `Đỉnh ${u} chỉ còn cạnh (${u}, ${v}): đi qua và xóa cạnh này.`, v, edge);
-      u = v;
-      break;
-    }
-  }
-  return { steps, walk: result };
+  trace.push(['∅', '', '', list(result)]);
+  return { steps, walk: result.reverse(), trace };
 }
 
 // Toàn bộ các bước, kèm bước cuối ghi thứ tự đi trên từng cạnh
-function eulerSteps(graph, s, method) {
+function eulerSteps(graph, s) {
   const info = classify(graph);
   if (info.type === 'none') {
-    return [{ line: null, text: info.reason, u: null, edge: null, used: new Set(), onStack: new Set(), stack: [], result: [], rejected: null, walk: null }];
+    return [{ line: null, text: info.reason, u: null, edge: null, used: new Set(), onStack: new Set(), stack: [], result: [], trace: [], walk: null }];
   }
-  const { steps, walk } = (method === 'fleury' ? fleurySteps : hierholzerSteps)(graph, s, info.reason);
+  const { steps, walk, trace } = hierholzerSteps(graph, s, info.reason);
   steps.push({
-    ...steps.at(-1), line: method === 'fleury' ? 7 : 9, u: null, edge: null, rejected: null, result: walk, walk,
+    ...steps.at(-1), line: 9, u: null, edge: null, result: walk, walk, trace,
     text: `${info.type === 'circuit' ? 'Chu trình' : 'Đường đi'} Euler qua đủ ${graph.edges.length} cạnh: ${walk.join(' → ')}.`,
   });
   return steps;
@@ -191,7 +151,6 @@ let graph;
 let info;
 
 function render(step, last) {
-  const method = $('method').value;
   const none = info.type === 'none';
   // Đồ thị không có trọng số, nên mượn chỗ ghi trọng số để ghi thứ tự đi
   const order = step.walk ? edgeOrder(graph, step.walk) : new Map();
@@ -199,36 +158,26 @@ function render(step, last) {
 
   view.render({
     vertex: v => v === step.u ? 'current' : none && info.odd.includes(v) ? 'waiting' : '',
-    edge: e => e === step.rejected ? 'back' : e === step.edge ? 'current'
+    edge: e => e === step.edge ? 'current'
       : step.onStack.has(e) && !step.walk ? 'forward' : step.used.has(e) ? 'tree' : '',
   });
 
   $('work').hidden = none;
-  $('stack-box').hidden = method === 'fleury';
   renderChips($('stack'), step.stack, 'waiting');
   $('result-title').textContent = step.walk ? `Kết quả: ${step.walk.length} đỉnh, ${graph.edges.length} cạnh`
-    : method === 'fleury' ? 'Đường đã đi C' : 'C, ghi từ cuối đường đi về đầu';
+    : 'eulerStack (đỉnh ngăn xếp ở bên phải)';
   renderChips($('result'), step.result);
-  renderCode($('code'), CODES[method], step.line);
+  $('trace-box').hidden = none;
+  renderTrace($('trace'), TRACE_HEAD, step.trace, last);
+  renderCode($('code'), CODE, step.line);
   $('status').textContent = step.text;
   $('status').className = `status ${none ? 'wrong' : last ? 'done' : ''}`;
 }
 
 function start() {
-  player.load(eulerSteps(graph, $('source').value, $('method').value));
+  player.load(eulerSteps(graph, $('source').value));
 }
 
-function renderLegend() {
-  const items = $('method').value === 'fleury'
-    ? [['current', 'Đang xét'], ['tree', 'Cạnh đã đi'], ['back', 'Cầu, tạm tránh']]
-    : [['current', 'Đang xét'], ['forward', 'Cạnh đã dùng, còn trong S'], ['tree', 'Cạnh đã ghi vào C']];
-  $('legend').replaceChildren(...items.map(([c, text]) => el('span', text, c)));
-}
-
-$('method').onchange = () => {
-  renderLegend();
-  start();
-};
 $('source').onchange = start;
 setupGraphInput({
   presets: PRESETS,
@@ -239,11 +188,6 @@ setupGraphInput({
     info = classify(g);
     $('source').replaceChildren(...info.starts.map(v => new Option(v, v)));
     $('source-label').hidden = info.type === 'none';
-    // Quy tắc tránh cầu chỉ áp dụng cho đồ thị vô hướng
-    if (g.directed) $('method').value = 'hierholzer';
-    $('method').disabled = g.directed;
-    renderLegend();
-
     $('degree-title').textContent = g.directed ? 'Bán bậc của các đỉnh' : 'Bậc của các đỉnh';
     renderVertexTable($('degree'), g.vertices, g.directed
       ? [['Ra', v => info.out.get(v)], ['Vào', v => info.into.get(v)]]

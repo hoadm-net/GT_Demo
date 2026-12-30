@@ -1,13 +1,13 @@
 const CODE = [
   'BFS(G, s)',
-  '  for each v: visited[v] = false; parent[v] = null',
+  '  for each v: visited[v] = false; pre[v] = -1',
   '  visited[s] = true',
   '  Enqueue(Q, s)',
   '  while Q khác rỗng',
-  '    u = Dequeue(Q); thăm u',
+  '    u = Dequeue(Q); viếng thăm u',
   '    for each đỉnh v kề với u',
   '      if not visited[v]',
-  '        visited[v] = true; parent[v] = u',
+  '        visited[v] = true; pre[v] = u',
   '        Enqueue(Q, v)',
 ];
 
@@ -32,33 +32,44 @@ const PRESETS = [
   },
 ];
 
+// Các cột của bảng theo dõi, theo mẫu giải tay trên lớp
+const TRACE_HEAD = ['Lần lặp', 'Xét đỉnh u', 'Queue đầu vòng lặp', 'Các đỉnh v kề u và chưa viếng thăm', 'Các đỉnh đã viếng thăm', 'Queue cuối vòng lặp'];
+const list = items => (items.length ? items.join(', ') : '∅');
+
 // ---- Thuật toán BFS: trả về danh sách các bước để minh họa ----
 function bfsSteps(graph, s) {
   const adj = graph.adjacency();
   const visited = new Map(graph.vertices.map(v => [v, false]));
-  const parent = new Map(graph.vertices.map(v => [v, null]));
+  const pre = new Map(graph.vertices.map(v => [v, null]));
   const queue = [];
   const order = [];
   const tree = new Set();   // id các cạnh thuộc cây BFS
   const steps = [];
+  const seen = [];     // các đỉnh đã đánh dấu, theo thứ tự đánh dấu
+  const trace = [];    // các dòng của bảng theo dõi
   let u = null;
 
   const snap = (line, text, v = null, edge = null) => steps.push({
-    line, text, u, v, edge,
-    visited: new Map(visited), parent: new Map(parent),
+    line, text, u, v, edge, trace: trace.map(r => [...r]),
+    visited: new Map(visited), pre: new Map(pre),
     queue: [...queue], order: [...order], tree: new Set(tree),
   });
 
-  snap(1, `Khởi tạo: chưa đỉnh nào được thăm. Đỉnh nguồn là ${s}.`);
+  snap(1, `Khởi tạo: chưa đỉnh nào được viếng thăm. Đỉnh nguồn là ${s}.`);
   visited.set(s, true);
+  seen.push(s);
   snap(2, `Đánh dấu đỉnh nguồn ${s}.`, s);
   queue.push(s);
+  trace.push(['Kh/tạo', s, s, '-', s, s]);
   snap(3, `Đưa ${s} vào hàng đợi.`, s);
 
   while (queue.length > 0) {
     u = queue.shift();
     order.push(u);
-    snap(5, `Lấy ${u} ra khỏi đầu hàng đợi và thăm ${u}.`);
+    const added = [];
+    const row = [order.length, u, list(queue), '∅', list(seen), list(queue)];
+    trace.push(row);
+    snap(5, `Lấy ${u} ra khỏi đầu hàng đợi và viếng thăm ${u}.`);
     for (const { to: v, edge } of adj.get(u)) {
       if (visited.get(v)) {
         snap(7, `Xét ${v} kề với ${u}: ${v} đã được đánh dấu nên bỏ qua.`, v, edge.id);
@@ -66,17 +77,21 @@ function bfsSteps(graph, s) {
       }
       snap(7, `Xét ${v} kề với ${u}: ${v} chưa được đánh dấu.`, v, edge.id);
       visited.set(v, true);
-      parent.set(v, u);
+      pre.set(v, u);
       tree.add(edge.id);
-      snap(8, `Đánh dấu ${v} và ghi nhận parent[${v}] = ${u}.`, v, edge.id);
+      snap(8, `Đánh dấu ${v} và ghi nhận pre[${v}] = ${u}.`, v, edge.id);
       queue.push(v);
+      seen.push(v);
+      added.push(v);
+      row.splice(3, 3, list(added), list(seen), list(queue));
       snap(9, `Đưa ${v} vào cuối hàng đợi.`, v, edge.id);
     }
   }
 
   u = null;
+  trace.push(['Kết thúc', '', '', '', '', '']);
   const missed = graph.vertices.filter(v => !visited.get(v));
-  snap(4, `Hàng đợi rỗng, BFS kết thúc. Thứ tự thăm: ${order.join(', ')}.` +
+  snap(4, `Hàng đợi rỗng, BFS kết thúc. Thứ tự viếng thăm: ${order.join(', ')}.` +
     (missed.length ? ` Không đến được từ ${s}: ${missed.join(', ')}.` : ''));
   return steps;
 }
@@ -99,8 +114,9 @@ function render(step, last) {
   renderChips($('order'), step.order);
   renderVertexTable($('table'), graph.vertices, [
     ['visited', v => step.visited.get(v) ? 'T' : 'F'],
-    ['parent', v => step.parent.get(v) ?? '–'],
+    ['pre', v => step.pre.get(v) ?? -1],
   ], v => v === step.v ? 'current' : '');
+  renderTrace($('trace'), TRACE_HEAD, step.trace, last);
   renderCode($('code'), CODE, step.line);
 }
 

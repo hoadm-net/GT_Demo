@@ -26,7 +26,7 @@ Mỗi phần tử của adj[u] là một cặp **(đỉnh kề, trọng số)**.
 
 ### Thứ tự trong danh sách
 
-Thứ tự các phần tử **không** làm thay đổi đồ thị, nhưng ảnh hưởng đến thứ tự thăm đỉnh của các thuật toán như [BFS](../08-breadth-first-search/). Demo của chủ đề này thêm phần tử theo thứ tự nhập cạnh. Khi giải bài bằng tay, ta thường xếp các đỉnh kề tăng dần để mọi người ra cùng một kết quả.
+Thứ tự các phần tử **không** làm thay đổi đồ thị, nhưng ảnh hưởng đến thứ tự viếng thăm đỉnh của các thuật toán như [BFS](../08-breadth-first-search/). Demo của chủ đề này thêm phần tử theo thứ tự nhập cạnh. Khi giải bài bằng tay, ta thường xếp các đỉnh kề tăng dần để mọi người ra cùng một kết quả.
 
 ### So sánh với ma trận kề
 
@@ -63,13 +63,13 @@ Bộ nhớ: O(n + m).
 
 Các cạnh: 0–1, 0–2, 1–2, 1–3, 3–4 (đồ thị mẫu đầu tiên trong demo).
 
-```
-adj[0]: 1, 2
-adj[1]: 0, 2, 3
-adj[2]: 0, 1
-adj[3]: 1, 4
-adj[4]: 3
-```
+| Đỉnh u | Danh sách kề của u |
+|---|---|
+| 0 | 1, 2 |
+| 1 | 0, 2, 3 |
+| 2 | 0, 1 |
+| 3 | 1, 4 |
+| 4 | 3 |
 
 Tổng số phần tử là 10 = 2 × 5 cạnh.
 
@@ -77,12 +77,14 @@ Tổng số phần tử là 10 = 2 × 5 cạnh.
 
 Các cung kèm trọng số: (0, 1): 4, (0, 2): 2, (1, 3): 5, (2, 1): 1, (2, 3): 8, (3, 0): 7 (đồ thị mẫu cuối cùng trong demo).
 
-```
-adj[0]: (1, 4), (2, 2)
-adj[1]: (3, 5)
-adj[2]: (1, 1), (3, 8)
-adj[3]: (0, 7)
-```
+Mỗi phần tử là một cặp (v, w): đỉnh kề v và trọng số w của cung (u, v).
+
+| Đỉnh u | Danh sách kề của u |
+|---|---|
+| 0 | (1, 4), (2, 2) |
+| 1 | (3, 5) |
+| 2 | (1, 1), (3, 8) |
+| 3 | (0, 7) |
 
 Tổng số phần tử là 6, bằng số cung.
 

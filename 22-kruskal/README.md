@@ -77,19 +77,24 @@ Kruskal phù hợp với đồ thị **thưa**, và với dữ liệu cho sẵn 
 
 Đồ thị của chủ đề 21: (0, 1): 4, (0, 4): 3, (1, 2): 6, (1, 4): 1, (2, 3): 2, (2, 5): 5, (3, 5): 7, (4, 5): 8. Cần chọn n – 1 = 5 cạnh.
 
-Sau khi sắp xếp: (1, 4): 1, (2, 3): 2, (0, 4): 3, (0, 1): 4, (2, 5): 5, (1, 2): 6, (3, 5): 7, (4, 5): 8.
+Kẻ bảng theo mẫu trên lớp. Mỗi cạnh ghi (u, v, w). Số trong ngoặc sau chữ "Chọn" là thứ tự cạnh được chọn:
 
-| Cạnh | Trọng số | Quyết định | Các tập sau đó | Tổng |
-|---|---|---|---|---|
-| Ban đầu | | | {0} {1} {2} {3} {4} {5} | 0 |
-| (1, 4) | 1 | Chọn | {0} {1, 4} {2} {3} {5} | 1 |
-| (2, 3) | 2 | Chọn | {0} {1, 4} {2, 3} {5} | 3 |
-| (0, 4) | 3 | Chọn | {0, 1, 4} {2, 3} {5} | 6 |
-| (0, 1) | 4 | Loại, tạo chu trình 0, 1, 4, 0 | {0, 1, 4} {2, 3} {5} | 6 |
-| (2, 5) | 5 | Chọn | {0, 1, 4} {2, 3, 5} | 11 |
-| (1, 2) | 6 | Chọn, đủ 5 cạnh nên dừng | {0, 1, 2, 3, 4, 5} | 17 |
+| Bước 1: danh sách cạnh xếp tăng dần theo trọng số | Bước 2: lần lượt chọn cạnh không tạo thành chu trình |
+|---|---|
+| (1, 4, 1) | Chọn (1) |
+| (2, 3, 2) | Chọn (2) |
+| (0, 4, 3) | Chọn (3) |
+| (0, 1, 4) | Không chọn vì tạo thành chu trình với các cạnh (1) và (3) |
+| (2, 5, 5) | Chọn (4) |
+| (1, 2, 6) | Chọn (5). Đã chọn đủ 5 cạnh nên dừng thuật toán |
+| (3, 5, 7) |  |
+| (4, 5, 8) |  |
 
-Hai cạnh (3, 5) và (4, 5) không cần xét. Cây khung nhỏ nhất gồm (1, 4), (2, 3), (0, 4), (2, 5), (1, 2), trọng số **17**.
+- Cạnh (0, 1, 4) bị loại vì cùng với hai cạnh đã chọn (1, 4, 1) và (0, 4, 3), nó tạo thành chu trình 0, 1, 4, 0.
+- Hai cạnh (3, 5, 7) và (4, 5, 8) không cần xét.
+- Cây khung nhỏ nhất là T = {(1, 4, 1), (2, 3, 2), (0, 4, 3), (2, 5, 5), (1, 2, 6)}, có tổng trọng số 1 + 2 + 3 + 5 + 6 = **17**.
+
+Khi giải tay, kiểm tra chu trình bằng cách nhìn hình: cạnh (u, v) tạo chu trình khi các cạnh đã chọn đã nối được u với v. Khi cài đặt, việc này do union–find đảm nhận.
 
 **Mảng parent của union–find**, gộp theo kích thước, nếu hai tập bằng nhau thì giữ gốc có nhãn nhỏ hơn:
 
@@ -181,6 +186,7 @@ static List<(int U, int V, int W)> Kruskal(int n, List<(int U, int V, int W)> ed
 Mở [demo.html](./demo.html) trực tiếp bằng trình duyệt. Dãy ô phía trên đồ thị là danh sách cạnh đã sắp xếp. Các cạnh cùng trọng số giữ thứ tự nhập vào.
 
 - Khi một cạnh bị loại, demo tô cam các cạnh đã chọn cùng tạo thành chu trình với nó.
+- Bảng theo dõi dưới hình vẽ được điền dần theo đúng mẫu ở phần ví dụ.
 - Bảng "Các tập rời nhau" cho thấy parent và size thay đổi sau mỗi lần gộp.
 - **Nhiều cạnh cùng trọng số:** đổi thứ tự các dòng trong ô "Tự nhập đồ thị" để được cây khác có cùng trọng số.
 - **Đồ thị không liên thông:** kết quả là rừng khung nhỏ nhất.

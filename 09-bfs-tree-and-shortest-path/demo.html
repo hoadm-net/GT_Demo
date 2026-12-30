@@ -8,7 +8,7 @@
 </head>
 <body>
   <h1>Cây BFS &amp; đường đi ít cạnh nhất</h1>
-  <p class="subtitle">BFS tính khoảng cách từ đỉnh nguồn đến mọi đỉnh, sau đó lần ngược parent để tìm đường đi. Con số ghi bên mỗi đỉnh là dist.</p>
+  <p class="subtitle">BFS tính khoảng cách từ đỉnh nguồn đến mọi đỉnh, sau đó lần ngược pre để tìm đường đi. Con số ghi bên mỗi đỉnh là dist.</p>
 
   <div class="panel controls">
     <label>Đồ thị mẫu <select id="preset"></select></label>
@@ -38,7 +38,7 @@
       <div class="panel">
         <h2>Hàng đợi Q (đầu hàng ở bên trái)</h2>
         <div class="chips" id="queue"></div>
-        <h2>Mảng dist và parent</h2>
+        <h2>Mảng dist và pre</h2>
         <div class="table-scroll"><table id="table"></table></div>
         <h2 style="margin-top: 14px">Đường đi path</h2>
         <div class="chips" id="path" style="margin-bottom: 0"></div>

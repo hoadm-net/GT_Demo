@@ -12,12 +12,6 @@
 
   <div class="panel controls">
     <label>Đồ thị mẫu <select id="preset"></select></label>
-    <label>Thuật toán
-      <select id="method">
-        <option value="hierholzer">Hierholzer (dùng ngăn xếp)</option>
-        <option value="fleury">Fleury (tránh cầu)</option>
-      </select>
-    </label>
     <label id="source-label">Đỉnh bắt đầu <select id="source"></select></label>
   </div>
 
@@ -27,7 +21,16 @@
         <div id="player"></div>
         <div class="status" id="status" aria-live="polite"></div>
         <svg id="graph"></svg>
-        <div class="legend" id="legend"></div>
+        <div class="legend">
+          <span class="current">Đang xét</span>
+          <span class="forward">Cạnh đã đi qua, còn trong Stack</span>
+          <span class="tree">Cạnh đã ghi vào eulerStack</span>
+        </div>
+      </div>
+      <div class="panel" id="trace-box">
+        <h2>Bảng theo dõi (theo mẫu giải tay trên lớp)</h2>
+        <div class="table-scroll"><table id="trace"></table></div>
+        <p class="hint" style="margin-bottom: 0">Mỗi dòng là một lần xét đỉnh u trên cùng của Stack. Cột v là đỉnh đi tiếp, dấu - nghĩa là u hết cạnh chưa đi qua nên được chuyển sang eulerStack.</p>
       </div>
       <details class="panel" id="graph-input"></details>
     </div>
@@ -35,7 +38,7 @@
     <div>
       <div class="panel" id="work">
         <div id="stack-box">
-          <h2>Ngăn xếp S (phần tử trên cùng ở bên phải)</h2>
+          <h2>Stack (đỉnh ngăn xếp ở bên phải)</h2>
           <div class="chips" id="stack"></div>
         </div>
         <h2 id="result-title"></h2>

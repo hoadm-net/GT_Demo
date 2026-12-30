@@ -93,7 +93,7 @@ Lặp lại ba quy tắc. Nếu có đỉnh còn ít hơn 2 cạnh, hoặc bị 
 
 | Đồ thị | Có chu trình Hamilton khi |
 |---|---|
-| Chu trình Cₙ, bánh xe Wₙ (n ≥ 3) | Luôn có |
+| Chu trình Cₙ (n ≥ 3), bánh xe Wₙ (n ≥ 4) | Luôn có |
 | Đầy đủ Kₙ, n ≥ 3 | Luôn có, gồm (n – 1)!/2 chu trình khác nhau |
 | Hai phía đầy đủ Kₘ,ₙ | m = n ≥ 2 |
 | Siêu khối Qₙ, n ≥ 2 | Luôn có |

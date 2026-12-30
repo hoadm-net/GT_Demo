@@ -7,7 +7,7 @@
 Khi chạy [BFS](../08-breadth-first-search/) từ s, ta thu được hai kết quả quan trọng:
 
 - **dist[v]** bằng đúng khoảng cách d(s, v).
-- **Cây BFS** gốc s, gồm các cạnh (parent[v], v). Đường đi từ s đến v trên cây này là một đường đi ít cạnh nhất từ s đến v.
+- **Cây BFS** gốc s, gồm các cạnh (pre[v], v). Đường đi từ s đến v trên cây này là một đường đi ít cạnh nhất từ s đến v.
 
 ## Giải thích chi tiết
 
@@ -16,7 +16,7 @@ Khi chạy [BFS](../08-breadth-first-search/) từ s, ta thu được hai kết 
 Chỉ cần thêm mảng dist vào thuật toán ở chủ đề 08:
 
 - Lúc đầu dist[s] = 0, các đỉnh khác có dist = ∞.
-- Khi từ u phát hiện đỉnh mới v, gán **dist[v] = dist[u] + 1** và **parent[v] = u**.
+- Khi từ u phát hiện đỉnh mới v, gán **dist[v] = dist[u] + 1** và **pre[v] = u**.
 
 Không cần mảng visited nữa: dist[v] = ∞ nghĩa là v chưa được đánh dấu.
 
@@ -37,11 +37,11 @@ Với đồ thị **có hướng**, cung (u, v) chỉ bảo đảm dist[v] ≤ d
 
 ### Tìm lại đường đi
 
-parent chỉ cho biết đỉnh đứng ngay trước, nên ta phải **lần ngược từ t về s**:
+pre chỉ cho biết đỉnh đứng ngay trước, nên ta phải **lần ngược từ t về s**:
 
 1. Nếu dist[t] = ∞ thì không có đường đi.
 2. Bắt đầu với path = [t].
-3. Khi đầu path chưa phải là s, thêm parent của đỉnh đó vào đầu path.
+3. Khi đầu path chưa phải là s, thêm pre của đỉnh đó vào đầu path.
 
 ### Những điều cần lưu ý
 
@@ -53,7 +53,7 @@ parent chỉ cho biết đỉnh đứng ngay trước, nên ta phải **lần ng
 
 | Công việc | Thời gian |
 |---|---|
-| BFS tính dist và parent, dùng danh sách kề | O(n + m) |
+| BFS tính dist và pre, dùng danh sách kề | O(n + m) |
 | Lần ngược một đường đi có k cạnh | O(k), không quá O(n) |
 
 Một lần BFS từ s cho khoảng cách đến **mọi** đỉnh. Muốn tìm đường đi từ s đến nhiều đỉnh đích, chỉ cần chạy BFS một lần. Bộ nhớ phụ là O(n).
@@ -65,24 +65,24 @@ Một lần BFS từ s cho khoảng cách đến **mọi** đỉnh. Muốn tìm 
 | v | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 |---|---|---|---|---|---|---|---|---|
 | dist | 0 | 1 | 1 | 2 | 2 | 2 | 3 | 3 |
-| parent | – | 0 | 0 | 1 | 1 | 2 | 3 | 5 |
+| pre | – | 0 | 0 | 1 | 1 | 2 | 3 | 5 |
 
 - Các lớp: {0}, {1, 2}, {3, 4, 5}, {6, 7}.
-- Đường đi đến 7: parent[7] = 5, parent[5] = 2, parent[2] = 0. Kết quả là **0 → 2 → 5 → 7**, gồm 3 cạnh.
+- Đường đi đến 7: pre[7] = 5, pre[5] = 2, pre[2] = 0. Kết quả là **0 → 2 → 5 → 7**, gồm 3 cạnh.
 - Đường đi đến 6 là 0 → 1 → 3 → 6. Ngoài ra còn 0 → 1 → 4 → 6 và 0 → 2 → 4 → 6 cũng có 3 cạnh, nhưng BFS chỉ trả về một đường.
 
 ### Cài đặt bằng C#
 
-Dùng -1 thay cho ∞ ở dist và cho "không có" ở parent:
+Dùng -1 thay cho ∞ ở dist và cho "không có" ở pre:
 
 ```csharp
-static (int[] Dist, int[] Parent) BFS(List<int>[] adj, int s)
+static (int[] Dist, int[] Pre) BFS(List<int>[] adj, int s)
 {
     int n = adj.Length;
     int[] dist = new int[n];
-    int[] parent = new int[n];
+    int[] pre = new int[n];
     Array.Fill(dist, -1);
-    Array.Fill(parent, -1);
+    Array.Fill(pre, -1);
 
     Queue<int> queue = new Queue<int>();
     dist[s] = 0;
@@ -95,20 +95,20 @@ static (int[] Dist, int[] Parent) BFS(List<int>[] adj, int s)
             if (dist[v] == -1)
             {
                 dist[v] = dist[u] + 1;
-                parent[v] = u;
+                pre[v] = u;
                 queue.Enqueue(v);
             }
         }
     }
-    return (dist, parent);
+    return (dist, pre);
 }
 
 // Trả về danh sách rỗng nếu không có đường đi đến t
-static List<int> GetPath(int[] dist, int[] parent, int t)
+static List<int> GetPath(int[] dist, int[] pre, int t)
 {
     List<int> path = new List<int>();
     if (dist[t] == -1) return path;
-    for (int v = t; v != -1; v = parent[v])
+    for (int v = t; v != -1; v = pre[v])
         path.Add(v);
     path.Reverse();      // đang theo thứ tự từ t về s
     return path;
@@ -119,14 +119,14 @@ Code thêm vào cuối rồi đảo ngược một lần, vì chèn vào đầu 
 
 ### Câu hỏi tự kiểm tra
 
-1. BFS từ s thăm được 12 đỉnh. Cây BFS có bao nhiêu cạnh?
+1. BFS từ s viếng thăm được 12 đỉnh. Cây BFS có bao nhiêu cạnh?
 2. Trong đồ thị vô hướng, có thể có cạnh nối một đỉnh ở lớp 1 với một đỉnh ở lớp 3 không?
 3. Cần tìm khoảng cách từ **mọi** đỉnh đến một đỉnh t trong đồ thị có hướng. Làm thế nào để chỉ chạy BFS một lần?
 
 <details>
 <summary>Đáp án</summary>
 
-1. 11 cạnh: mỗi đỉnh trừ s có đúng một cạnh nối với parent của nó.
+1. 11 cạnh: mỗi đỉnh trừ s có đúng một cạnh nối với pre của nó.
 2. Không. Nếu có cạnh đó, đỉnh ở lớp 3 chỉ cách s nhiều nhất 2 cạnh, nên phải thuộc lớp 2 trở xuống.
 3. Đảo chiều tất cả các cung rồi chạy BFS từ t. Đường đi từ t đến v trong đồ thị đảo chính là đường đi từ v đến t trong đồ thị gốc.
 
@@ -134,7 +134,7 @@ Code thêm vào cuối rồi đảo ngược một lần, vì chèn vào đầu 
 
 ## Demo
 
-Mở [demo.html](./demo.html) trực tiếp bằng trình duyệt, chọn đỉnh nguồn s và đỉnh đích t. Demo chạy qua hai giai đoạn: BFS tính dist và parent, sau đó lần ngược từ t về s.
+Mở [demo.html](./demo.html) trực tiếp bằng trình duyệt, chọn đỉnh nguồn s và đỉnh đích t. Demo chạy qua hai giai đoạn: BFS tính dist và pre, sau đó lần ngược từ t về s.
 
 Đánh dấu **"Xếp các đỉnh theo lớp"** để mỗi cột là một giá trị dist. Các đỉnh không đến được từ s nằm ở cột cuối cùng. Khi đó dễ thấy rằng trong đồ thị vô hướng, không cạnh nào nhảy qua một lớp.
 

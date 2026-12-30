@@ -4,8 +4,8 @@
 
 Để thuật toán xử lý được đồ thị, ta phải lưu đồ thị trong bộ nhớ. Cách trực tiếp nhất là dùng một **ma trận vuông n × n**, với n là số đỉnh: dòng u, cột v cho biết quan hệ từ u đến v.
 
-- **Ma trận kề** (adjacency matrix) cho biết **có cạnh hay không**.
-- **Ma trận trọng số** (weight matrix) cho biết **trọng số của cạnh**.
+- **Ma trận kề** (adjacency matrix) cho biết **có cạnh hay không**. Với đồ thị có trọng số, ô có cạnh ghi trọng số của cạnh đó.
+- **Ma trận trọng số** (weight matrix) cũng ghi trọng số, nhưng ô không có cạnh ghi ∞. Dạng này dùng cho các thuật toán tìm đường đi ngắn nhất.
 
 Tài liệu này xét đơn đồ thị, các đỉnh đánh số từ 0 đến n – 1.
 
@@ -28,7 +28,20 @@ a[u][v] = 0   nếu không có
 
 Tổng 2m ở đồ thị vô hướng chính là [định lý bắt tay](../03-vertex-degree/).
 
+### Ma trận kề của đồ thị có trọng số
+
+Với đồ thị có trọng số, ô a[u][v] ghi luôn **trọng số** của cạnh thay cho số 1:
+
+```
+a[u][v] = trọng số của cạnh   nếu có cạnh từ u đến v
+a[u][v] = 0                   nếu không có
+```
+
+Đây là cách ghi dùng trên lớp và trong bài thi khi đề yêu cầu biểu diễn đồ thị có trọng số bằng ma trận kề. Cách này mặc định rằng không có cạnh nào mang trọng số 0.
+
 ### Ma trận trọng số
+
+Các thuật toán tìm đường đi ngắn nhất cần phân biệt "không có cạnh" với "cạnh có trọng số 0", nên chúng dùng **ma trận trọng số**, trong đó ô không có cạnh ghi ∞:
 
 ```
 w[u][v] = trọng số của cạnh   nếu có cạnh từ u đến v
@@ -36,7 +49,7 @@ w[u][v] = 0                   nếu u = v
 w[u][v] = ∞                   nếu u ≠ v và không có cạnh
 ```
 
-**Vì sao dùng ∞ mà không dùng 0 khi không có cạnh?** Vì 0 có thể là trọng số hợp lệ, ví dụ một đoạn đường miễn phí. Ngoài ra, với bài toán đường đi ngắn nhất, ∞ mang đúng ý nghĩa "chưa đi được".
+Với bài toán đường đi ngắn nhất, ∞ mang đúng ý nghĩa "chưa đi được". [Thuật toán Floyd–Warshall](../19-floyd-warshall/) bắt đầu từ chính ma trận này.
 
 Trong C#, ∞ thường được thay bằng một hằng số rất lớn. Không nên dùng thẳng `int.MaxValue`, vì `int.MaxValue + 1` bị tràn số và trở thành số âm. Có thể dùng `int.MaxValue / 2`, khi đó cộng hai giá trị ∞ vẫn không bị tràn.
 
@@ -75,9 +88,20 @@ Các cạnh: 0–1, 0–2, 1–2, 1–3, 3–4 (đồ thị mẫu đầu tiên t
 
 Tổng toàn ma trận là 10 = 2 × 5 cạnh.
 
-### Ma trận trọng số của đồ thị có hướng
+### Đồ thị có hướng, có trọng số
 
 Các cung kèm trọng số: (0, 1): 4, (0, 2): 2, (1, 3): 5, (2, 1): 1, (2, 3): 8, (3, 0): 7 (đồ thị mẫu cuối cùng trong demo).
+
+**Ma trận kề**, ô không có cung ghi 0:
+
+| a | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|
+| **0** | 0 | 4 | 2 | 0 |
+| **1** | 0 | 0 | 0 | 5 |
+| **2** | 0 | 1 | 0 | 8 |
+| **3** | 7 | 0 | 0 | 0 |
+
+**Ma trận trọng số**, ô không có cung ghi ∞, đường chéo ghi 0:
 
 | w | 0 | 1 | 2 | 3 |
 |---|---|---|---|---|
@@ -161,4 +185,4 @@ Mở [demo.html](./demo.html) trực tiếp bằng trình duyệt.
 
 - **Dựng ma trận:** mỗi bước ghi một ô, nên thấy rõ đồ thị vô hướng phải ghi hai ô đối xứng cho mỗi cạnh.
 - **Tra cứu:** bấm một ô để kiểm tra có cạnh hay không, bấm tên dòng để tìm các đỉnh kề. Khi tra cứu, demo chuyển thẳng đến ma trận đã dựng xong.
-- **Đồ thị có trọng số:** chọn được ma trận kề hoặc ma trận trọng số để so sánh.
+- **Đồ thị có trọng số:** chọn ma trận kề không trọng số (0 và 1), ma trận kề có trọng số (ô không có cạnh ghi 0, theo quy ước trên lớp) hoặc ma trận trọng số (ô không có cạnh ghi ∞) để so sánh.

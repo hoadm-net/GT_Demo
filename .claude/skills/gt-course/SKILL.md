@@ -71,7 +71,7 @@ Không tự thêm, bớt hay đổi thứ tự chủ đề nếu người dùng 
 - [x] 30. `30-ford-fulkerson` — Thuật toán Ford–Fulkerson — Demo: có
 
 ### Tuần 12 — Ôn tập (ngoài 30 chủ đề)
-- [x] `review` — `README.md`: 24 câu hỏi có đáp án; `mock-exam.md`: đề thi thử tự luận 90 phút
+- [x] `review` — `README.md`: cấu trúc đề thi, trắc nghiệm, bài tự luận của lớp (đồ thị A–I) có lời giải; `mock-exam.md`: đề thi thử 90 phút, trắc nghiệm 30% + tự luận 70%, không dùng tài liệu
 
 ## Quy ước
 
@@ -79,13 +79,31 @@ Không tự thêm, bớt hay đổi thứ tự chủ đề nếu người dùng 
 - `README.md` gồm các mục: Khái niệm, Giải thích chi tiết, Độ phức tạp (nếu có), Ví dụ (mã C# khi có cài đặt), Demo (nếu có).
 - Demo dùng HTML/CSS/JS thuần, không framework, không CDN, không ES module, để mở được qua `file://`.
 - Xét các đỉnh kề theo nhãn tăng dần, để kết quả của demo khớp với bài giải tay.
+- Nội dung bám theo đề cương 2024. Không thêm thuật toán hay mục ngoài đề cương (đã bỏ Fleury, bao đóng bắc cầu, số nét vẽ, định lý Cayley).
+
+## Đồng bộ với bài giảng trên lớp (ThS. Huỳnh Thành Lộc)
+
+Bảng giải tay trong README, bảng theo dõi trong demo và lời giải ôn tập phải theo đúng mẫu trên lớp:
+
+- Thuật ngữ: "viếng thăm" (không viết "thăm"), mảng đỉnh trước tên là `pre`, chưa có đỉnh trước thì `pre = -1`.
+- BFS: Lần lặp | Xét đỉnh u | Queue đầu vòng lặp | Các đỉnh v kề u và chưa viếng thăm | Các đỉnh đã viếng thăm | Queue cuối vòng lặp. Có dòng Kh/tạo và Kết thúc.
+- DFS đệ quy: Call Stack DFS(u) | Đỉnh u | Các đỉnh đã viếng thăm | Đỉnh v kề u và chưa viếng thăm.
+- DFS dùng Stack: Lần lặp | u | Stack sau khi lấy u | Đánh dấu đã viếng thăm u | Các đỉnh v | Stack sau khi thêm. Đánh dấu khi lấy ra, thêm đỉnh kề theo thứ tự đảo ngược, stack ghi `đáy→đỉnh`, đỉnh bị bỏ qua ghi (*).
+- Dijkstra: Bước | Đỉnh min | mỗi đỉnh một cột ghi `(dist,pre)`. Dấu * là đỉnh min của bước kế tiếp, đỉnh đã chọn để trống, có dòng Kh/tạo và Kết quả.
+- Kruskal: danh sách cạnh `(u, v, w)` xếp tăng dần, ghi "Chọn (k)" hoặc "Không chọn vì tạo thành chu trình với các cạnh (i) và (j)".
+- Prim: Lần lặp | Các cạnh được xét | Cạnh được chọn | Các đỉnh v ∈ T | T, cạnh ghi `(u,v,w)`.
+- Euler: thuật toán Hierholzer dùng Stack, bảng Stack | u | v | eulerStack.
+- Floyd–Warshall: ma trận `pre`, khởi tạo `pre[i][j] = i`, cập nhật `pre[i][j] = pre[k][j]`.
+- Ma trận kề của đồ thị có trọng số: ô không có cạnh ghi 0. Ma trận trọng số với ∞ chỉ dùng cho đường đi ngắn nhất.
+- Bánh xe Wₙ có tổng cộng n đỉnh.
+- Đề thi: 90 phút, không dùng tài liệu; trắc nghiệm 30% (trừ luồng, Bellman–Ford, Floyd–Warshall), tự luận 70% (biểu diễn đồ thị, BFS/DFS, Dijkstra, Euler). Đồ thị trong đề dùng nhãn chữ, xét theo alphabet.
 
 ## Phần dùng chung trong `assets/`
 
 - `style.css`: giao diện; trạng thái đỉnh `current`, `waiting`, `done`; trạng thái cạnh `current`, `tree`, `back`, `forward`, `cross`.
 - `graph.js`: `Graph.parse(text, directed)`, `graph.adjacency()`, và `GraphView` (vẽ SVG, kéo thả đỉnh, cung có hướng, trọng số, ghi chú `note` cạnh đỉnh), `treeLayout` (vị trí vẽ rừng DFS), `treePath` (đường đi trong cây khung).
 - `player.js`: `Player` (tiến, lùi, chạy tự động, tốc độ, phím ← →).
-- `ui.js`: `$`, `el`, `renderChips`, `renderVertexTable`, `renderCode`, `renderRounds` (bảng từng vòng của Dijkstra, Bellman–Ford, Prim), `checkWeighted` (mọi cạnh phải có trọng số), `checkNetwork` (mạng: có hướng, khả năng thông qua nguyên không âm), `checkSignedWeights` (kiểm tra đồ thị có thể có trọng số âm), và `setupGraphInput` (đồ thị mẫu, tự nhập đồ thị).
+- `ui.js`: `$`, `el`, `renderChips`, `renderVertexTable`, `renderCode`, `renderRounds` (bảng `(dist,pre)` từng bước của Dijkstra, Bellman–Ford), `renderTrace` (bảng theo dõi theo mẫu trên lớp, dùng ở BFS, DFS, Kruskal, Prim, Euler), `checkWeighted` (mọi cạnh phải có trọng số), `checkNetwork` (mạng: có hướng, khả năng thông qua nguyên không âm), `checkSignedWeights` (kiểm tra đồ thị có thể có trọng số âm), và `setupGraphInput` (đồ thị mẫu, tự nhập đồ thị).
 
 Trong `demo.js`, thuật toán là một hàm thuần trả về mảng các bước. Mỗi bước là bản sao đầy đủ của trạng thái, kèm `line` (dòng mã giả) và `text` (lời giải thích). Hàm `render(step, last)` chỉ vẽ lại theo bước đó.
 

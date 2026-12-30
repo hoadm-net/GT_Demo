@@ -8,7 +8,7 @@
 </head>
 <body>
   <h1>Tìm kiếm theo chiều rộng (BFS)</h1>
-  <p class="subtitle">Từ đỉnh nguồn, BFS thăm các đỉnh theo từng lớp từ gần đến xa nhờ hàng đợi. Kéo các đỉnh để sắp xếp lại hình vẽ.</p>
+  <p class="subtitle">Từ đỉnh nguồn, BFS viếng thăm các đỉnh theo từng lớp từ gần đến xa nhờ hàng đợi. Kéo các đỉnh để sắp xếp lại hình vẽ.</p>
 
   <div class="panel controls">
     <label>Đồ thị mẫu <select id="preset"></select></label>
@@ -22,12 +22,16 @@
         <div class="status" id="status" aria-live="polite"></div>
         <svg id="graph"></svg>
         <div class="legend">
-          <span>Chưa thăm</span>
+          <span>Chưa viếng thăm</span>
           <span class="waiting">Trong hàng đợi</span>
           <span class="current">Đang xét</span>
           <span class="done">Đã xử lý xong</span>
           <span class="tree">Cạnh của cây BFS</span>
         </div>
+      </div>
+      <div class="panel">
+        <h2>Bảng theo dõi (theo mẫu giải tay trên lớp)</h2>
+        <div class="table-scroll"><table id="trace"></table></div>
       </div>
       <details class="panel" id="graph-input"></details>
     </div>
@@ -36,9 +40,9 @@
       <div class="panel">
         <h2>Hàng đợi Q (đầu hàng ở bên trái)</h2>
         <div class="chips" id="queue"></div>
-        <h2>Thứ tự thăm</h2>
+        <h2>Thứ tự viếng thăm</h2>
         <div class="chips" id="order"></div>
-        <h2>Mảng visited và parent</h2>
+        <h2>Mảng visited và pre</h2>
         <div class="table-scroll"><table id="table"></table></div>
       </div>
       <div class="panel">

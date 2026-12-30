@@ -1,12 +1,12 @@
 const CODE = [
   'BellmanFord(G, s)',
-  '  for each v: dist[v] = ∞; parent[v] = null',
+  '  for each v: dist[v] = ∞; pre[v] = -1',
   '  dist[s] = 0',
   '  lặp n – 1 lượt',
   '    for each cạnh (u, v)',
   '      if dist[u] + w(u, v) < dist[v]',
   '        dist[v] = dist[u] + w(u, v)',
-  '        parent[v] = u',
+  '        pre[v] = u',
   '    if lượt này không có dist nào giảm: return true',
   '  for each cạnh (u, v)',
   '    if dist[u] + w(u, v) < dist[v]',
@@ -52,8 +52,8 @@ function arcList(graph, reverse = false) {
 // ---- Thuật toán Bellman–Ford: xét một cung là một bước ----
 function bellmanFordSteps(graph, s, arcs) {
   const n = graph.vertices.length;
-  const label = new Map(graph.vertices.map(v => [v, { dist: Infinity, parent: null }]));
-  const via = new Map();      // v -> cạnh nối parent[v] với v
+  const label = new Map(graph.vertices.map(v => [v, { dist: Infinity, pre: null }]));
+  const via = new Map();      // v -> cạnh nối pre[v] với v
   const rounds = [];          // nhãn khi hết từng lượt, dòng đầu là lúc khởi tạo
   const steps = [];
   let changed = new Set();
@@ -67,7 +67,7 @@ function bellmanFordSteps(graph, s, arcs) {
   });
   const finish = (line, text, more) => snap(line, text, arcs.length, { live: null, ...more });
 
-  label.set(s, { dist: 0, parent: null });
+  label.set(s, { dist: 0, pre: null });
   rounds.push(row());
   snap([1, 2], `Khởi tạo: dist[${s}] = 0, các đỉnh khác có dist = ∞. Đồ thị có n = ${n} đỉnh, nên cần tối đa ${n - 1} lượt.`);
 
@@ -82,10 +82,10 @@ function bellmanFordSteps(graph, s, arcs) {
       const sum = `${dist(u)} + ${term(w)} = ${next}`;
       if (next < dist(v)) {
         const old = dist(v);
-        label.set(v, { dist: next, parent: u });
+        label.set(v, { dist: next, pre: u });
         via.set(v, edge);
         changed.add(v);
-        snap([5, 6, 7], `Cạnh (${u}, ${v}): ${sum} < ${show(old)}, nên dist[${v}] = ${next}, parent[${v}] = ${u}.`, k);
+        snap([5, 6, 7], `Cạnh (${u}, ${v}): ${sum} < ${show(old)}, nên dist[${v}] = ${next}, pre[${v}] = ${u}.`, k);
       } else {
         snap(5, `Cạnh (${u}, ${v}): ${sum} không nhỏ hơn dist[${v}] = ${dist(v)}, giữ nguyên.`, k);
       }
@@ -116,14 +116,14 @@ function bellmanFordSteps(graph, s, arcs) {
 }
 
 // Tìm chu trình âm từ một cung (u, v) vẫn nới lỏng được sau n – 1 lượt:
-// đi ngược parent n bước để chắc chắn đã vào chu trình, rồi đi hết một vòng.
+// đi ngược pre n bước để chắc chắn đã vào chu trình, rồi đi hết một vòng.
 function negativeCycle(n, label, via, { u, v, edge }) {
-  const parent = x => (x === v ? u : label.get(x).parent);
+  const pre = x => (x === v ? u : label.get(x).pre);
   const edgeTo = x => (x === v ? edge : via.get(x));
   let x = v;
-  for (let i = 0; i < n; i++) x = parent(x);
+  for (let i = 0; i < n; i++) x = pre(x);
   const vertices = [], edges = [];
-  for (let y = x; vertices.length === 0 || y !== x; y = parent(y)) {
+  for (let y = x; vertices.length === 0 || y !== x; y = pre(y)) {
     vertices.unshift(y);
     edges.push(edgeTo(y));
   }
@@ -133,7 +133,7 @@ function negativeCycle(n, label, via, { u, v, edge }) {
 function pathTo(labels, t) {
   const path = [];
   if (labels.get(t).dist === Infinity) return path;
-  for (let v = t; v !== null; v = labels.get(v).parent) path.unshift(v);
+  for (let v = t; v !== null; v = labels.get(v).pre) path.unshift(v);
   return path;
 }
 
@@ -163,7 +163,7 @@ function render(step, last) {
     el('span', `(${a.u}, ${a.v}): ${a.w}`, `chip ${i === step.k ? 'current' : i > step.k ? 'waiting' : ''}`)));
 
   const rows = step.live ? [...step.rounds, { ...step.live, v: arc?.v }] : step.rounds;
-  renderRounds($('rounds'), graph.vertices, rows, { title: 'Lượt', first: 0 });
+  renderRounds($('rounds'), graph.vertices, rows, { min: false, title: 'Lượt', first: 0 });
   renderCode($('code'), CODE, step.line);
 
   $('status').textContent = !last || step.cycle ? step.text : path.length

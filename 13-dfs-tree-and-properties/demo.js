@@ -1,13 +1,13 @@
 const CODE = [
   'DFS_ToanBo(G)',
-  '  time = 0; mọi đỉnh chưa thăm',
+  '  time = 0; mọi đỉnh chưa viếng thăm',
   '  for each đỉnh s',
-  '    if s chưa thăm: DFS(s)',
+  '    if s chưa viếng thăm: DFS(s)',
   ' ',
   'DFS(u)',
   '  time = time + 1; d[u] = time',
   '  for each đỉnh v kề với u',
-  '    if v chưa thăm: parent[v] = u; DFS(v)',
+  '    if v chưa viếng thăm: pre[v] = u; DFS(v)',
   '  time = time + 1; f[u] = time',
 ];
 
@@ -30,12 +30,12 @@ const PRESETS = [
 function timeSteps(graph) {
   const adj = graph.adjacency();
   const d = new Map(), f = new Map();
-  const parent = new Map(graph.vertices.map(v => [v, null]));
+  const pre = new Map(graph.vertices.map(v => [v, null]));
   const tree = new Set();
   const order = [], brackets = [], steps = [];
   let time = 0;
   const snap = (line, text, u = null) => steps.push({
-    line, text, u, time, d: new Map(d), f: new Map(f), parent: new Map(parent),
+    line, text, u, time, d: new Map(d), f: new Map(f), pre: new Map(pre),
     tree: new Set(tree), order: [...order], brackets: [...brackets],
   });
 
@@ -43,12 +43,12 @@ function timeSteps(graph) {
     d.set(u, ++time);
     order.push(u);
     brackets.push(`(${u}`);
-    const p = parent.get(u);
+    const p = pre.get(u);
     snap(p === null ? [3, 6] : [8, 6], `Thời điểm ${time}: bắt đầu ${u}, ` +
       (p === null ? `là gốc của một cây mới. d[${u}] = ${time}.` : `là con của ${p}. d[${u}] = ${time}.`), u);
     for (const { to: v, edge } of adj.get(u)) {
       if (d.has(v)) continue;
-      parent.set(v, u);
+      pre.set(v, u);
       tree.add(edge.id);
       dfs(v);
     }
@@ -57,9 +57,9 @@ function timeSteps(graph) {
     snap(9, `Thời điểm ${time}: đã xét hết các đỉnh kề, kết thúc ${u}. f[${u}] = ${time}.`, u);
   }
 
-  snap(1, 'Khởi tạo: time = 0, chưa đỉnh nào được thăm.');
+  snap(1, 'Khởi tạo: time = 0, chưa đỉnh nào được viếng thăm.');
   for (const s of graph.vertices) if (!d.has(s)) dfs(s);
-  const roots = graph.vertices.filter(v => parent.get(v) === null);
+  const roots = graph.vertices.filter(v => pre.get(v) === null);
   snap(null, `DFS hoàn tất tại thời điểm ${time} = 2 × ${graph.vertices.length}. ` + (roots.length === 1
     ? `Thu được một cây DFS gốc ${roots[0]}.`
     : `Thu được rừng DFS gồm ${roots.length} cây, gốc là ${roots.join(', ')}.`));
@@ -92,7 +92,7 @@ function render(step, last) {
   $('status').textContent = step.text;
   $('status').className = last ? 'status done' : 'status';
 
-  // Mỗi đỉnh một dòng, theo thứ tự thăm
+  // Mỗi đỉnh một dòng, theo thứ tự viếng thăm
   const total = 2 * graph.vertices.length;
   $('timeline').replaceChildren(...step.order.flatMap(v => {
     const from = step.d.get(v), to = step.f.get(v) ?? step.time;
@@ -113,8 +113,8 @@ function render(step, last) {
 
 function arrange() {
   if ($('as-tree').checked) {
-    const { order, parent } = player.steps.at(-1);
-    const { pos, bend } = treeLayout(order, parent, graph.edges);
+    const { order, pre } = player.steps.at(-1);
+    const { pos, bend } = treeLayout(order, pre, graph.edges);
     view.bend = bend;
     view.setGraph(graph, pos);
   } else {

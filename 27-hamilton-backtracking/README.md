@@ -17,13 +17,13 @@ Try(k)   // đã có X[0..k–1]; ban đầu X[0] = s, gọi Try(1)
     if k = n
         if X[n–1] kề với X[0]: ghi nhận chu trình X
         return
-    for each đỉnh v kề với X[k–1], v chưa thăm
-        X[k] = v; đánh dấu v đã thăm
+    for each đỉnh v kề với X[k–1], v chưa viếng thăm
+        X[k] = v; đánh dấu v đã viếng thăm
         Try(k + 1)
         bỏ đánh dấu v   // quay lui
 ```
 
-Trước khi gọi Try(1), gán X[0] = s và đánh dấu s đã thăm.
+Trước khi gọi Try(1), gán X[0] = s và đánh dấu s đã viếng thăm.
 
 - **Chọn s là đỉnh nào cũng được**, vì chu trình Hamilton đi qua mọi đỉnh. Chỉ cần thử một đỉnh bắt đầu, không cần thử cả n đỉnh.
 - **Nếu chỉ cần một chu trình**, dừng lại ngay khi ghi nhận được kết quả đầu tiên.
@@ -34,8 +34,8 @@ Thuật toán trông rất giống [DFS đệ quy](../11-dfs-recursive/), và kh
 
 | | DFS | Quay lui |
 |---|---|---|
-| Khi rời khỏi một đỉnh | **Giữ** dấu đã thăm | **Bỏ** dấu đã thăm |
-| Mỗi đỉnh được thăm | Tối đa 1 lần | Có thể rất nhiều lần, trong các đường đi khác nhau |
+| Khi rời khỏi một đỉnh | **Giữ** dấu đã viếng thăm | **Bỏ** dấu đã viếng thăm |
+| Mỗi đỉnh được viếng thăm | Tối đa 1 lần | Có thể rất nhiều lần, trong các đường đi khác nhau |
 | Trả lời câu hỏi | Đến được những đỉnh nào | Có những đường đi đơn nào |
 | Thời gian | O(n + m) | Hàm mũ trong trường hợp xấu nhất |
 
@@ -47,7 +47,7 @@ Có thể hình dung quá trình chạy như việc duyệt một cây. Gốc l�
 
 1. **Tìm được:** đủ n đỉnh và đỉnh cuối kề với s.
 2. **Không khép được:** đủ n đỉnh nhưng đỉnh cuối không kề với s.
-3. **Bị kẹt:** chưa đủ n đỉnh mà mọi đỉnh kề đều đã thăm.
+3. **Bị kẹt:** chưa đủ n đỉnh mà mọi đỉnh kề đều đã viếng thăm.
 
 ### Tìm đường đi Hamilton
 
@@ -65,8 +65,8 @@ Không dừng ở kết quả đầu tiên mà thử cho hết. Với đồ th�
 Các cách sau không làm thay đổi trường hợp xấu nhất, nhưng thường giúp chạy nhanh hơn rất nhiều:
 
 - **Kiểm tra trước:** nếu đồ thị không liên thông, có đỉnh bậc nhỏ hơn 2 hoặc có đỉnh khớp, kết luận ngay là không có chu trình. Chọn s là đỉnh có bậc nhỏ để cây tìm kiếm hẹp ngay từ gốc.
-- **Giữ đường về:** khi chưa đủ n đỉnh, nếu mọi đỉnh kề với s đều đã thăm thì không thể quay về s được nữa, lùi lại ngay.
-- **Ưu tiên đỉnh khó:** trong các đỉnh kề chưa thăm, thử trước đỉnh còn ít lựa chọn nhất. Đây là quy tắc Warnsdorff, nổi tiếng với bài toán mã đi tuần.
+- **Giữ đường về:** khi chưa đủ n đỉnh, nếu mọi đỉnh kề với s đều đã viếng thăm thì không thể quay về s được nữa, lùi lại ngay.
+- **Ưu tiên đỉnh khó:** trong các đỉnh kề chưa viếng thăm, thử trước đỉnh còn ít lựa chọn nhất. Đây là quy tắc Warnsdorff, nổi tiếng với bài toán mã đi tuần.
 
 ## Độ phức tạp
 
@@ -190,8 +190,8 @@ Không cần xóa x[k] khi quay lui, vì giá trị mới sẽ ghi đè lên. Ri
 <summary>Đáp án</summary>
 
 1. Chu trình Hamilton qua mọi đỉnh, nên có thể xem bất kỳ đỉnh nào là đỉnh đầu. Đường đi thì có hai đầu cố định: với hai tam giác chung một đỉnh, không có đường đi Hamilton nào bắt đầu từ đỉnh chung đó.
-2. Không. Sau lần thử 0, 1, 2, 3, 4, cả 5 đỉnh đều giữ dấu đã thăm, nên không còn đỉnh nào để thử tiếp.
-3. Các đỉnh kề với 0 là 1 và 2. Ở nhánh 0, 1, 2 thì cả hai đã thăm mà mới có 3 đỉnh, nên dừng ngay, không cần thử 3 và 4. Ở nhánh 0, 1, 3, 2 cũng vậy.
+2. Không. Sau lần thử 0, 1, 2, 3, 4, cả 5 đỉnh đều giữ dấu đã viếng thăm, nên không còn đỉnh nào để thử tiếp.
+3. Các đỉnh kề với 0 là 1 và 2. Ở nhánh 0, 1, 2 thì cả hai đã viếng thăm mà mới có 3 đỉnh, nên dừng ngay, không cần thử 3 và 4. Ở nhánh 0, 1, 3, 2 cũng vậy.
 4. Dùng điều kiện cần. Bỏ hai đỉnh 0 và 1 thì còn 3 thành phần, kết luận được ngay. Quay lui phải thử hết mọi khả năng, và với Kₙ,ₙ₊₁ khi n lớn thì không thể chờ được.
 
 </details>

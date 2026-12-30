@@ -30,20 +30,25 @@
         <svg id="graph"></svg>
         <div class="legend">
           <span>Chưa đến</span>
-          <span class="waiting">Trong ngăn xếp, chưa thăm</span>
+          <span class="waiting">Trong ngăn xếp, chưa viếng thăm</span>
           <span class="current">Vừa lấy ra</span>
-          <span class="done">Đã thăm</span>
-          <span class="tree">Cạnh (parent[v], v)</span>
+          <span class="done">Đã viếng thăm</span>
+          <span class="tree">Cạnh (pre[v], v)</span>
         </div>
+      </div>
+      <div class="panel">
+        <h2>Bảng theo dõi (theo mẫu giải tay trên lớp)</h2>
+        <div class="table-scroll"><table id="trace"></table></div>
+        <p class="hint" style="margin-bottom: 0">Stack ghi từ đáy đến đỉnh (→ Top). Dấu (*): đỉnh đã được viếng thăm từ trước nên bị bỏ qua.</p>
       </div>
       <details class="panel" id="graph-input"></details>
     </div>
 
     <div>
       <div class="panel">
-        <h2>Thứ tự thăm</h2>
+        <h2>Thứ tự viếng thăm</h2>
         <div class="chips" id="order"></div>
-        <h2>Mảng visited và parent</h2>
+        <h2>Mảng visited và pre</h2>
         <div class="table-scroll"><table id="table"></table></div>
       </div>
       <div class="panel">

@@ -64,7 +64,7 @@ Giả sử không có chu trình âm đến được từ s.
 Cả Dijkstra và Bellman–Ford đều dựa trên cùng một thao tác. Ta lưu:
 
 - **dist[v]**: trọng số nhỏ nhất **đã biết** của đường đi từ s đến v. Ban đầu dist[s] = 0, các đỉnh khác bằng ∞.
-- **parent[v]**: đỉnh đứng ngay trước v trên đường đi đó.
+- **pre[v]**: đỉnh đứng ngay trước v trên đường đi đó.
 
 **Nới lỏng cạnh (u, v)** là kiểm tra xem đi qua u có giúp đến v ngắn hơn không:
 
@@ -72,14 +72,14 @@ Cả Dijkstra và Bellman–Ford đều dựa trên cùng một thao tác. Ta l�
 Relax(u, v)
     if dist[u] + w(u, v) < dist[v]
         dist[v] = dist[u] + w(u, v)
-        parent[v] = u
+        pre[v] = u
 ```
 
 Trong suốt quá trình nới lỏng, luôn có **dist[v] ≥ δ(s, v)**, vì mỗi giá trị hữu hạn của dist[v] đều là trọng số của một đường đi có thật. Thuật toán chỉ cần nới lỏng đủ để dist giảm xuống đúng bằng δ. Các thuật toán khác nhau ở **thứ tự và số lần** nới lỏng các cạnh.
 
 ### Cây đường đi ngắn nhất
 
-Khi thuật toán kết thúc, các cạnh (parent[v], v) tạo thành **cây đường đi ngắn nhất** gốc s, là các cạnh xanh lá trong hình đầu tiên. Đường đi từ s đến v trên cây là một đường đi ngắn nhất. Muốn lấy đường đi, ta lần ngược parent từ v về s, giống như với BFS.
+Khi thuật toán kết thúc, các cạnh (pre[v], v) tạo thành **cây đường đi ngắn nhất** gốc s, là các cạnh xanh lá trong hình đầu tiên. Đường đi từ s đến v trên cây là một đường đi ngắn nhất. Muốn lấy đường đi, ta lần ngược pre từ v về s, giống như với BFS.
 
 ### Chọn thuật toán nào?
 
@@ -99,18 +99,18 @@ Khi thuật toán kết thúc, các cạnh (parent[v], v) tạo thành **cây đ
 | v | 0 | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|---|
 | δ(0, v) | 0 | 3 | 2 | 8 | 9 | 12 |
-| parent | – | 2 | 0 | 1 | 2 | 4 |
+| pre | – | 2 | 0 | 1 | 2 | 4 |
 
-Ví dụ với đỉnh 5: parent[5] = 4, parent[4] = 2, parent[2] = 0. Đường ngắn nhất là 0 → 2 → 4 → 5, trọng số 2 + 7 + 3 = 12.
+Ví dụ với đỉnh 5: pre[5] = 4, pre[4] = 2, pre[2] = 0. Đường ngắn nhất là 0 → 2 → 4 → 5, trọng số 2 + 7 + 3 = 12.
 
 ### Nới lỏng vài cạnh đầu tiên
 
 | Cạnh | Kiểm tra | Kết quả |
 |---|---|---|
-| (0, 1) | 0 + 4 < ∞ | dist[1] = 4, parent[1] = 0 |
-| (0, 2) | 0 + 2 < ∞ | dist[2] = 2, parent[2] = 0 |
-| (2, 1) | 2 + 1 < 4 | dist[1] = 3, parent[1] = 2 |
-| (1, 3) | 3 + 5 < ∞ | dist[3] = 8, parent[3] = 1 |
+| (0, 1) | 0 + 4 < ∞ | dist[1] = 4, pre[1] = 0 |
+| (0, 2) | 0 + 2 < ∞ | dist[2] = 2, pre[2] = 0 |
+| (2, 1) | 2 + 1 < 4 | dist[1] = 3, pre[1] = 2 |
+| (1, 3) | 3 + 5 < ∞ | dist[3] = 8, pre[3] = 1 |
 | (2, 3) | 2 + 8 < 8 sai | Không đổi |
 
 Nếu nới lỏng (1, 3) **trước** (2, 1) thì dist[3] = 4 + 5 = 9, và phải nới lỏng (1, 3) thêm một lần nữa mới được 8. Đây là lý do thứ tự nới lỏng rất quan trọng.
@@ -123,12 +123,12 @@ Phép nới lỏng với INF = `int.MaxValue / 2`, như ở [chủ đề 05](../
 const int INF = int.MaxValue / 2;
 
 // Trả về true nếu dist[v] giảm
-static bool Relax(int u, int v, int w, int[] dist, int[] parent)
+static bool Relax(int u, int v, int w, int[] dist, int[] pre)
 {
     if (dist[u] == INF) return false;      // chưa đến được u
     if (dist[u] + w >= dist[v]) return false;
     dist[v] = dist[u] + w;
-    parent[v] = u;
+    pre[v] = u;
     return true;
 }
 ```

@@ -34,16 +34,6 @@ Trong ba tính chất "liên thông", "không có chu trình", "có n – 1 cạ
 
 Nếu G không liên thông, mỗi thành phần liên thông có một cây khung riêng. Gộp chúng lại ta được **rừng khung**, có n – c cạnh với c là số thành phần liên thông.
 
-### Một đồ thị có bao nhiêu cây khung?
-
-| Đồ thị | Số cây khung |
-|---|---|
-| Cây | 1 |
-| Chu trình Cₙ | n (bỏ một trong n cạnh) |
-| Đồ thị đầy đủ Kₙ | nⁿ⁻² (định lý Cayley), ví dụ K₅ có 125 |
-
-Số cây khung có thể rất lớn. Khi các cạnh có trọng số, không thể liệt kê hết để chọn cây tốt nhất. Đó là bài toán cây khung nhỏ nhất ở [chủ đề 21](../21-minimum-spanning-tree/).
-
 ### Cách 1: dùng BFS hoặc DFS
 
 Duyệt đồ thị từ một đỉnh s. Mỗi khi từ u đến được một đỉnh v **chưa được đánh dấu**, thêm cạnh (u, v) vào T.

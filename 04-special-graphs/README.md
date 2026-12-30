@@ -17,13 +17,13 @@ Một số đơn đồ thị vô hướng xuất hiện thường xuyên đến 
 | **Đầy đủ** (complete) | Kₙ, n ≥ 1 | Mỗi cặp đỉnh có đúng một cạnh | n | n(n – 1)/2 | n – 1 |
 | **Đường** (path) | Pₙ, n ≥ 2 | Các đỉnh nối liên tiếp, không khép kín | n | n – 1 | Hai đầu bậc 1, còn lại bậc 2 |
 | **Vòng** (cycle) | Cₙ, n ≥ 3 | Các đỉnh nối liên tiếp thành vòng khép kín | n | n | 2 |
-| **Bánh xe** (wheel) | Wₙ, n ≥ 3 | Cₙ thêm một đỉnh tâm nối với mọi đỉnh trên vòng | n + 1 | 2n | Tâm bậc n, còn lại bậc 3 |
+| **Bánh xe** (wheel) | Wₙ, n ≥ 4 | Cₙ₋₁ thêm một đỉnh tâm nối với mọi đỉnh trên vòng | n | 2(n – 1) | Tâm bậc n – 1, còn lại bậc 3 |
 | **Siêu khối** (hypercube) | Qₙ, n ≥ 1 | Đỉnh là chuỗi n bit, kề nhau khi khác đúng 1 bit | 2ⁿ | n · 2ⁿ⁻¹ | n |
 | **Hai phía đầy đủ** (complete bipartite) | Kₘ,ₙ | Mỗi đỉnh của phía m đỉnh nối với mọi đỉnh của phía n đỉnh | m + n | m · n | n ở phía m đỉnh, m ở phía n đỉnh |
 
 Đồ thị K₁,ₙ còn gọi là **đồ thị hình sao** (star).
 
-> Ký hiệu có thể khác giữa các tài liệu. Ở đây Wₙ có n đỉnh trên vòng, tức n + 1 đỉnh tất cả, nhưng có sách dùng Wₙ cho bánh xe có tổng cộng n đỉnh. Tương tự, có sách dùng Pₙ cho đường có n **cạnh**.
+> Ký hiệu có thể khác giữa các tài liệu. Ở đây Wₙ có **tổng cộng n đỉnh**, gồm tâm và n – 1 đỉnh trên vòng, nhưng có sách dùng Wₙ cho bánh xe có n đỉnh trên vòng, tức n + 1 đỉnh tất cả. Tương tự, có sách dùng Pₙ cho đường có n **cạnh**.
 
 Số cạnh trong bảng có thể suy ra từ [định lý bắt tay](../03-vertex-degree/). Ví dụ, Qₙ có 2ⁿ đỉnh, mỗi đỉnh bậc n, nên 2m = n · 2ⁿ, suy ra m = n · 2ⁿ⁻¹.
 
@@ -33,7 +33,7 @@ Số cạnh trong bảng có thể suy ra từ [định lý bắt tay](../03-ver
 
 - Luôn chính quy: Kₙ, Cₙ, Qₙ.
 - Kₘ,ₙ chính quy khi và chỉ khi m = n.
-- Wₙ chỉ chính quy khi n = 3, và W₃ chính là K₄.
+- Wₙ chỉ chính quy khi n = 4, và W₄ chính là K₄.
 
 ### 3. Đồ thị hai phía
 
@@ -80,7 +80,7 @@ Thuật toán kiểm tra tính hai phía bằng BFS được học ở tuần 3.
 
 1. Số cạnh của K₇: 7 · 6 / 2 = 21 trận.
 2. Không. Tổng bậc sẽ là 7 · 3 = 21, một số lẻ, trái với định lý bắt tay.
-3. W₅ có 6 đỉnh và 10 cạnh.
+3. W₅ có 5 đỉnh và 2 · 4 = 8 cạnh: 4 cạnh trên vòng và 4 cạnh nối với tâm.
 4. Cả hai đều là C₄: 4 đỉnh, 4 cạnh, nối thành một vòng.
 
 </details>

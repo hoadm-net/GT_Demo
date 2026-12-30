@@ -12,13 +12,13 @@ Dijkstra chọn khéo thứ tự nên mỗi cạnh chỉ cần nới lỏng mộ
 
 ```
 BellmanFord(G, s)
-    for each v: dist[v] = ∞; parent[v] = null
+    for each v: dist[v] = ∞; pre[v] = -1
     dist[s] = 0
     lặp n – 1 lượt
         for each cạnh (u, v)
             if dist[u] + w(u, v) < dist[v]
                 dist[v] = dist[u] + w(u, v)
-                parent[v] = u
+                pre[v] = u
         if lượt này không có dist nào giảm: return true
     for each cạnh (u, v)
         if dist[u] + w(u, v) < dist[v]
@@ -28,7 +28,7 @@ BellmanFord(G, s)
 
 Thuật toán gồm ba phần:
 
-1. **Khởi tạo** dist và parent như Dijkstra.
+1. **Khởi tạo** dist và pre như Dijkstra.
 2. **Nới lỏng** mọi cạnh, tối đa n – 1 lượt. Nếu một lượt không làm thay đổi gì thì các lượt sau cũng vậy, nên dừng sớm được.
 3. **Kiểm tra:** sau n – 1 lượt, nếu vẫn còn cạnh nới lỏng được thì có chu trình âm.
 
@@ -50,10 +50,10 @@ Nếu không có chu trình âm đến được từ s, luôn có đường ng�
 - **Không có chu trình âm đến được từ s:** sau n – 1 lượt, dist đã bằng δ. Theo bất đẳng thức tam giác, không cạnh nào nới lỏng được nữa.
 - **Có chu trình âm x₀ → x₁ → … → xₖ = x₀ đến được từ s:** giả sử không cạnh nào nới lỏng được, tức là dist[xᵢ₊₁] ≤ dist[xᵢ] + w(xᵢ, xᵢ₊₁) với mọi i. Cộng tất cả lại, các dist ở hai vế triệt tiêu, còn lại 0 ≤ tổng trọng số của chu trình. Điều này mâu thuẫn với chu trình âm. Vậy luôn còn ít nhất một cạnh nới lỏng được.
 
-**Tìm ra chu trình đó.** Giả sử cạnh (u, v) vẫn nới lỏng được sau n – 1 lượt. Gán parent[v] = u, rồi:
+**Tìm ra chu trình đó.** Giả sử cạnh (u, v) vẫn nới lỏng được sau n – 1 lượt. Gán pre[v] = u, rồi:
 
-1. Từ v, đi ngược parent **n bước**. Đỉnh x đến được chắc chắn nằm trên chu trình.
-2. Từ x, tiếp tục đi ngược parent cho đến khi gặp lại x. Các đỉnh đã đi qua, đọc ngược lại, là một chu trình âm.
+1. Từ v, đi ngược pre **n bước**. Đỉnh x đến được chắc chắn nằm trên chu trình.
+2. Từ x, tiếp tục đi ngược pre cho đến khi gặp lại x. Các đỉnh đã đi qua, đọc ngược lại, là một chu trình âm.
 
 Không thể bắt đầu ghi ngay từ v, vì v có thể nằm ngoài chu trình và chỉ bị ảnh hưởng bởi nó.
 
@@ -105,22 +105,22 @@ Khi mọi trọng số không âm, nên dùng Dijkstra vì nhanh hơn.
 
 | Cạnh | Kiểm tra | Kết quả |
 |---|---|---|
-| (0, 1) | 0 + 6 < ∞ | dist[1] = 6, parent[1] = 0 |
-| (0, 2) | 0 + 7 < ∞ | dist[2] = 7, parent[2] = 0 |
-| (1, 3) | 6 + 5 < ∞ | dist[3] = 11, parent[3] = 1 |
-| (1, 4) | 6 + (–4) < ∞ | dist[4] = 2, parent[4] = 1 |
-| (2, 3) | 7 + (–3) < 11 | dist[3] = 4, parent[3] = 2 |
-| (3, 1) | 4 + (–2) < 6 | dist[1] = 2, parent[1] = 3 |
+| (0, 1) | 0 + 6 < ∞ | dist[1] = 6, pre[1] = 0 |
+| (0, 2) | 0 + 7 < ∞ | dist[2] = 7, pre[2] = 0 |
+| (1, 3) | 6 + 5 < ∞ | dist[3] = 11, pre[3] = 1 |
+| (1, 4) | 6 + (–4) < ∞ | dist[4] = 2, pre[4] = 1 |
+| (2, 3) | 7 + (–3) < 11 | dist[3] = 4, pre[3] = 2 |
+| (3, 1) | 4 + (–2) < 6 | dist[1] = 2, pre[1] = 3 |
 | (4, 3) | 2 + 7 < 4 sai | Không đổi |
 
-**Bảng tổng hợp**, mỗi ô ghi dist (parent) khi hết lượt, chữ đậm là giá trị vừa giảm:
+**Bảng tổng hợp**, mỗi ô ghi (dist,pre) khi hết lượt, chưa có đỉnh trước thì pre = -1, chữ đậm là giá trị vừa giảm:
 
 | Lượt | 0 | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|---|
-| 0 | 0 | ∞ | ∞ | ∞ | ∞ |
-| 1 | 0 | **2 (3)** | **7 (0)** | **4 (2)** | **2 (1)** |
-| 2 | 0 | 2 (3) | 7 (0) | 4 (2) | **–2 (1)** |
-| 3 | 0 | 2 (3) | 7 (0) | 4 (2) | –2 (1) |
+| 0 | (0,-1) | (∞,-1) | (∞,-1) | (∞,-1) | (∞,-1) |
+| 1 | (0,-1) | **(2,3)** | **(7,0)** | **(4,2)** | **(2,1)** |
+| 2 | (0,-1) | (2,3) | (7,0) | (4,2) | **(–2,1)** |
+| 3 | (0,-1) | (2,3) | (7,0) | (4,2) | (–2,1) |
 
 - Sau lượt 1, dist[4] = 2 được tính từ giá trị cũ dist[1] = 6. Lượt 2 sửa lại thành 2 + (–4) = –2.
 - Lượt 3 không thay đổi gì, nên dừng sớm, không cần lượt 4.
@@ -132,11 +132,11 @@ Các cung (0, 1): 4, (1, 2): 3, (2, 3): –6, (3, 1): 2, (3, 4): 5, với s = 0.
 
 | Lượt | 0 | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|---|
-| 0 | 0 | ∞ | ∞ | ∞ | ∞ |
-| 1 | 0 | 3 (3) | 7 (1) | 1 (2) | 6 (3) |
-| 2 | 0 | 2 (3) | 6 (1) | 0 (2) | 5 (3) |
-| 3 | 0 | 1 (3) | 5 (1) | –1 (2) | 4 (3) |
-| 4 | 0 | 0 (3) | 4 (1) | –2 (2) | 3 (3) |
+| 0 | (0,-1) | (∞,-1) | (∞,-1) | (∞,-1) | (∞,-1) |
+| 1 | (0,-1) | (3,3) | (7,1) | (1,2) | (6,3) |
+| 2 | (0,-1) | (2,3) | (6,1) | (0,2) | (5,3) |
+| 3 | (0,-1) | (1,3) | (5,1) | (–1,2) | (4,3) |
+| 4 | (0,-1) | (0,3) | (4,1) | (–2,2) | (3,3) |
 
 Mỗi lượt, dist của các đỉnh 1, 2, 3, 4 đều giảm thêm 1 và không bao giờ ổn định. Sau n – 1 = 4 lượt, cạnh (1, 2) vẫn nới lỏng được vì 0 + 3 < 4, nên kết luận có chu trình âm.
 
@@ -148,12 +148,12 @@ Dùng danh sách cạnh như ở [chủ đề 07](../07-edge-list/). Với đồ
 const int INF = int.MaxValue / 2;
 
 // Trả về false nếu có chu trình âm đến được từ s
-static bool BellmanFord(int n, List<(int U, int V, int W)> edges, int s, out int[] dist, out int[] parent)
+static bool BellmanFord(int n, List<(int U, int V, int W)> edges, int s, out int[] dist, out int[] pre)
 {
     dist = new int[n];
-    parent = new int[n];
+    pre = new int[n];
     Array.Fill(dist, INF);
-    Array.Fill(parent, -1);
+    Array.Fill(pre, -1);
     dist[s] = 0;
 
     for (int pass = 1; pass <= n - 1; pass++)
@@ -164,7 +164,7 @@ static bool BellmanFord(int n, List<(int U, int V, int W)> edges, int s, out int
             if (dist[u] != INF && dist[u] + w < dist[v])
             {
                 dist[v] = dist[u] + w;
-                parent[v] = u;
+                pre[v] = u;
                 changed = true;
             }
         }
@@ -182,18 +182,18 @@ static bool BellmanFord(int n, List<(int U, int V, int W)> edges, int s, out int
 Lấy ra một chu trình âm, gọi sau khi `BellmanFord` trả về false:
 
 ```csharp
-static List<int> FindNegativeCycle(int n, List<(int U, int V, int W)> edges, int[] dist, int[] parent)
+static List<int> FindNegativeCycle(int n, List<(int U, int V, int W)> edges, int[] dist, int[] pre)
 {
     foreach (var (u, v, w) in edges)
     {
         if (dist[u] == INF || dist[u] + w >= dist[v]) continue;
-        parent[v] = u;
+        pre[v] = u;
 
         int x = v;
-        for (int i = 0; i < n; i++) x = parent[x];   // chắc chắn vào trong chu trình
+        for (int i = 0; i < n; i++) x = pre[x];   // chắc chắn vào trong chu trình
 
         List<int> cycle = new List<int> { x };
-        for (int y = parent[x]; y != x; y = parent[y]) cycle.Add(y);
+        for (int y = pre[x]; y != x; y = pre[y]) cycle.Add(y);
         cycle.Reverse();
         return cycle;
     }

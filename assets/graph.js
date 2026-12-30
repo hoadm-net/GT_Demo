@@ -194,8 +194,8 @@ class GraphView {
   }
 }
 
-// Vị trí để vẽ rừng DFS: gốc ở trên cùng, các con xếp từ trái sang phải theo thứ tự thăm.
-// order: các đỉnh theo thứ tự thăm; parent: Map đỉnh -> đỉnh cha hoặc null; edges: các cạnh của đồ thị.
+// Vị trí để vẽ rừng DFS: gốc ở trên cùng, các con xếp từ trái sang phải theo thứ tự viếng thăm.
+// order: các đỉnh theo thứ tự viếng thăm; parent: Map đỉnh -> đỉnh cha hoặc null; edges: các cạnh của đồ thị.
 // Trả về { pos, bend }: gán bend cho GraphView để cạnh ngoài cây uốn cong, không đè lên đỉnh khác.
 function treeLayout(order, parent, edges) {
   const children = new Map(order.map(v => [v, []]));

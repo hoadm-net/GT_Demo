@@ -79,17 +79,8 @@ Cách chứng minh giống như trên: mỗi lần ghé một đỉnh dùng mộ
 | Chu trình Cₙ | 2 | Luôn có |
 | Đầy đủ Kₙ, n ≥ 3 | n – 1 | n lẻ |
 | Hai phía đầy đủ Kₘ,ₙ | m và n | m và n đều chẵn |
-| Bánh xe Wₙ | Trên vòng: 3, tâm: n | Không bao giờ |
+| Bánh xe Wₙ | Trên vòng: 3, tâm: n – 1 | Không bao giờ |
 | Cây có ít nhất 1 cạnh | Lá có bậc 1 | Không bao giờ |
-
-### Cần ít nhất bao nhiêu nét vẽ?
-
-Nếu đồ thị liên thông có **2k đỉnh bậc lẻ** với k ≥ 1, cần ít nhất **k** đường đi không lặp cạnh để phủ hết các cạnh, và k đường là đủ.
-
-- **Không thể ít hơn k:** mỗi đỉnh bậc lẻ phải là đầu mút của ít nhất một đường, mà mỗi đường chỉ có 2 đầu mút.
-- **k đường là đủ:** thêm k cạnh nối các đỉnh bậc lẻ theo từng cặp, ta được chu trình Euler. Bỏ k cạnh đó đi, chu trình tách thành tối đa k đường.
-
-Königsberg có 4 đỉnh bậc lẻ, nên cần ít nhất 2 lượt đi dạo.
 
 ## Độ phức tạp
 
@@ -112,7 +103,6 @@ Tổng cộng **O(n + m)**. Đây là điều đặc biệt: bài toán trông g
 
 - Một đường đi Euler của G₂, qua đủ 8 cạnh: 3, 1, 0, 2, 1, 4, 2, 3, 4.
 - G₁ là G₂ thêm đỉnh 5 nối với 3 và 4. Nối tiếp đường trên qua 5, ta được một chu trình Euler qua đủ 10 cạnh: 3, 1, 0, 2, 1, 4, 2, 3, 4, 5, 3.
-- G₃ là K₄. Cần ít nhất 2 nét để vẽ.
 
 ### Đồ thị có hướng
 

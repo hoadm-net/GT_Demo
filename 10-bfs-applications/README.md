@@ -6,7 +6,7 @@ Nhiều bài toán trông rất khác nhau nhưng đều giải được bằng 
 
 | Bài toán | Thay đổi so với BFS cơ bản | Demo |
 |---|---|---|
-| Tìm các **thành phần liên thông** | Chạy lại BFS từ mỗi đỉnh chưa được thăm, ghi số hiệu thành phần | [components.html](./components.html) |
+| Tìm các **thành phần liên thông** | Chạy lại BFS từ mỗi đỉnh chưa được viếng thăm, ghi số hiệu thành phần | [components.html](./components.html) |
 | Kiểm tra **đồ thị hai phía** | Thay mảng visited bằng mảng màu, kiểm tra hai đầu của mỗi cạnh | [bipartite.html](./bipartite.html) |
 | Tìm đường ngắn nhất trong **mê cung** | Không lưu đồ thị, tính các đỉnh kề trực tiếp từ lưới | [maze.html](./maze.html) |
 
@@ -14,7 +14,7 @@ Nhiều bài toán trông rất khác nhau nhưng đều giải được bằng 
 
 ### 1. Thành phần liên thông
 
-Trong đồ thị vô hướng, một lần BFS từ s thăm đúng các đỉnh thuộc [thành phần liên thông](../02-graph-terminology/) chứa s. Muốn tìm tất cả các thành phần, ta duyệt lần lượt các đỉnh. Gặp đỉnh nào chưa thuộc thành phần nào thì tăng bộ đếm và chạy BFS từ đỉnh đó.
+Trong đồ thị vô hướng, một lần BFS từ s viếng thăm đúng các đỉnh thuộc [thành phần liên thông](../02-graph-terminology/) chứa s. Muốn tìm tất cả các thành phần, ta duyệt lần lượt các đỉnh. Gặp đỉnh nào chưa thuộc thành phần nào thì tăng bộ đếm và chạy BFS từ đỉnh đó.
 
 Kết quả là mảng **comp**, trong đó comp[v] là số hiệu thành phần chứa v. Sau khi có mảng này:
 

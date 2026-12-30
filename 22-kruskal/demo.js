@@ -63,6 +63,9 @@ class DisjointSet {
   }
 }
 
+// Các cột của bảng theo dõi, theo mẫu giải tay trên lớp
+const TRACE_HEAD = ['Bước 1: danh sách cạnh xếp tăng dần theo trọng số', 'Bước 2: lần lượt chọn cạnh không tạo thành chu trình'];
+
 // ---- Thuật toán Kruskal: xét một cạnh là một bước ----
 function kruskalSteps(graph) {
   const { vertices, edges } = graph;
@@ -72,13 +75,15 @@ function kruskalSteps(graph) {
   const steps = [];
   let list = edges;
   let k = -1;           // vị trí của cạnh đang xét trong list
+  let trace = [];       // các dòng của bảng theo dõi: [cạnh, kết quả]
   const snap = (line, text, edge = null, cycle = null) => steps.push({
-    line, text, list, k, edge, cycle, tree: [...tree],
+    line, text, list, k, edge, cycle, tree: [...tree], trace: trace.map(r => [...r]),
     parent: new Map(sets.parent), size: new Map(sets.size), root: new Map(vertices.map(v => [v, sets.root(v)])),
   });
 
   snap(0, 'Các cạnh đang theo thứ tự nhập vào.');
   list = [...edges].sort((a, b) => a.weight - b.weight);    // cùng trọng số thì giữ thứ tự nhập
+  trace = list.map(e => [`(${e.from}, ${e.to}, ${e.weight})`, '']);
   snap([1, 2], 'Xếp các cạnh theo trọng số tăng dần. Ban đầu T rỗng, mỗi đỉnh là một tập riêng.');
 
   for (const e of list) {
@@ -87,11 +92,15 @@ function kruskalSteps(graph) {
     const a = sets.find(e.from), b = sets.find(e.to);
     const finds = `Cạnh ${name(e)} trọng số ${e.weight}: Find(${e.from}) = ${a}, Find(${e.to}) = ${b}.`;
     if (a === b) {
+      const marks = treePath(tree, e.from, e.to).map(x => tree.indexOf(x) + 1).sort((x, y) => x - y).map(i => `(${i})`);
+      trace[k][1] = `Không chọn vì tạo thành chu trình với ${marks.length > 1 ? 'các ' : ''}cạnh ${
+        marks.length > 1 ? `${marks.slice(0, -1).join(', ')} và ${marks.at(-1)}` : marks[0]}`;
       snap(4, `${finds} Cùng một tập, chọn cạnh này sẽ tạo chu trình nên loại.`, e, treePath(tree, e.from, e.to));
       continue;
     }
     const keep = sets.union(a, b);
     tree.push(e);
+    trace[k][1] = `Chọn (${tree.length})${tree.length === n - 1 ? `. Đã chọn đủ ${n - 1} cạnh nên dừng thuật toán` : ''}`;
     snap([5, 6], `${finds} Hai tập khác nhau: chọn cạnh này và gộp thành tập có gốc ${keep}.`, e);
   }
 
@@ -130,6 +139,7 @@ function render(step, last) {
     ['Gốc', v => step.root.get(v)],
   ], v => (touched(v) ? 'current' : ''));
 
+  renderTrace($('trace'), TRACE_HEAD, step.trace, last, step.k);
   renderCode($('code'), CODE, step.line);
   $('status').textContent = step.text;
   $('status').className = `status ${last ? (step.tree.length === vertices.length - 1 ? 'done' : 'wrong') : ''}`;

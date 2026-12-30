@@ -22,27 +22,32 @@ const PRESETS = [
 
 const CODE = [
   'DFS(u)',
-  '  visited[u] = true; thăm u',
+  '  visited[u] = true; viếng thăm u',
   '  for each đỉnh v kề với u',
   '    if not visited[v]',
-  '      parent[v] = u',
+  '      pre[v] = u',
   '      DFS(v)',
   '  kết thúc DFS(u), quay lui',
 ];
+
+// Các cột của bảng theo dõi, theo mẫu giải tay trên lớp
+const TRACE_HEAD = ['Call Stack DFS(u)', 'Đỉnh u', 'Các đỉnh đã viếng thăm', 'Đỉnh v kề u và chưa viếng thăm (chọn đỉnh nhỏ nhất)'];
 
 // ---- Thuật toán DFS đệ quy: trả về danh sách các bước để minh họa ----
 function dfsSteps(graph, s) {
   const adj = graph.adjacency();
   const visited = new Map(graph.vertices.map(v => [v, false]));
-  const parent = new Map(graph.vertices.map(v => [v, null]));
+  const pre = new Map(graph.vertices.map(v => [v, null]));
   const frames = [];        // các lời gọi chưa kết thúc: { u, v } với v là đỉnh kề đang xét
   const order = [];
   const done = new Set();   // các đỉnh đã kết thúc lời gọi
   const tree = new Set();
   const steps = [];
+  const trace = [];         // các dòng của bảng theo dõi
+  const callStack = () => frames.map(f => f.u).join('→');
   const snap = (line, text, v = null, edge = null) => steps.push({
-    line, text, v, edge,
-    visited: new Map(visited), parent: new Map(parent), frames: frames.map(f => ({ ...f })),
+    line, text, v, edge, trace: trace.map(r => [...r]),
+    visited: new Map(visited), pre: new Map(pre), frames: frames.map(f => ({ ...f })),
     order: [...order], done: new Set(done), tree: new Set(tree),
   });
 
@@ -51,30 +56,36 @@ function dfsSteps(graph, s) {
     frames.push(frame);
     visited.set(u, true);
     order.push(u);
-    snap([0, 1], `Gọi DFS(${u}): đánh dấu và thăm ${u}.`, u);
+    let row = [callStack(), u, order.join(', '), '-'];   // mỗi lần đứng ở u là một dòng
+    trace.push(row);
+    snap([0, 1], `Gọi DFS(${u}): đánh dấu và viếng thăm ${u}.`, u);
     for (const { to: v, edge } of adj.get(u)) {
       frame.v = v;
       if (visited.get(v)) {
-        snap(3, `Trong DFS(${u}), xét ${v}: đã được thăm nên bỏ qua.`, v, edge.id);
+        snap(3, `Trong DFS(${u}), xét ${v}: đã được viếng thăm nên bỏ qua.`, v, edge.id);
         continue;
       }
-      parent.set(v, u);
+      pre.set(v, u);
       tree.add(edge.id);
-      snap([3, 4, 5], `Trong DFS(${u}), xét ${v}: chưa được thăm. Tạm dừng DFS(${u}) để gọi DFS(${v}).`, v, edge.id);
+      row[3] = v;
+      snap([3, 4, 5], `Trong DFS(${u}), xét ${v}: chưa được viếng thăm. Tạm dừng DFS(${u}) để gọi DFS(${v}).`, v, edge.id);
       dfs(v);
+      row = [callStack(), u, '-', '-'];                  // quay lui về u
+      trace.push(row);
     }
     frame.v = null;
     done.add(u);
-    snap(6, `Đã xét hết các đỉnh kề với ${u}, DFS(${u}) kết thúc. ` + (parent.get(u) === null
+    snap(6, `Đã xét hết các đỉnh kề với ${u}, DFS(${u}) kết thúc. ` + (pre.get(u) === null
       ? 'Đây là lời gọi đầu tiên.'
-      : `Quay lui về DFS(${parent.get(u)}).`));
+      : `Quay lui về DFS(${pre.get(u)}).`));
     frames.pop();
   }
 
-  snap(null, `Khởi tạo: chưa đỉnh nào được thăm. Sắp gọi DFS(${s}).`);
+  snap(null, `Khởi tạo: chưa đỉnh nào được viếng thăm. Sắp gọi DFS(${s}).`);
   dfs(s);
+  trace.push(['-', '', '', '']);
   const missed = graph.vertices.filter(v => !visited.get(v));
-  snap(null, `DFS hoàn tất. Thứ tự thăm: ${order.join(', ')}.` +
+  snap(null, `DFS hoàn tất. Thứ tự viếng thăm: ${order.join(', ')}.` +
     (missed.length ? ` Không đến được từ ${s}: ${missed.join(', ')}.` : ''));
   return steps;
 }
@@ -104,8 +115,9 @@ function render(step, last) {
   renderChips($('order'), step.order);
   renderVertexTable($('table'), graph.vertices, [
     ['visited', v => step.visited.get(v) ? 'T' : 'F'],
-    ['parent', v => step.parent.get(v) ?? '–'],
+    ['pre', v => step.pre.get(v) ?? -1],
   ], v => v === step.v ? 'current' : '');
+  renderTrace($('trace'), TRACE_HEAD, step.trace, last);
   renderCode($('code'), CODE, step.line);
 }
 

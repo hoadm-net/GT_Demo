@@ -46,12 +46,12 @@ const FAMILIES = [
     build: n => ({ edges: cycleEdges(n), pos: ring(n) }),
   },
   {
-    name: 'Đồ thị bánh xe Wₙ', title: (n) => `W${sub(n)}`, n: [3, 10, 6],
-    about: 'Lấy đồ thị vòng Cₙ, thêm đỉnh tâm 0 và nối tâm với mọi đỉnh trên vòng.',
-    vertices: ['n + 1', n => n + 1], size: ['2n', n => 2 * n],
+    name: 'Đồ thị bánh xe Wₙ', title: (n) => `W${sub(n)}`, n: [4, 11, 7],
+    about: 'Lấy đồ thị vòng Cₙ₋₁, thêm đỉnh tâm 0 và nối tâm với mọi đỉnh trên vòng. Tổng cộng có n đỉnh.',
+    vertices: ['n', n => n], size: ['2(n – 1)', n => 2 * (n - 1)],
     build: n => ({
-      edges: [...cycleEdges(n), ...range(1, n).map(i => [0, i])],
-      pos: { ...ring(n), 0: n === 3 ? [CX, CY + 5] : [CX, CY] },
+      edges: [...cycleEdges(n - 1), ...range(1, n - 1).map(i => [0, i])],
+      pos: { ...ring(n - 1), 0: n === 4 ? [CX, CY + 5] : [CX, CY] },
     }),
   },
   {

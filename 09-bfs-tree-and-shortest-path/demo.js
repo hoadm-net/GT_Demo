@@ -22,31 +22,31 @@ const PRESETS = [
 
 const CODE = [
   'BFS(G, s)',
-  '  for each v: dist[v] = ∞; parent[v] = null',
+  '  for each v: dist[v] = ∞; pre[v] = -1',
   '  dist[s] = 0; Enqueue(Q, s)',
   '  while Q khác rỗng',
   '    u = Dequeue(Q)',
   '    for each đỉnh v kề với u',
   '      if dist[v] = ∞',
-  '        dist[v] = dist[u] + 1; parent[v] = u',
+  '        dist[v] = dist[u] + 1; pre[v] = u',
   '        Enqueue(Q, v)',
   ' ',
   'DuongDi(s, t)',
   '  if dist[t] = ∞: return không có đường đi',
   '  path = [t]',
   '  while đầu path khác s',
-  '    thêm parent[đầu path] vào đầu path',
+  '    thêm pre[đầu path] vào đầu path',
   '  return path',
 ];
 
 const show = x => (x === Infinity ? '∞' : x);
 
-// ---- Giai đoạn 1: BFS tính dist và parent. Giai đoạn 2: lần ngược parent từ t về s ----
+// ---- Giai đoạn 1: BFS tính dist và pre. Giai đoạn 2: lần ngược pre từ t về s ----
 // Các đỉnh kề đã có dist được bỏ qua, không tạo bước riêng (xem chi tiết ở chủ đề 08).
 function pathSteps(graph, s, t) {
   const adj = graph.adjacency();
   const dist = new Map(graph.vertices.map(v => [v, Infinity]));
-  const parent = new Map(graph.vertices.map(v => [v, null]));
+  const pre = new Map(graph.vertices.map(v => [v, null]));
   const via = new Map();     // đỉnh v -> cạnh của cây BFS đi vào v
   const queue = [];
   const done = new Set();
@@ -54,7 +54,7 @@ function pathSteps(graph, s, t) {
   const steps = [];
   const snap = (line, text, u = null, v = null) => steps.push({
     line, text, u, v,
-    dist: new Map(dist), parent: new Map(parent), queue: [...queue], done: new Set(done), path: [...path],
+    dist: new Map(dist), pre: new Map(pre), queue: [...queue], done: new Set(done), path: [...path],
     tree: new Set([...via.values()].map(e => e.id)),
     pathEdges: new Set(path.slice(1).map(x => via.get(x).id)),
   });
@@ -72,10 +72,10 @@ function pathSteps(graph, s, t) {
       (fresh.length ? `Các đỉnh kề chưa có dist: ${fresh.map(x => x.to).join(', ')}.` : 'Không có đỉnh kề nào chưa có dist.'), u);
     for (const { to: v, edge } of fresh) {
       dist.set(v, dist.get(u) + 1);
-      parent.set(v, u);
+      pre.set(v, u);
       via.set(v, edge);
       queue.push(v);
-      snap([7, 8], `dist[${v}] = dist[${u}] + 1 = ${dist.get(v)}, parent[${v}] = ${u}. Đưa ${v} vào hàng đợi.`, u, v);
+      snap([7, 8], `dist[${v}] = dist[${u}] + 1 = ${dist.get(v)}, pre[${v}] = ${u}. Đưa ${v} vào hàng đợi.`, u, v);
     }
   }
 
@@ -88,8 +88,8 @@ function pathSteps(graph, s, t) {
   snap(12, `Lần ngược từ đỉnh đích ${t}.`, null, t);
   while (path[0] !== s) {
     const x = path[0];
-    path.unshift(parent.get(x));
-    snap(14, `parent[${x}] = ${path[0]}: thêm ${path[0]} vào đầu đường đi.`, null, x);
+    path.unshift(pre.get(x));
+    snap(14, `pre[${x}] = ${path[0]}: thêm ${path[0]} vào đầu đường đi.`, null, x);
   }
   snap(15, `Đường đi ít cạnh nhất từ ${s} đến ${t}: ${path.join(' → ')}, độ dài ${dist.get(t)}.`);
   return steps;
@@ -131,7 +131,7 @@ function render(step, last) {
   renderChips($('path'), step.path, 'current');
   renderVertexTable($('table'), graph.vertices, [
     ['dist', v => show(step.dist.get(v))],
-    ['parent', v => step.parent.get(v) ?? '–'],
+    ['pre', v => step.pre.get(v) ?? -1],
   ], v => v === step.v ? 'current' : '');
   renderCode($('code'), CODE, step.line);
 }
