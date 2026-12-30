@@ -1,33 +1,28 @@
 # Slide bài giảng
 
-Mỗi buổi học một bộ slide, theo đúng thứ tự các tuần trong đề cương.
+Mỗi buổi học một file PowerPoint, theo đúng thứ tự các tuần trong đề cương.
 
 | Tuần | Nội dung | Slide |
 |---|---|---|
-| 1 | Chương 1. Khái niệm về đồ thị | [week-01.html](./week-01.html) |
+| 1 | Chương 1. Khái niệm về đồ thị | [week-01.pptx](./week-01.pptx) |
 
 ## Cách dùng
 
-Mở file `.html` trực tiếp bằng trình duyệt.
+Mở file `.pptx` bằng PowerPoint và sửa như một file PowerPoint bình thường.
 
-| Phím | Tác dụng |
-|---|---|
-| → hoặc Space, bấm chuột | Slide kế tiếp, hoặc hiện bước kế tiếp (ví dụ đáp án bài tập) |
-| ← | Lùi lại |
-| Home, End | Về slide đầu, slide cuối |
-| N | Hiện hoặc ẩn ghi chú của giảng viên |
-| F | Toàn màn hình |
+- **Hình đồ thị** vẽ bằng hình khối của PowerPoint: kéo được từng đỉnh, đổi được màu và nhãn. Cạnh không tự dính vào đỉnh, nên khi dời đỉnh cần kéo lại đầu cạnh.
+- **Ghi chú giảng viên** nằm ở phần Notes của mỗi slide: gợi ý câu hỏi cho lớp và đáp án.
+- **Câu hỏi và bài tập** có slide đáp án riêng nằm ngay sau slide câu hỏi.
+- **Màu sắc** theo bảng màu chủ đề của file: đổi một lần ở Design > Variants > Colors.
 
-Để xuất PDF, dùng lệnh In của trình duyệt và chọn "Lưu thành PDF". Mỗi slide là một trang.
+## Sinh lại file từ mã nguồn
 
-Slide dùng hai phông chữ Be Vietnam Pro và Inter tải từ Google Fonts. Khi không có mạng, trình duyệt dùng phông có sẵn trên máy, nội dung không đổi.
-
-## Sửa nội dung
-
-Nội dung từng bộ slide nằm trong `src/wNN.py`, phần dùng chung (màu sắc, cỡ chữ, hàm vẽ đồ thị) nằm trong `src/lib.py`. Sau khi sửa, chạy lại để sinh file HTML:
+Nội dung từng tuần nằm trong `src/wNN.js`, phần dùng chung (bố cục, màu, hàm vẽ đồ thị) nằm trong `src/lib.js`.
 
 ```
-python3 slides/src/w01.py
+cd slides/src
+npm install
+node w01.js
 ```
 
-Thêm `--preview` để chụp ảnh thu nhỏ của mọi slide vào `src/build/` (cần Google Chrome).
+Chạy lại sẽ **ghi đè** file `.pptx` của tuần đó. Nếu đã sửa tay trong PowerPoint thì lưu bản sửa dưới tên khác trước.

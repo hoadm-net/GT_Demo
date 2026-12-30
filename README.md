@@ -62,7 +62,7 @@ Tài liệu và demo tương tác cho môn Thuật toán đồ thị (Graph Algo
 
 ## Slide bài giảng
 
-- [Slide theo từng tuần](./slides/): mở bằng trình duyệt, bấm phím mũi tên để chuyển slide
+- [Slide theo từng tuần](./slides/): mỗi buổi học một file PowerPoint
 
 ---
 

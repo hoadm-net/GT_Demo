@@ -1,0 +1,9 @@
+{
+  "name": "gt-slides",
+  "private": true,
+  "description": "Sinh slide PowerPoint cho môn Thuật toán đồ thị",
+  "dependencies": {
+    "jszip": "^3.10.1",
+    "pptxgenjs": "^4.0.1"
+  }
+}
