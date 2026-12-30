@@ -7,6 +7,7 @@ Mỗi buổi học một file PowerPoint, theo đúng thứ tự các tuần tro
 | 1 | Chương 1. Khái niệm về đồ thị | [week-01.pptx](./week-01.pptx) |
 | 2 | Chương 2. Biểu diễn đồ thị trên máy tính | [week-02.pptx](./week-02.pptx) |
 | 3 | Chương 3. Tìm kiếm trên đồ thị theo chiều rộng (BFS) | [week-03.pptx](./week-03.pptx) |
+| 4 | Chương 4. Tìm kiếm trên đồ thị theo chiều sâu (DFS) | [week-04.pptx](./week-04.pptx) |
 
 ## Cách dùng
 
