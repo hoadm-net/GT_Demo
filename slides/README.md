@@ -15,6 +15,7 @@ Mỗi buổi học một file PowerPoint, theo đúng thứ tự các tuần tro
 | 9 | Chương 7 (7.1). Đồ thị Euler | [week-09.pptx](./week-09.pptx) |
 | 10 | Chương 7 (7.2). Đồ thị Hamilton | [week-10.pptx](./week-10.pptx) |
 | 11 | Chương 8. Luồng cực đại trong mạng | [week-11.pptx](./week-11.pptx) |
+| 12 | Ôn tập cuối kỳ | [week-12.pptx](./week-12.pptx) |
 
 ## Cách dùng
 
