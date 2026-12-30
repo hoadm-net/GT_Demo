@@ -9,6 +9,7 @@ Mỗi buổi học một file PowerPoint, theo đúng thứ tự các tuần tro
 | 3 | Chương 3. Tìm kiếm trên đồ thị theo chiều rộng (BFS) | [week-03.pptx](./week-03.pptx) |
 | 4 | Chương 4. Tìm kiếm trên đồ thị theo chiều sâu (DFS) | [week-04.pptx](./week-04.pptx) |
 | 5 | Chương 5 (5.1 – 5.5). Đường đi ngắn nhất và thuật toán Dijkstra | [week-05.pptx](./week-05.pptx) |
+| 6 | Chương 5 (5.6 – 5.10). Thuật toán Bellman–Ford và Floyd–Warshall | [week-06.pptx](./week-06.pptx) |
 
 ## Cách dùng
 
