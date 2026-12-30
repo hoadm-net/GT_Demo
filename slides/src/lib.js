@@ -141,7 +141,7 @@ function makeTools(pres, C) {
         fontSize: 15, bold: true, color: dark ? 'FFFFFF' : C.text1, align: 'center', valign: 'middle', margin: 0, objectName: 'Đỉnh ' + k });
     }
     for (const [t, lx, ly] of labels)
-      slide.addText(t, { x: lx - 0.19, y: ly - 0.14, w: 0.38, h: 0.28, fill: { color: C.background1 }, fontSize: 13, bold: true, color: C.text1,
+      slide.addText(t, { x: lx - 0.15, y: ly - 0.12, w: 0.3, h: 0.24, fill: { color: C.background1 }, fontSize: 13, bold: true, color: C.text1,
         align: 'center', valign: 'middle', margin: 0, isTextBox: true, objectName: name('Trọng số') });
   }
 
@@ -150,12 +150,28 @@ function makeTools(pres, C) {
     return [l, [Math.round(cx + rad * Math.cos(a)), Math.round(cy + rad * Math.sin(a))]];
   }));
 
+  // Bảng. Mỗi ô: chuỗi ("**x**" là chữ đậm) hoặc { t, fill, bold, color }.
+  // o.headCol: cột đầu cũng là tiêu đề (dùng cho ma trận); o.align: căn chữ trong ô.
   function table(slide, rows, box, o = {}) {
-    const cell = (t, head) => ({ text: t, options: { bold: head || /^\*\*/.test(t), color: head ? C.text1 : C.text2, fill: { color: head ? C.background2 : C.background1 }, align: o.align || 'left' } });
-    const data = rows.map((r, i) => r.map(t => { const c = cell(t, i === 0 || (o.headCol && false)); c.text = t.replace(/\*\*/g, ''); return c; }));
-    slide.addTable(data, { ...box, fontSize: o.size || 18, border: { type: 'solid', color: 'C9D1DC', pt: 1 }, margin: [0.08, 0.12, 0.08, 0.12], valign: 'middle', objectName: name('Bảng') });
+    const data = rows.map((r, i) => r.map((c, j) => {
+      const cell = typeof c === 'string' ? { t: c } : c;
+      const head = i === 0 || (o.headCol && j === 0);
+      return { text: cell.t.replace(/\*\*/g, ''), options: {
+        bold: cell.bold ?? (head || /^\*\*/.test(cell.t)), color: cell.color || (head ? C.text1 : C.text2),
+        fill: { color: cell.fill || (head ? C.background2 : C.background1) }, align: o.align || 'left' } };
+    }));
+    slide.addTable(data, { ...box, fontSize: o.size || 18, border: { type: 'solid', color: 'C9D1DC', pt: 1 }, margin: o.margin || [0.08, 0.12, 0.08, 0.12], valign: 'middle', objectName: name('Bảng') });
   }
-  return { text, card, graph, ring, table };
+
+  // Khối mã nguồn: nền nhạt, chữ đơn cách. Dòng chú thích (bắt đầu bằng //) có màu nhạt hơn.
+  function code(slide, lines, box, o = {}) {
+    slide.addShape(pres.ShapeType.roundRect, { ...box, rectRadius: 0.1, fill: { color: C.background2 }, line: { color: C.background2, width: 0 }, objectName: name('Nền mã nguồn') });
+    const size = o.size || 14;
+    const all = lines.map((l, i) => ({ text: l.replace(/^ +/, m => '\u00A0'.repeat(m.length)) || '\u00A0', options: {
+      fontFace: 'Courier New', fontSize: size, color: /^\s*\/\//.test(l) ? C.text2 : C.text1, paraSpaceAfter: 0, breakLine: i < lines.length - 1 } }));
+    slide.addText(all, { x: box.x + 0.22, y: box.y + 0.18, w: box.w - 0.44, h: box.h - 0.36, margin: 0, valign: 'top', isTextBox: true, objectName: name('Mã nguồn') });
+  }
+  return { text, card, graph, ring, table, code };
 }
 
 // pptxgenjs không ghi được màu chủ đề: ghi file xong thì sửa bảng màu trong theme1.xml,

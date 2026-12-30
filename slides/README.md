@@ -5,6 +5,7 @@ Mỗi buổi học một file PowerPoint, theo đúng thứ tự các tuần tro
 | Tuần | Nội dung | Slide |
 |---|---|---|
 | 1 | Chương 1. Khái niệm về đồ thị | [week-01.pptx](./week-01.pptx) |
+| 2 | Chương 2. Biểu diễn đồ thị trên máy tính | [week-02.pptx](./week-02.pptx) |
 
 ## Cách dùng
 
@@ -22,7 +23,7 @@ Nội dung từng tuần nằm trong `src/wNN.js`, phần dùng chung (bố cụ
 ```
 cd slides/src
 npm install
-node w01.js
+node w01.js   # hoặc w02.js, ...
 ```
 
 Chạy lại sẽ **ghi đè** file `.pptx` của tuần đó. Nếu đã sửa tay trong PowerPoint thì lưu bản sửa dưới tên khác trước.
