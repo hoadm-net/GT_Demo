@@ -96,6 +96,7 @@ Bảng giải tay trong README, bảng theo dõi trong demo và lời giải ôn
 - Floyd–Warshall: ma trận `pre`, khởi tạo `pre[i][j] = i`, cập nhật `pre[i][j] = pre[k][j]`.
 - Ma trận kề của đồ thị có trọng số: ô không có cạnh ghi 0. Ma trận trọng số với ∞ chỉ dùng cho đường đi ngắn nhất.
 - Bánh xe Wₙ có tổng cộng n đỉnh.
+- Slide bài giảng: mỗi tuần của đề cương một bộ, nằm trong `slides/` (`week-NN.html` tự chạy, nguồn ở `slides/src/wNN.py` dùng `lib.py`). Bìa ghi tên giảng viên Đinh Minh Hòa, không ghi tên trường.
 - Bài 04 có đồ thị bù và đồ thị phẳng. Bài 26 có định lý Houiri, Meyniel (đồ thị có hướng) và 4 quy tắc tìm chu trình Hamilton, đánh số như trên lớp.
 - Đề thi: 90 phút, không dùng tài liệu; trắc nghiệm 30% (trừ luồng, Bellman–Ford, Floyd–Warshall), tự luận 70% (biểu diễn đồ thị, BFS/DFS, Dijkstra, Euler). Đồ thị trong đề dùng nhãn chữ, xét theo alphabet.
 

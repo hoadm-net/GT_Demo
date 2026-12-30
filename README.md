@@ -60,6 +60,10 @@ Tài liệu và demo tương tác cho môn Thuật toán đồ thị (Graph Algo
 - [Ôn tập cuối kỳ](./review/): cấu trúc đề thi, câu hỏi trắc nghiệm, bài tập tự luận có lời giải
 - [Đề thi thử](./review/mock-exam.md): 90 phút, trắc nghiệm 30% và tự luận 70%
 
+## Slide bài giảng
+
+- [Slide theo từng tuần](./slides/): mở bằng trình duyệt, bấm phím mũi tên để chuyển slide
+
 ---
 
 Tiến độ soạn nội dung được theo dõi trong skill [`gt-course`](./.claude/skills/gt-course/SKILL.md).

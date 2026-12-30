@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thuật toán đồ thị – Tuần 1: Khái niệm về đồ thị</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700&family=Inter:wght@400;600&display=swap">
+<style>
+* { margin: 0; }
+html, body { height: 100%; }
+body { background: #0E1626; overflow: hidden; }
+body > section { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; box-sizing: border-box; overflow: hidden; isolation: isolate; transform-origin: 0 0; visibility: hidden; }
+body > section.on { visibility: visible; }
+aside { display: none; }
+p, li, h1, h2, h3, td, th { overflow-wrap: break-word; text-wrap: pretty; }
+table { width: 100%; border-collapse: separate; border-spacing: 0; border: solid #0003; border-width: 2px 0 0 2px; }
+th, td { padding: .35em .6em; text-align: left; border: solid #0003; border-width: 0 2px 2px 0; }
+#notes { position: fixed; left: 0; right: 0; bottom: 0; padding: 16px 24px; background: #0E1626EE; color: #F8F7F3; font: 20px/1.5 Inter, Arial, sans-serif; display: none; z-index: 10; }
+#notes.on { display: block; }
+#help { position: fixed; right: 12px; top: 8px; color: #B9C6D8; font: 13px Inter, Arial, sans-serif; opacity: .7; z-index: 10; }
+@media print {
+  @page { size: 1920px 1080px; margin: 0; }
+  body { overflow: visible; background: none; }
+  body > section { position: relative; visibility: visible; transform: none !important; page-break-after: always; }
+  .fragment { opacity: 1 !important; }
+  #notes, #help { display: none !important; }
+}
+body { font-family: 'Inter', Arial, sans-serif; }
+section { padding: 128px 128px 160px; background: #F8F7F3; color: #46536A; font-size: 34px; line-height: 1.4; counter-increment: page; }
+p, h1, h2, h3, ul, ol { margin: 0; }
+h1, h2, h3 { font-family: 'Be Vietnam Pro', Arial, sans-serif; color: #16233A; }
+h1 { font-size: 104px; font-weight: 700; line-height: 1.1; }
+h2 { font-size: 60px; font-weight: 700; line-height: 1.1; margin: 8px 0 40px; }
+h3 { font-size: 44px; font-weight: 600; line-height: 1.2; }
+.eyebrow { font-size: 24px; font-weight: 600; color: #1864AB; letter-spacing: 2px; }
+.lead { font-size: 44px; line-height: 1.3; color: #16233A; }
+.row { display: flex; gap: 64px; align-items: flex-start; }
+.col { flex: 1; display: flex; flex-direction: column; gap: 24px; }
+.stack { display: flex; flex-direction: column; gap: 24px; }
+.center { align-items: center; }
+.card { background: #FFFEFB; border: 2px solid #DDE3EA; border-radius: 20px; padding: 28px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; }
+.card .note { font-size: 26px; color: #46536A; }
+.num { font-family: 'Be Vietnam Pro', Arial, sans-serif; font-size: 44px; font-weight: 700; color: #1864AB; }
+.formula { font-family: 'Be Vietnam Pro', Arial, sans-serif; font-size: 44px; font-weight: 600; color: #16233A; }
+.big { font-family: 'Be Vietnam Pro', Arial, sans-serif; font-size: 104px; font-weight: 700; line-height: 1.1; color: #F8F7F3; }
+.cap { font-size: 26px; color: #46536A; text-align: center; }
+.small { font-size: 26px; }
+.list { padding-left: 40px; display: flex; flex-direction: column; gap: 14px; }
+.ink { color: #16233A; }
+.blue { color: #1864AB; } .orange { color: #C2410C; } .green { color: #2B8A3E; }
+table { font-size: 34px; color: #46536A; }
+.roomy td, .roomy th { padding: 22px 24px; }
+th { background: #E6ECF3; color: #16233A; font-weight: 600; }
+.foot { position: absolute; left: 128px; bottom: 64px; width: 900px; font-size: 24px; color: #5F6B7E; }
+.pg { position: absolute; right: 128px; bottom: 64px; width: 120px; text-align: right; font-size: 24px; color: #5F6B7E; }
+.pg::after { content: counter(page); }
+.graph { position: relative; flex: none; }
+.graph .v { position: absolute; width: 72px; height: 72px; line-height: 72px; text-align: center; font-size: 34px; font-weight: 600; color: #16233A; white-space: nowrap; }
+.graph .w { position: absolute; width: 52px; height: 40px; line-height: 40px; text-align: center; font-size: 26px; font-weight: 600; color: #16233A; background: #F8F7F3; border-radius: 8px; white-space: nowrap; }
+.fig { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.dark { background: #16233A; color: #B9C6D8; }
+.dark h1, .dark h2, .dark h3 { color: #F8F7F3; }
+.dark .eyebrow { color: #74C0FC; }
+.dark .lead { color: #B9C6D8; }
+.dark .v { color: #F8F7F3; }
+.accent { background: #1864AB; color: #E4EEF8; }
+.accent h2, .accent h3, .accent .lead { color: #F8F7F3; }
+.accent .eyebrow { color: #D0E4F7; }
+.accent .foot, .accent .pg, .dark .foot, .dark .pg { color: #C9D6E6; }
+.qa { display: flex; gap: 32px; align-items: baseline; }
+.qa .q { flex: 1; }
+.qa .a { width: 330px; font-weight: 600; color: #C2410C; }
+.fragment { opacity: 0; }
+.fragment.visible { opacity: 1; }
+</style>
+</head>
+<body>
+<section id="cover" lang="vi" class="dark">
+<div class="row center" style="height:792px">
+<div class="col" style="gap:32px">
+<p class="eyebrow">THUẬT TOÁN ĐỒ THỊ · TUẦN 1</p>
+<h1>Khái niệm<br>về đồ thị</h1>
+<p class="lead">Chương 1: định nghĩa, phân loại, thuật ngữ, bậc của đỉnh và một số dạng đồ thị</p>
+<p style="margin-top:24px;color:#F8F7F3">Đinh Minh Hòa</p>
+</div>
+<div class="graph" style="width:762px;height:672px"><svg aria-label="Một đồ thị gồm 6 đỉnh và 8 cạnh" width="762" height="672" viewBox="0 0 762 672" style="position:absolute;left:0;top:0"><line x1="169.6" y1="128.9" x2="490.4" y2="83.1" stroke="#5B7396" stroke-width="4"/><line x1="159.5" y1="159.5" x2="310.5" y2="310.5" stroke="#5B7396" stroke-width="4"/><line x1="504.7" y1="107.0" x2="357.3" y2="307.0" stroke="#5B7396" stroke-width="4"/><line x1="371.8" y1="340.2" x2="591.2" y2="365.8" stroke="#5B7396" stroke-width="4"/><line x1="307.0" y1="357.4" x2="152.0" y2="471.6" stroke="#5B7396" stroke-width="4"/><line x1="157.7" y1="502.5" x2="413.3" y2="572.5" stroke="#5B7396" stroke-width="4"/><line x1="603.8" y1="397.5" x2="471.2" y2="554.5" stroke="#5B7396" stroke-width="4"/><line x1="537.8" y1="112.0" x2="615.2" y2="336.0" stroke="#5B7396" stroke-width="4"/><circle cx="134" cy="134" r="36" fill="#22344F" stroke="#74C0FC" stroke-width="4"/><circle cx="526" cy="78" r="36" fill="#22344F" stroke="#74C0FC" stroke-width="4"/><circle cx="336" cy="336" r="36" fill="#22344F" stroke="#74C0FC" stroke-width="4"/><circle cx="627" cy="370" r="36" fill="#22344F" stroke="#74C0FC" stroke-width="4"/><circle cx="123" cy="493" r="36" fill="#22344F" stroke="#74C0FC" stroke-width="4"/><circle cx="448" cy="582" r="36" fill="#22344F" stroke="#74C0FC" stroke-width="4"/></svg><p class="v" style="left:98px;top:98px">A</p><p class="v" style="left:490px;top:42px">B</p><p class="v" style="left:300px;top:300px">C</p><p class="v" style="left:591px;top:334px">D</p><p class="v" style="left:87px;top:457px">E</p><p class="v" style="left:412px;top:546px">F</p></div>
+</div>
+<aside>Buổi 1, 3 tiết. Giới thiệu môn học, cách đánh giá, rồi vào chương 1.</aside>
+</section>
+<section id="noi-dung" lang="vi">
+<p class="eyebrow">CHƯƠNG 1 · KHÁI NIỆM VỀ ĐỒ THỊ</p>
+<h2>Nội dung buổi học</h2>
+<div class="row" style="gap:20px;align-items:stretch"><div class="card" style="flex:1;min-height:440px;padding:32px 24px"><p class="num">1.1</p><h3>Định nghĩa đồ thị</h3><p class="note">G = (V, E): đỉnh và cạnh</p></div><div class="card" style="flex:1;min-height:440px;padding:32px 24px"><p class="num">1.2</p><h3>Phân loại đồ thị</h3><p class="note">Có hướng, đơn hay đa, có trọng số</p></div><div class="card" style="flex:1;min-height:440px;padding:32px 24px"><p class="num">1.3</p><h3>Các thuật ngữ</h3><p class="note">Kề, đường đi, chu trình, liên thông</p></div><div class="card" style="flex:1;min-height:440px;padding:32px 24px"><p class="num">1.4</p><h3>Bậc của đỉnh</h3><p class="note">Định lý bắt tay</p></div><div class="card" style="flex:1;min-height:440px;padding:32px 24px"><p class="num">1.5</p><h3>Một số dạng đồ thị</h3><p class="note">Đầy đủ, vòng, bánh xe, hai phía, bù, phẳng</p></div></div>
+<p class="lead" style="margin-top:44px">Sau buổi học, bạn đọc được một hình vẽ đồ thị bằng đúng thuật ngữ và tính được bậc của mọi đỉnh.</p>
+<p class="foot">Thuật toán đồ thị · Tuần 1 · Khái niệm về đồ thị</p>
+<div class="pg"></div>
+<aside>Năm mục theo đúng đề cương. Nói trước: tuần 2 sẽ đưa các khái niệm này vào máy tính.</aside>
+</section>
+<section id="quanh-ta" lang="vi">
+<p class="eyebrow">CHƯƠNG 1 · KHÁI NIỆM VỀ ĐỒ THỊ</p>
+<h2>Đồ thị ở quanh ta</h2>
+<p class="lead" style="margin-bottom:36px">Ở đâu có các đối tượng và quan hệ giữa chúng, ở đó có đồ thị.</p>
+<table class="roomy">
+<tr><th style="width:36%">Bài toán</th><th style="width:22%">Đỉnh</th><th>Cạnh</th></tr>
+<tr><td>Quan hệ bạn bè trên mạng xã hội</td><td>Người dùng</td><td>Hai người là bạn</td></tr>
+<tr><td>Liên kết giữa các trang web</td><td>Trang web</td><td>Trang u có liên kết đến trang v</td></tr>
+<tr><td>Điều kiện học trước</td><td>Học phần</td><td>u phải học trước v</td></tr>
+<tr><td>Đường bộ giữa các thành phố</td><td>Thành phố</td><td>Đường nối trực tiếp, kèm số km</td></tr>
+</table>
+<p class="foot">Thuật toán đồ thị · Tuần 1 · Khái niệm về đồ thị</p>
+<div class="pg"></div>
+<aside>Hỏi lớp thêm một ví dụ: các chuyến bay, mạng máy tính, sơ đồ tuyến xe buýt. Với mỗi ví dụ, hỏi: đỉnh là gì, cạnh là gì?</aside>
+</section>
+<section id="dinh-nghia" lang="vi">
+<p class="eyebrow">CHƯƠNG 1 · KHÁI NIỆM VỀ ĐỒ THỊ</p>
+<h2>Đồ thị gồm đỉnh và cạnh</h2>
+<div class="row">
+<div class="col">
+<p class="formula">G = (V, E)</p>
+<ul class="list">
+<li><b class="ink">V</b> là tập <b class="ink">đỉnh</b>: hữu hạn, khác rỗng, biểu diễn các đối tượng.</li>
+<li><b class="ink">E</b> là tập <b class="ink">cạnh</b>: mỗi cạnh nối hai đỉnh, biểu diễn một quan hệ.</li>
+<li>Số đỉnh n = |V|, số cạnh m = |E|.</li>
+</ul>
+<div class="card" style="margin-top:8px">
+<p class="ink">V = {A, B, C, D}</p>
+<p class="ink">E = {{A, B}, {A, C}, {B, C}, {C, D}}</p>
+<p class="note">n = 4, m = 4</p>
+</div>
+</div>
+<div class="graph" style="width:728px;height:598px"><svg aria-label="Đồ thị 4 đỉnh A, B, C, D với các cạnh A–B, A–C, B–C, C–D" width="728" height="598" viewBox="0 0 728 598" style="position:absolute;left:0;top:0"><line x1="140.0" y1="104.0" x2="588.0" y2="104.0" stroke="#7A8699" stroke-width="4"/><line x1="132.8" y1="125.6" x2="335.2" y2="277.4" stroke="#7A8699" stroke-width="4"/><line x1="595.2" y1="125.6" x2="392.8" y2="277.4" stroke="#7A8699" stroke-width="4"/><line x1="364.0" y1="335.0" x2="364.0" y2="484.0" stroke="#7A8699" stroke-width="4"/><circle cx="104" cy="104" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="624" cy="104" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="364" cy="299" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="364" cy="520" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/></svg><p class="v" style="left:68px;top:68px">A</p><p class="v" style="left:588px;top:68px">B</p><p class="v" style="left:328px;top:263px">C</p><p class="v" style="left:328px;top:484px">D</p></div>
+</div>
+<p class="foot">Thuật toán đồ thị · Tuần 1 · Khái niệm về đồ thị</p>
+<div class="pg"></div>
+<aside>Cho sinh viên tự viết V và E từ hình trước khi hiện đáp án trong khung.</aside>
+</section>
+<section id="cung-do-thi" lang="vi">
+<p class="eyebrow">CHƯƠNG 1 · KHÁI NIỆM VỀ ĐỒ THỊ</p>
+<h2>Hai hình vẽ, một đồ thị</h2>
+<div class="row center" style="justify-content:center;gap:160px">
+<div class="fig"><div class="graph" style="width:605px;height:497px"><svg aria-label="Cách vẽ thứ nhất của đồ thị A, B, C, D" width="605" height="497" viewBox="0 0 605 497" style="position:absolute;left:0;top:0"><line x1="122.0" y1="86.0" x2="482.0" y2="86.0" stroke="#7A8699" stroke-width="4"/><line x1="114.8" y1="107.6" x2="273.2" y2="226.4" stroke="#7A8699" stroke-width="4"/><line x1="489.2" y1="107.6" x2="330.8" y2="226.4" stroke="#7A8699" stroke-width="4"/><line x1="302.0" y1="284.0" x2="302.0" y2="396.0" stroke="#7A8699" stroke-width="4"/><circle cx="86" cy="86" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="518" cy="86" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="302" cy="248" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="302" cy="432" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/></svg><p class="v" style="left:50px;top:50px">A</p><p class="v" style="left:482px;top:50px">B</p><p class="v" style="left:266px;top:212px">C</p><p class="v" style="left:266px;top:396px">D</p></div><p class="cap">Cách vẽ 1</p></div>
+<div class="fig"><div class="graph" style="width:626px;height:497px"><svg aria-label="Cách vẽ thứ hai của cùng đồ thị A, B, C, D" width="626" height="497" viewBox="0 0 626 497" style="position:absolute;left:0;top:0"><line x1="144.0" y1="389.0" x2="461.0" y2="389.0" stroke="#7A8699" stroke-width="4"/><line x1="127.9" y1="359.0" x2="282.1" y2="127.0" stroke="#7A8699" stroke-width="4"/><line x1="477.0" y1="359.1" x2="322.0" y2="126.9" stroke="#7A8699" stroke-width="4"/><line x1="338.0" y1="97.0" x2="504.0" y2="97.0" stroke="#7A8699" stroke-width="4"/><circle cx="302" cy="97" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="540" cy="97" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="108" cy="389" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="497" cy="389" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/></svg><p class="v" style="left:266px;top:61px">C</p><p class="v" style="left:504px;top:61px">D</p><p class="v" style="left:72px;top:353px">A</p><p class="v" style="left:461px;top:353px">B</p></div><p class="cap">Cách vẽ 2</p></div>
+</div>
+<p class="lead" style="margin-top:20px;text-align:center">Đồ thị chỉ quan tâm <b>đỉnh nào nối với đỉnh nào</b>, không quan tâm cách vẽ.</p>
+<p class="foot">Thuật toán đồ thị · Tuần 1 · Khái niệm về đồ thị</p>
+<div class="pg"></div>
+<aside>Hai hình có cùng V và E nên là cùng một đồ thị. Vị trí của đỉnh, cạnh vẽ thẳng hay cong đều không quan trọng. Ý này dùng lại khi nói về đồ thị phẳng cuối buổi.</aside>
+</section>
+<section id="co-huong" lang="vi">
+<p class="eyebrow">CHƯƠNG 1 · KHÁI NIỆM VỀ ĐỒ THỊ</p>
+<h2>Cạnh có hướng hay không?</h2>
+<div class="row" style="gap:48px">
+<div class="col" style="align-items:center;gap:14px">
+<div class="graph" style="width:530px;height:469px"><svg aria-label="Đồ thị vô hướng với các cạnh A–B, A–C, B–C, C–D" width="530" height="469" viewBox="0 0 530 469" style="position:absolute;left:0;top:0"><line x1="118.0" y1="82.0" x2="413.0" y2="82.0" stroke="#7A8699" stroke-width="4"/><line x1="109.6" y1="105.1" x2="237.4" y2="211.9" stroke="#7A8699" stroke-width="4"/><line x1="421.3" y1="105.0" x2="292.7" y2="212.0" stroke="#7A8699" stroke-width="4"/><line x1="265.0" y1="271.0" x2="265.0" y2="372.0" stroke="#7A8699" stroke-width="4"/><circle cx="82" cy="82" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="449" cy="82" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="265" cy="235" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="265" cy="408" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/></svg><p class="v" style="left:46px;top:46px">A</p><p class="v" style="left:413px;top:46px">B</p><p class="v" style="left:229px;top:199px">C</p><p class="v" style="left:229px;top:372px">D</p></div>
+<h3>Đồ thị vô hướng</h3>
+<p style="text-align:center">Cạnh không có thứ tự: {u, v} = {v, u}</p>
+</div>
+<div class="col" style="align-items:center;gap:14px">
+<div class="graph" style="width:530px;height:469px"><svg aria-label="Đồ thị có hướng với các cung A→B, B→A, A→C, C→B, C→D" width="530" height="469" viewBox="0 0 530 469" style="position:absolute;left:0;top:0"><line x1="118.0" y1="91.0" x2="399.0" y2="91.0" stroke="#7A8699" stroke-width="4"/><polygon points="413.0,91.0 395.0,100.0 395.0,82.0" fill="#7A8699"/><line x1="413.0" y1="73.0" x2="132.0" y2="73.0" stroke="#7A8699" stroke-width="4"/><polygon points="118.0,73.0 136.0,64.0 136.0,82.0" fill="#7A8699"/><line x1="109.6" y1="105.1" x2="226.6" y2="202.9" stroke="#7A8699" stroke-width="4"/><polygon points="237.4,211.9 217.8,207.3 229.3,193.5" fill="#7A8699"/><line x1="292.7" y1="212.0" x2="410.6" y2="114.0" stroke="#7A8699" stroke-width="4"/><polygon points="421.3,105.0 413.2,123.4 401.7,109.6" fill="#7A8699"/><line x1="265.0" y1="271.0" x2="265.0" y2="358.0" stroke="#7A8699" stroke-width="4"/><polygon points="265.0,372.0 256.0,354.0 274.0,354.0" fill="#7A8699"/><circle cx="82" cy="82" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="449" cy="82" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="265" cy="235" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="265" cy="408" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/></svg><p class="v" style="left:46px;top:46px">A</p><p class="v" style="left:413px;top:46px">B</p><p class="v" style="left:229px;top:199px">C</p><p class="v" style="left:229px;top:372px">D</p></div>
+<h3>Đồ thị có hướng</h3>
+<p style="text-align:center">Cung đi từ u đến v: (u, v) ≠ (v, u)</p>
+</div>
+</div>
+<p class="foot">Thuật toán đồ thị · Tuần 1 · Khái niệm về đồ thị</p>
+<div class="pg"></div>
+<aside>Ví dụ: kết bạn trên Facebook là vô hướng, theo dõi trên Instagram là có hướng. Đường hai chiều và đường một chiều.</aside>
+</section>
+<section id="don-da" lang="vi">
+<p class="eyebrow">CHƯƠNG 1 · KHÁI NIỆM VỀ ĐỒ THỊ</p>
+<h2>Có cạnh song song hoặc khuyên không?</h2>
+<div class="row" style="gap:32px;align-items:flex-end">
+<div class="col" style="align-items:center;gap:16px"><div class="graph" style="width:493px;height:347px"><svg aria-label="Đơn đồ thị: tam giác A, B, C" width="493" height="347" viewBox="0 0 493 347" style="position:absolute;left:0;top:0"><line x1="114.0" y1="280.0" x2="378.0" y2="280.0" stroke="#7A8699" stroke-width="4"/><line x1="101.8" y1="253.0" x2="222.2" y2="117.0" stroke="#7A8699" stroke-width="4"/><line x1="390.2" y1="253.0" x2="269.8" y2="117.0" stroke="#7A8699" stroke-width="4"/><circle cx="78" cy="280" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="414" cy="280" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="246" cy="90" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/></svg><p class="v" style="left:42px;top:244px">A</p><p class="v" style="left:378px;top:244px">B</p><p class="v" style="left:210px;top:54px">C</p></div><h3>Đơn đồ thị</h3><p class="small" style="text-align:center">Không có cạnh song song<br>Không có khuyên</p></div>
+<div class="col" style="align-items:center;gap:16px"><div class="graph" style="width:493px;height:347px"><svg aria-label="Đa đồ thị: hai cạnh song song cùng nối A và B" width="493" height="347" viewBox="0 0 493 347" style="position:absolute;left:0;top:0"><path d="M78.0 280.0 Q246.0 318.1 414.0 280.0" fill="none" stroke="#C2410C" stroke-width="6"/><path d="M78.0 280.0 Q246.0 241.9 414.0 280.0" fill="none" stroke="#C2410C" stroke-width="6"/><line x1="101.8" y1="253.0" x2="222.2" y2="117.0" stroke="#7A8699" stroke-width="4"/><line x1="390.2" y1="253.0" x2="269.8" y2="117.0" stroke="#7A8699" stroke-width="4"/><circle cx="78" cy="280" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="414" cy="280" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="246" cy="90" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/></svg><p class="v" style="left:42px;top:244px">A</p><p class="v" style="left:378px;top:244px">B</p><p class="v" style="left:210px;top:54px">C</p></div><h3>Đa đồ thị</h3><p class="small" style="text-align:center">Cho phép cạnh song song<br>Không có khuyên</p></div>
+<div class="col" style="align-items:center;gap:16px"><div class="graph" style="width:493px;height:381px"><svg aria-label="Giả đồ thị: có cạnh song song A–B và một khuyên tại C" width="493" height="381" viewBox="0 0 493 381" style="position:absolute;left:0;top:0"><path d="M78.0 314.0 Q246.0 352.1 414.0 314.0" fill="none" stroke="#C2410C" stroke-width="6"/><path d="M78.0 314.0 Q246.0 275.9 414.0 314.0" fill="none" stroke="#C2410C" stroke-width="6"/><line x1="103.5" y1="288.5" x2="220.5" y2="171.5" stroke="#7A8699" stroke-width="4"/><line x1="388.5" y1="288.5" x2="271.5" y2="171.5" stroke="#7A8699" stroke-width="4"/><circle cx="246" cy="94" r="28" fill="none" stroke="#C2410C" stroke-width="6"/><circle cx="78" cy="314" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="414" cy="314" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="246" cy="146" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/></svg><p class="v" style="left:42px;top:278px">A</p><p class="v" style="left:378px;top:278px">B</p><p class="v" style="left:210px;top:110px">C</p></div><h3>Giả đồ thị</h3><p class="small" style="text-align:center">Cho phép cạnh song song<br>Cho phép khuyên</p></div>
+</div>
+<p class="small" style="margin-top:24px">Màu cam: <b class="orange">cạnh song song</b> (cùng nối một cặp đỉnh) và <b class="orange">khuyên</b> (nối một đỉnh với chính nó).</p>
+<p class="foot">Thuật toán đồ thị · Tuần 1 · Khái niệm về đồ thị</p>
+<div class="pg"></div>
+<aside>Với đồ thị có hướng: hai cung (A, B) và (B, A) ngược chiều nên không phải là cung song song. Môn học chủ yếu làm việc với đơn đồ thị.</aside>
+</section>
+<section id="trong-so" lang="vi">
+<p class="eyebrow">CHƯƠNG 1 · KHÁI NIỆM VỀ ĐỒ THỊ</p>
+<h2>Cạnh có trọng số không?</h2>
+<div class="row">
+<div class="graph" style="width:720px;height:600px"><svg aria-label="Đồ thị có trọng số: A–B 4, A–C 2, B–C 5, C–D 3, C–E 7, D–E 6" width="720" height="600" viewBox="0 0 720 600" style="position:absolute;left:0;top:0"><line x1="132.0" y1="108.0" x2="588.0" y2="108.0" stroke="#7A8699" stroke-width="4"/><line x1="125.1" y1="129.2" x2="330.9" y2="278.8" stroke="#7A8699" stroke-width="4"/><line x1="594.9" y1="129.2" x2="389.1" y2="278.8" stroke="#7A8699" stroke-width="4"/><line x1="330.9" y1="321.2" x2="125.1" y2="470.8" stroke="#7A8699" stroke-width="4"/><line x1="389.1" y1="321.2" x2="594.9" y2="470.8" stroke="#7A8699" stroke-width="4"/><line x1="132.0" y1="492.0" x2="588.0" y2="492.0" stroke="#7A8699" stroke-width="4"/><circle cx="96" cy="108" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="624" cy="108" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="360" cy="300" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="96" cy="492" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="624" cy="492" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/></svg><p class="w" style="left:334px;top:88px">4</p><p class="w" style="left:202px;top:184px">2</p><p class="w" style="left:466px;top:184px">5</p><p class="w" style="left:202px;top:376px">3</p><p class="w" style="left:466px;top:376px">7</p><p class="w" style="left:334px;top:472px">6</p><p class="v" style="left:60px;top:72px">A</p><p class="v" style="left:588px;top:72px">B</p><p class="v" style="left:324px;top:264px">C</p><p class="v" style="left:60px;top:456px">D</p><p class="v" style="left:588px;top:456px">E</p></div>
+<div class="col">
+<p class="lead">Mỗi cạnh e mang một số <b>w(e)</b>: độ dài, chi phí hoặc thời gian.</p>
+<ul class="list">
+<li>Trọng số có thể âm, ví dụ khi cạnh là một khoản lãi hay lỗ.</li>
+<li>Đồ thị không ghi trọng số gọi là đồ thị không có trọng số.</li>
+</ul>
+<div class="card"><p class="ink"><b>Ba câu hỏi độc lập với nhau</b></p><p class="note">Bản đồ đường một chiều có ghi số km là đồ thị có hướng và có trọng số.</p></div>
+</div>
+</div>
+<p class="foot">Thuật toán đồ thị · Tuần 1 · Khái niệm về đồ thị</p>
+<div class="pg"></div>
+<aside>Trọng số là nền tảng của chương 5 (đường đi ngắn nhất) và chương 6 (cây khung nhỏ nhất).</aside>
+</section>
+<section id="toi-da" lang="vi" class="accent">
+<div class="stack" style="height:792px;justify-content:center;gap:0">
+<p class="eyebrow">CÂU HỎI NHANH</p>
+<h2 style="margin-bottom:56px">Đơn đồ thị n đỉnh có tối đa bao nhiêu cạnh?</h2>
+<div class="row" style="gap:96px">
+<div class="col"><p class="big fragment">n(n – 1)/2</p><p class="lead">Vô hướng: mỗi cặp đỉnh có tối đa 1 cạnh.</p></div>
+<div class="col"><p class="big fragment">n(n – 1)</p><p class="lead">Có hướng: mỗi cặp đỉnh có tối đa 2 cung ngược chiều.</p></div>
+</div>
+<p style="margin-top:56px">Với n = 5: tối đa 10 cạnh, hoặc 20 cung.</p>
+</div>
+<p class="foot">Thuật toán đồ thị · Tuần 1 · Khái niệm về đồ thị</p>
+<div class="pg"></div>
+<aside>Để lớp đoán trước, rồi bấm để hiện từng công thức. Hỏi thêm: 6 đỉnh có thể có đúng 16 cạnh không? Không, tối đa 15.</aside>
+</section>
+<section id="phan-thuat-ngu" lang="vi" class="dark">
+<div class="stack" style="height:792px;justify-content:center;gap:32px">
+<p class="eyebrow">MỤC 1.3</p>
+<h1>Các thuật ngữ trên đồ thị</h1>
+<p class="lead">Kề và liên thuộc · Đường đi và chu trình · Tính liên thông · Đồ thị con</p>
+</div>
+<p class="foot">Thuật toán đồ thị · Tuần 1 · Khái niệm về đồ thị</p>
+<div class="pg"></div>
+<aside>Các thuật ngữ này dùng xuyên suốt môn học.</aside>
+</section>
+<section id="ke" lang="vi">
+<p class="eyebrow">CHƯƠNG 1 · KHÁI NIỆM VỀ ĐỒ THỊ</p>
+<h2>Kề và liên thuộc</h2>
+<div class="row">
+<div class="col" style="flex:none;width:1012px">
+<div class="graph" style="width:1012px;height:484px"><svg aria-label="Đồ thị G1 gồm 8 đỉnh: tam giác 1, 2, 3; cạnh 3–4; tam giác 4, 5, 6; cạnh 7–8" width="1012" height="484" viewBox="0 0 1012 484" style="position:absolute;left:0;top:0"><line x1="88.0" y1="135.0" x2="88.0" y2="349.0" stroke="#7A8699" stroke-width="4"/><line x1="117.2" y1="120.1" x2="256.8" y2="220.9" stroke="#7A8699" stroke-width="4"/><line x1="117.2" y1="363.9" x2="256.8" y2="263.1" stroke="#7A8699" stroke-width="4"/><line x1="322.0" y1="242.0" x2="492.0" y2="242.0" stroke="#7A8699" stroke-width="4"/><line x1="557.2" y1="220.9" x2="696.8" y2="120.1" stroke="#7A8699" stroke-width="4"/><line x1="557.2" y1="263.1" x2="696.8" y2="363.9" stroke="#7A8699" stroke-width="4"/><line x1="726.0" y1="135.0" x2="726.0" y2="349.0" stroke="#7A8699" stroke-width="4"/><line x1="924.0" y1="135.0" x2="924.0" y2="349.0" stroke="#7A8699" stroke-width="4"/><circle cx="88" cy="99" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="88" cy="385" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="286" cy="242" r="36" fill="#FDEBDD" stroke="#C2410C" stroke-width="4"/><circle cx="528" cy="242" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="726" cy="99" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="726" cy="385" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="924" cy="99" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="924" cy="385" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/></svg><p class="v" style="left:52px;top:63px">1</p><p class="v" style="left:52px;top:349px">2</p><p class="v" style="left:250px;top:206px">3</p><p class="v" style="left:492px;top:206px">4</p><p class="v" style="left:690px;top:63px">5</p><p class="v" style="left:690px;top:349px">6</p><p class="v" style="left:888px;top:63px">7</p><p class="v" style="left:888px;top:349px">8</p></div>
+<p class="cap">Đồ thị G₁. Đỉnh 3 được tô màu cam.</p>
+</div>
+<div class="col">
+<p>Xét cạnh e = {u, v}:</p>
+<ul class="list">
+<li>u và v <b class="ink">kề nhau</b>.</li>
+<li>e <b class="ink">liên thuộc</b> với u và v.</li>
+<li>u, v là hai <b class="ink">đầu mút</b> của e.</li>
+</ul>
+<div class="card"><p class="ink">Trong G₁, các đỉnh kề với 3 là 1, 2 và 4.</p></div>
+</div>
+</div>
+<p class="foot">Thuật toán đồ thị · Tuần 1 · Khái niệm về đồ thị</p>
+<div class="pg"></div>
+<aside>Kề là quan hệ giữa đỉnh với đỉnh. Liên thuộc là quan hệ giữa cạnh với đỉnh. Hỏi: các cạnh liên thuộc với đỉnh 4? Với đồ thị có hướng, cung (u, v): u là đỉnh đầu, v là đỉnh cuối, và v kề với u.</aside>
+</section>
+<section id="duong-di" lang="vi">
+<p class="eyebrow">CHƯƠNG 1 · KHÁI NIỆM VỀ ĐỒ THỊ</p>
+<h2>Đường đi</h2>
+<div class="row">
+<div class="col" style="flex:none;width:1012px">
+<div class="graph" style="width:1012px;height:484px"><svg aria-label="Đồ thị G1, với đường đi đơn 1, 2, 3, 4, 6 được tô đậm" width="1012" height="484" viewBox="0 0 1012 484" style="position:absolute;left:0;top:0"><line x1="88.0" y1="135.0" x2="88.0" y2="349.0" stroke="#C2410C" stroke-width="6"/><line x1="117.2" y1="120.1" x2="256.8" y2="220.9" stroke="#7A8699" stroke-width="4"/><line x1="117.2" y1="363.9" x2="256.8" y2="263.1" stroke="#C2410C" stroke-width="6"/><line x1="322.0" y1="242.0" x2="492.0" y2="242.0" stroke="#C2410C" stroke-width="6"/><line x1="557.2" y1="220.9" x2="696.8" y2="120.1" stroke="#7A8699" stroke-width="4"/><line x1="557.2" y1="263.1" x2="696.8" y2="363.9" stroke="#C2410C" stroke-width="6"/><line x1="726.0" y1="135.0" x2="726.0" y2="349.0" stroke="#7A8699" stroke-width="4"/><line x1="924.0" y1="135.0" x2="924.0" y2="349.0" stroke="#7A8699" stroke-width="4"/><circle cx="88" cy="99" r="36" fill="#FDEBDD" stroke="#C2410C" stroke-width="4"/><circle cx="88" cy="385" r="36" fill="#FDEBDD" stroke="#C2410C" stroke-width="4"/><circle cx="286" cy="242" r="36" fill="#FDEBDD" stroke="#C2410C" stroke-width="4"/><circle cx="528" cy="242" r="36" fill="#FDEBDD" stroke="#C2410C" stroke-width="4"/><circle cx="726" cy="99" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="726" cy="385" r="36" fill="#FDEBDD" stroke="#C2410C" stroke-width="4"/><circle cx="924" cy="99" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="924" cy="385" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/></svg><p class="v" style="left:52px;top:63px">1</p><p class="v" style="left:52px;top:349px">2</p><p class="v" style="left:250px;top:206px">3</p><p class="v" style="left:492px;top:206px">4</p><p class="v" style="left:690px;top:63px">5</p><p class="v" style="left:690px;top:349px">6</p><p class="v" style="left:888px;top:63px">7</p><p class="v" style="left:888px;top:349px">8</p></div>
+<p class="cap">Màu cam: đường đi đơn 1, 2, 3, 4, 6, có độ dài 4.</p>
+</div>
+<div class="col">
+<ul class="list">
+<li><b class="ink">Đường đi</b>: dãy đỉnh mà hai đỉnh liên tiếp có cạnh nối. Ví dụ 1, 2, 3, 1, 3, 4.</li>
+<li><b class="ink">Đường đi đơn</b>: đường đi không lặp đỉnh.</li>
+<li><b class="ink">Độ dài</b>: số cạnh đã đi qua, không phải số đỉnh.</li>
+</ul>
+</div>
+</div>
+<p class="foot">Thuật toán đồ thị · Tuần 1 · Khái niệm về đồ thị</p>
+<div class="pg"></div>
+<aside>Với đồ thị có hướng phải đi đúng chiều của cung. Hỏi: dãy 3, 1, 2, 3, 4 có phải đường đi đơn không? Không, vì lặp đỉnh 3. Lưu ý các sách dùng từ không thống nhất.</aside>
+</section>
+<section id="chu-trinh" lang="vi">
+<p class="eyebrow">CHƯƠNG 1 · KHÁI NIỆM VỀ ĐỒ THỊ</p>
+<h2>Chu trình</h2>
+<div class="row">
+<div class="col" style="flex:none;width:1012px">
+<div class="graph" style="width:1012px;height:484px"><svg aria-label="Đồ thị G1, với chu trình đơn 4, 5, 6, 4 được tô đậm" width="1012" height="484" viewBox="0 0 1012 484" style="position:absolute;left:0;top:0"><line x1="88.0" y1="135.0" x2="88.0" y2="349.0" stroke="#7A8699" stroke-width="4"/><line x1="117.2" y1="120.1" x2="256.8" y2="220.9" stroke="#7A8699" stroke-width="4"/><line x1="117.2" y1="363.9" x2="256.8" y2="263.1" stroke="#7A8699" stroke-width="4"/><line x1="322.0" y1="242.0" x2="492.0" y2="242.0" stroke="#7A8699" stroke-width="4"/><line x1="557.2" y1="220.9" x2="696.8" y2="120.1" stroke="#C2410C" stroke-width="6"/><line x1="557.2" y1="263.1" x2="696.8" y2="363.9" stroke="#C2410C" stroke-width="6"/><line x1="726.0" y1="135.0" x2="726.0" y2="349.0" stroke="#C2410C" stroke-width="6"/><line x1="924.0" y1="135.0" x2="924.0" y2="349.0" stroke="#7A8699" stroke-width="4"/><circle cx="88" cy="99" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="88" cy="385" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="286" cy="242" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="528" cy="242" r="36" fill="#FDEBDD" stroke="#C2410C" stroke-width="4"/><circle cx="726" cy="99" r="36" fill="#FDEBDD" stroke="#C2410C" stroke-width="4"/><circle cx="726" cy="385" r="36" fill="#FDEBDD" stroke="#C2410C" stroke-width="4"/><circle cx="924" cy="99" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="924" cy="385" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/></svg><p class="v" style="left:52px;top:63px">1</p><p class="v" style="left:52px;top:349px">2</p><p class="v" style="left:250px;top:206px">3</p><p class="v" style="left:492px;top:206px">4</p><p class="v" style="left:690px;top:63px">5</p><p class="v" style="left:690px;top:349px">6</p><p class="v" style="left:888px;top:63px">7</p><p class="v" style="left:888px;top:349px">8</p></div>
+<p class="cap">Màu cam: chu trình đơn 4, 5, 6, 4, có độ dài 3.</p>
+</div>
+<div class="col">
+<ul class="list">
+<li><b class="ink">Chu trình</b>: đường đi có đỉnh đầu trùng đỉnh cuối và không lặp cạnh.</li>
+<li><b class="ink">Chu trình đơn</b>: không lặp đỉnh, trừ đỉnh đầu và đỉnh cuối.</li>
+</ul>
+<div class="card"><p class="ink">Dãy 7, 8, 7 không phải là chu trình.</p><p class="note">Nó đi qua cạnh {7, 8} hai lần.</p></div>
+</div>
+</div>
+<p class="foot">Thuật toán đồ thị · Tuần 1 · Khái niệm về đồ thị</p>
+<div class="pg"></div>
+<aside>Hỏi lớp tìm thêm một chu trình đơn khác trong G₁: 1, 2, 3, 1. G₁ chỉ có hai chu trình đơn.</aside>
+</section>
+<section id="lien-thong" lang="vi">
+<p class="eyebrow">CHƯƠNG 1 · KHÁI NIỆM VỀ ĐỒ THỊ</p>
+<h2>Tính liên thông</h2>
+<div class="row">
+<div class="col" style="flex:none;width:1012px">
+<div class="graph" style="width:1012px;height:484px"><svg aria-label="Đồ thị G1 có hai thành phần liên thông; đỉnh khớp 3 và 4, cầu 3–4 và 7–8 được tô màu cam" width="1012" height="484" viewBox="0 0 1012 484" style="position:absolute;left:0;top:0"><line x1="88.0" y1="135.0" x2="88.0" y2="349.0" stroke="#7A8699" stroke-width="4"/><line x1="117.2" y1="120.1" x2="256.8" y2="220.9" stroke="#7A8699" stroke-width="4"/><line x1="117.2" y1="363.9" x2="256.8" y2="263.1" stroke="#7A8699" stroke-width="4"/><line x1="322.0" y1="242.0" x2="492.0" y2="242.0" stroke="#C2410C" stroke-width="6"/><line x1="557.2" y1="220.9" x2="696.8" y2="120.1" stroke="#7A8699" stroke-width="4"/><line x1="557.2" y1="263.1" x2="696.8" y2="363.9" stroke="#7A8699" stroke-width="4"/><line x1="726.0" y1="135.0" x2="726.0" y2="349.0" stroke="#7A8699" stroke-width="4"/><line x1="924.0" y1="135.0" x2="924.0" y2="349.0" stroke="#C2410C" stroke-width="6"/><circle cx="88" cy="99" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="88" cy="385" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="286" cy="242" r="36" fill="#FDEBDD" stroke="#C2410C" stroke-width="4"/><circle cx="528" cy="242" r="36" fill="#FDEBDD" stroke="#C2410C" stroke-width="4"/><circle cx="726" cy="99" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="726" cy="385" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="924" cy="99" r="36" fill="#E3F4E7" stroke="#2B8A3E" stroke-width="4"/><circle cx="924" cy="385" r="36" fill="#E3F4E7" stroke="#2B8A3E" stroke-width="4"/></svg><p class="v" style="left:52px;top:63px">1</p><p class="v" style="left:52px;top:349px">2</p><p class="v" style="left:250px;top:206px">3</p><p class="v" style="left:492px;top:206px">4</p><p class="v" style="left:690px;top:63px">5</p><p class="v" style="left:690px;top:349px">6</p><p class="v" style="left:888px;top:63px">7</p><p class="v" style="left:888px;top:349px">8</p></div>
+<p class="cap">Màu cam: đỉnh khớp 3, 4 và cầu {3, 4}, {7, 8}. Màu xanh lá: thành phần {7, 8}.</p>
+</div>
+<div class="col">
+<ul class="list">
+<li><b class="ink">Liên thông</b>: giữa mọi cặp đỉnh đều có đường đi.</li>
+<li><b class="ink">Thành phần liên thông</b>: nhóm đỉnh đến được nhau, không mở rộng thêm được.</li>
+<li><b class="ink">Đỉnh khớp</b>: xóa đỉnh thì số thành phần tăng.</li>
+<li><b class="ink">Cầu</b>: xóa cạnh thì số thành phần tăng.</li>
+</ul>
+<div class="card"><p class="ink">G₁ không liên thông: có 2 thành phần.</p></div>
+</div>
+</div>
+<p class="foot">Thuật toán đồ thị · Tuần 1 · Khái niệm về đồ thị</p>
+<div class="pg"></div>
+<aside>Hỏi: xóa đỉnh 4 thì còn mấy thành phần? Đáp án: 3, gồm {1, 2, 3}, {5, 6}, {7, 8}.</aside>
+</section>
+<section id="lien-thong-manh" lang="vi">
+<p class="eyebrow">CHƯƠNG 1 · KHÁI NIỆM VỀ ĐỒ THỊ</p>
+<h2>Liên thông trên đồ thị có hướng</h2>
+<div class="row">
+<div class="col" style="flex:none;width:950px">
+<div class="graph" style="width:950px;height:475px"><svg aria-label="Đồ thị có hướng G2: chu trình A→B→C→A, cung C→D, và hai cung D→E, E→D" width="950" height="475" viewBox="0 0 950 475" style="position:absolute;left:0;top:0"><line x1="86.0" y1="133.0" x2="86.0" y2="328.0" stroke="#7A8699" stroke-width="4"/><polygon points="86.0,342.0 77.0,324.0 95.0,324.0" fill="#7A8699"/><line x1="116.2" y1="358.4" x2="260.0" y2="265.2" stroke="#7A8699" stroke-width="4"/><polygon points="271.8,257.6 261.6,274.9 251.8,259.8" fill="#7A8699"/><line x1="271.9" y1="218.3" x2="127.9" y2="124.3" stroke="#7A8699" stroke-width="4"/><polygon points="116.1,116.7 136.1,119.0 126.3,134.1" fill="#7A8699"/><line x1="338.0" y1="238.0" x2="533.0" y2="238.0" stroke="#7A8699" stroke-width="4"/><polygon points="547.0,238.0 529.0,247.0 529.0,229.0" fill="#7A8699"/><line x1="619.0" y1="247.0" x2="814.0" y2="247.0" stroke="#7A8699" stroke-width="4"/><polygon points="828.0,247.0 810.0,256.0 810.0,238.0" fill="#7A8699"/><line x1="828.0" y1="229.0" x2="633.0" y2="229.0" stroke="#7A8699" stroke-width="4"/><polygon points="619.0,229.0 637.0,220.0 637.0,238.0" fill="#7A8699"/><circle cx="86" cy="97" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="86" cy="378" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="302" cy="238" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="583" cy="238" r="36" fill="#E3F4E7" stroke="#2B8A3E" stroke-width="4"/><circle cx="864" cy="238" r="36" fill="#E3F4E7" stroke="#2B8A3E" stroke-width="4"/></svg><p class="v" style="left:50px;top:61px">A</p><p class="v" style="left:50px;top:342px">B</p><p class="v" style="left:266px;top:202px">C</p><p class="v" style="left:547px;top:202px">D</p><p class="v" style="left:828px;top:202px">E</p></div>
+<p class="cap">Đồ thị G₂. Hai màu ứng với hai thành phần liên thông mạnh: {A, B, C} và {D, E}.</p>
+</div>
+<div class="col">
+<ul class="list">
+<li><b class="ink">Liên thông mạnh</b>: với mọi cặp u, v, có đường đi từ u đến v và từ v đến u.</li>
+<li><b class="ink">Liên thông yếu</b>: bỏ hướng các cung thì được đồ thị liên thông.</li>
+</ul>
+<div class="card"><p class="ink">G₂ liên thông yếu nhưng không liên thông mạnh.</p><p class="note">Đi được từ A đến D, nhưng không có đường về.</p></div>
+</div>
+</div>
+<p class="foot">Thuật toán đồ thị · Tuần 1 · Khái niệm về đồ thị</p>
+<div class="pg"></div>
+<aside>Hỏi: cần thêm ít nhất mấy cung để G₂ liên thông mạnh? Một cung, chẳng hạn (E, A).</aside>
+</section>
+<section id="do-thi-con" lang="vi">
+<p class="eyebrow">CHƯƠNG 1 · KHÁI NIỆM VỀ ĐỒ THỊ</p>
+<h2>Đồ thị con</h2>
+<div class="row" style="gap:48px">
+<div class="fig"><div class="graph" style="width:483px;height:437px"><svg aria-label="Đồ thị H: hình vuông 1, 2, 3, 4 và đường chéo 1–3" width="483" height="437" viewBox="0 0 483 437" style="position:absolute;left:0;top:0"><line x1="116.0" y1="80.0" x2="366.0" y2="80.0" stroke="#7A8699" stroke-width="4"/><line x1="402.0" y1="116.0" x2="402.0" y2="320.0" stroke="#7A8699" stroke-width="4"/><line x1="366.0" y1="356.0" x2="116.0" y2="356.0" stroke="#7A8699" stroke-width="4"/><line x1="80.0" y1="320.0" x2="80.0" y2="116.0" stroke="#7A8699" stroke-width="4"/><line x1="107.3" y1="103.4" x2="374.7" y2="332.6" stroke="#7A8699" stroke-width="4"/><circle cx="80" cy="80" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="402" cy="80" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="402" cy="356" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="80" cy="356" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/></svg><p class="v" style="left:44px;top:44px">1</p><p class="v" style="left:366px;top:44px">2</p><p class="v" style="left:366px;top:320px">3</p><p class="v" style="left:44px;top:320px">4</p></div><p class="cap">Đồ thị H</p></div>
+<div class="fig"><div class="graph" style="width:483px;height:437px"><svg aria-label="Đồ thị con của H gồm các đỉnh 1, 2, 3 và ba cạnh giữa chúng" width="483" height="437" viewBox="0 0 483 437" style="position:absolute;left:0;top:0"><line x1="116.0" y1="80.0" x2="366.0" y2="80.0" stroke="#7A8699" stroke-width="4"/><line x1="402.0" y1="116.0" x2="402.0" y2="320.0" stroke="#7A8699" stroke-width="4"/><line x1="107.3" y1="103.4" x2="374.7" y2="332.6" stroke="#7A8699" stroke-width="4"/><circle cx="80" cy="80" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="402" cy="80" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="402" cy="356" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/></svg><p class="v" style="left:44px;top:44px">1</p><p class="v" style="left:366px;top:44px">2</p><p class="v" style="left:366px;top:320px">3</p></div><p class="cap">Một đồ thị con của H</p></div>
+<div class="col">
+<p>G′ = (V′, E′) là <b class="ink">đồ thị con</b> của G = (V, E) nếu:</p>
+<p class="formula">V′ ⊆ V và E′ ⊆ E</p>
+<p>Mỗi cạnh được giữ lại phải có cả hai đầu mút thuộc V′.</p>
+<p class="small">Giữ lại mọi đỉnh (V′ = V) thì gọi là đồ thị con khung. Khái niệm này dùng lại ở chương 6, cây khung.</p>
+</div>
+</div>
+<p class="foot">Thuật toán đồ thị · Tuần 1 · Khái niệm về đồ thị</p>
+<div class="pg"></div>
+<aside>Bỏ đỉnh 4 thì phải bỏ luôn hai cạnh liên thuộc với nó.</aside>
+</section>
+<section id="phan-bac" lang="vi" class="dark">
+<div class="stack" style="height:792px;justify-content:center;gap:32px">
+<p class="eyebrow">MỤC 1.4</p>
+<h1>Bậc của đỉnh</h1>
+<p class="lead">Bậc, bán bậc vào và bán bậc ra · Định lý bắt tay</p>
+</div>
+<p class="foot">Thuật toán đồ thị · Tuần 1 · Khái niệm về đồ thị</p>
+<div class="pg"></div>
+<aside></aside>
+</section>
+<section id="bac" lang="vi">
+<p class="eyebrow">CHƯƠNG 1 · KHÁI NIỆM VỀ ĐỒ THỊ</p>
+<h2>Bậc của đỉnh</h2>
+<div class="row">
+<div class="col" style="flex:none;width:800px">
+<div class="graph" style="width:799px;height:454px"><svg aria-label="Đồ thị 6 đỉnh với các cạnh 1–2, 1–3, 2–3, 3–4, 4–5; đỉnh 6 không có cạnh nào" width="799" height="454" viewBox="0 0 799 454" style="position:absolute;left:0;top:0"><line x1="86.0" y1="133.0" x2="86.0" y2="342.0" stroke="#7A8699" stroke-width="4"/><line x1="115.2" y1="118.1" x2="251.8" y2="216.9" stroke="#7A8699" stroke-width="4"/><line x1="115.2" y1="357.0" x2="251.8" y2="259.0" stroke="#7A8699" stroke-width="4"/><line x1="317.0" y1="238.0" x2="461.0" y2="238.0" stroke="#7A8699" stroke-width="4"/><line x1="533.0" y1="238.0" x2="677.0" y2="238.0" stroke="#7A8699" stroke-width="4"/><circle cx="86" cy="97" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="86" cy="378" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="281" cy="238" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="497" cy="238" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="713" cy="238" r="36" fill="#FDEBDD" stroke="#C2410C" stroke-width="4"/><circle cx="497" cy="65" r="36" fill="#E3F4E7" stroke="#2B8A3E" stroke-width="4"/></svg><p class="v" style="left:50px;top:61px">1</p><p class="v" style="left:50px;top:342px">2</p><p class="v" style="left:245px;top:202px">3</p><p class="v" style="left:461px;top:202px">4</p><p class="v" style="left:677px;top:202px">5</p><p class="v" style="left:461px;top:29px">6</p></div>
+<table>
+<tr><th>v</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+<tr><td><b>deg(v)</b></td><td>2</td><td>2</td><td>3</td><td>2</td><td>1</td><td>0</td></tr>
+</table>
+</div>
+<div class="col">
+<p class="lead"><b>deg(v)</b> là số cạnh liên thuộc với đỉnh v.</p>
+<ul class="list">
+<li><b class="orange">Đỉnh treo</b>: bậc 1. Trong hình là đỉnh 5, màu cam.</li>
+<li><b class="green">Đỉnh cô lập</b>: bậc 0. Trong hình là đỉnh 6, màu xanh lá.</li>
+<li>Mỗi khuyên tại v được tính 2 lần vào deg(v).</li>
+</ul>
+</div>
+</div>
+<p class="foot">Thuật toán đồ thị · Tuần 1 · Khái niệm về đồ thị</p>
+<div class="pg"></div>
+<aside>Cho sinh viên tự điền bảng bậc. Tổng bậc là 10, gấp đôi số cạnh: dẫn sang định lý bắt tay.</aside>
+</section>
+<section id="ban-bac" lang="vi">
+<p class="eyebrow">CHƯƠNG 1 · KHÁI NIỆM VỀ ĐỒ THỊ</p>
+<h2>Bán bậc vào và bán bậc ra</h2>
+<div class="row">
+<div class="col" style="flex:none;width:780px">
+<div class="graph" style="width:741px;height:390px"><svg aria-label="Đồ thị có hướng với các cung A→B, A→C, B→C, C→A, C→D, D→C, E→A" width="741" height="390" viewBox="0 0 741 390" style="position:absolute;left:0;top:0"><line x1="217.7" y1="105.8" x2="104.1" y2="272.7" stroke="#7A8699" stroke-width="4"/><polygon points="96.3,284.2 98.9,264.3 113.8,274.4" fill="#7A8699"/><line x1="251.6" y1="110.5" x2="371.6" y2="278.5" stroke="#7A8699" stroke-width="4"/><polygon points="379.8,289.9 362.0,280.5 376.6,270.1" fill="#7A8699"/><line x1="112.0" y1="314.0" x2="358.0" y2="314.0" stroke="#7A8699" stroke-width="4"/><polygon points="372.0,314.0 354.0,323.0 354.0,305.0" fill="#7A8699"/><line x1="394.4" y1="279.5" x2="274.4" y2="111.5" stroke="#7A8699" stroke-width="4"/><polygon points="266.2,100.1 284.0,109.5 269.4,119.9" fill="#7A8699"/><line x1="444.0" y1="323.0" x2="615.0" y2="323.0" stroke="#7A8699" stroke-width="4"/><polygon points="629.0,323.0 611.0,332.0 611.0,314.0" fill="#7A8699"/><line x1="629.0" y1="305.0" x2="458.0" y2="305.0" stroke="#7A8699" stroke-width="4"/><polygon points="444.0,305.0 462.0,296.0 462.0,314.0" fill="#7A8699"/><line x1="534.0" y1="76.0" x2="288.0" y2="76.0" stroke="#7A8699" stroke-width="4"/><polygon points="274.0,76.0 292.0,67.0 292.0,85.0" fill="#7A8699"/><circle cx="238" cy="76" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="76" cy="314" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="408" cy="314" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="665" cy="314" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="570" cy="76" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/></svg><p class="v" style="left:202px;top:40px">A</p><p class="v" style="left:40px;top:278px">B</p><p class="v" style="left:372px;top:278px">C</p><p class="v" style="left:629px;top:278px">D</p><p class="v" style="left:534px;top:40px">E</p></div>
+<table>
+<tr><th style="width:28%">v</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr>
+<tr><td><b>deg⁺(v)</b></td><td>2</td><td>1</td><td>2</td><td>1</td><td>1</td></tr>
+<tr><td><b>deg⁻(v)</b></td><td>2</td><td>1</td><td>3</td><td>1</td><td>0</td></tr>
+</table>
+</div>
+<div class="col">
+<p>Trong đồ thị có hướng, mỗi đỉnh có hai loại bậc:</p>
+<ul class="list">
+<li><b class="ink">Bán bậc ra deg⁺(v)</b>: số cung đi ra khỏi v.</li>
+<li><b class="ink">Bán bậc vào deg⁻(v)</b>: số cung đi vào v.</li>
+</ul>
+<div class="card"><p class="ink">Đỉnh C: 2 cung đi ra, 3 cung đi vào.</p><p class="note">Tổng mỗi dòng của bảng đều bằng 7, đúng bằng số cung.</p></div>
+</div>
+</div>
+<p class="foot">Thuật toán đồ thị · Tuần 1 · Khái niệm về đồ thị</p>
+<div class="pg"></div>
+<aside>Che dòng deg⁻ và cho lớp tự đếm. Nhận xét tổng hai dòng bằng nhau trước khi phát biểu định lý.</aside>
+</section>
+<section id="bat-tay" lang="vi">
+<p class="eyebrow">CHƯƠNG 1 · KHÁI NIỆM VỀ ĐỒ THỊ</p>
+<h2>Định lý bắt tay</h2>
+<div class="row" style="align-items:stretch;gap:48px">
+<div class="card" style="flex:1;gap:20px;padding:40px">
+<p class="eyebrow">ĐỒ THỊ VÔ HƯỚNG</p>
+<p class="formula">Σ deg(v) = 2m</p>
+<p>Tổng bậc của tất cả các đỉnh bằng 2 lần số cạnh.</p>
+<p class="note">Vì mỗi cạnh góp 1 vào bậc của mỗi đầu mút, tức góp đúng 2 vào tổng.</p>
+</div>
+<div class="card" style="flex:1;gap:20px;padding:40px">
+<p class="eyebrow">ĐỒ THỊ CÓ HƯỚNG</p>
+<p class="formula">Σ deg⁺(v) = Σ deg⁻(v) = m</p>
+<p>Tổng bán bậc ra bằng tổng bán bậc vào và bằng số cung.</p>
+<p class="note">Vì mỗi cung đi ra khỏi đúng một đỉnh và đi vào đúng một đỉnh.</p>
+</div>
+</div>
+<p class="lead" style="margin-top:44px"><b>Hệ quả.</b> Trong mọi đồ thị vô hướng, số đỉnh bậc lẻ luôn là một số chẵn.</p>
+<p class="foot">Thuật toán đồ thị · Tuần 1 · Khái niệm về đồ thị</p>
+<div class="pg"></div>
+<aside>Hình ảnh bắt tay: mỗi cái bắt tay có hai người tham gia. Hệ quả: tổng bậc chẵn nên số đỉnh bậc lẻ phải chẵn; sẽ dùng lại ở chương 7 (Euler).</aside>
+</section>
+<section id="bai-tap" lang="vi">
+<p class="eyebrow">BÀI TẬP TẠI LỚP</p>
+<h2>Áp dụng định lý bắt tay</h2>
+<div class="stack" style="gap:22px"><div class="qa"><p class="num" style="width:56px">a)</p><p class="q">Đồ thị vô hướng 5 đỉnh có bậc lần lượt là 2, 3, 2, 1, 2. Đồ thị có bao nhiêu cạnh?</p><p class="a fragment">5 cạnh</p></div><div class="qa"><p class="num" style="width:56px">b)</p><p class="q">Đồ thị vô hướng có 6 đỉnh và 8 cạnh. Tổng bậc của các đỉnh là bao nhiêu?</p><p class="a fragment">16</p></div><div class="qa"><p class="num" style="width:56px">c)</p><p class="q">Đồ thị vô hướng có 5 đỉnh, 6 cạnh, bậc các đỉnh là 2, 2, 1, 2 và x. Tìm x.</p><p class="a fragment">x = 5</p></div><div class="qa"><p class="num" style="width:56px">d)</p><p class="q">Mỗi người bắt tay mỗi người khác đúng một lần, tổng cộng 28 cái bắt tay. Có bao nhiêu người?</p><p class="a fragment">8 người</p></div><div class="qa"><p class="num" style="width:56px">e)</p><p class="q">Lớp có 25 sinh viên, mỗi người bắt tay đúng 4 người khác. Có bao nhiêu cái bắt tay?</p><p class="a fragment">50 cái</p></div></div>
+<p class="foot">Thuật toán đồ thị · Tuần 1 · Khái niệm về đồ thị</p>
+<div class="pg"></div>
+<aside>Mỗi lần bấm hiện một đáp án. a) (2+3+2+1+2)/2 = 5. b) 2 × 8 = 16. c) 12 − 7 = 5. d) n(n − 1)/2 = 28 nên n = 8. e) 25 × 4 / 2 = 50.</aside>
+</section>
+<section id="phan-dang" lang="vi" class="dark">
+<div class="stack" style="height:792px;justify-content:center;gap:32px">
+<p class="eyebrow">MỤC 1.5</p>
+<h1>Một số dạng đồ thị</h1>
+<p class="lead">Đầy đủ · Vòng · Bánh xe · Hai phía · Bù · Phẳng</p>
+</div>
+<p class="foot">Thuật toán đồ thị · Tuần 1 · Khái niệm về đồ thị</p>
+<div class="pg"></div>
+<aside></aside>
+</section>
+<section id="day-du" lang="vi">
+<p class="eyebrow">CHƯƠNG 1 · KHÁI NIỆM VỀ ĐỒ THỊ</p>
+<h2>Đầy đủ, vòng, bánh xe</h2>
+<div class="row" style="gap:32px">
+<div class="col" style="align-items:center;gap:14px"><div class="graph" style="width:440px;height:380px"><svg aria-label="Đồ thị đầy đủ K5" width="440" height="380" viewBox="0 0 440 380" style="position:absolute;left:0;top:0"><line x1="249.1" y1="71.2" x2="333.9" y2="132.8" stroke="#7A8699" stroke-width="4"/><line x1="231.1" y1="84.2" x2="296.9" y2="286.8" stroke="#7A8699" stroke-width="4"/><line x1="208.9" y1="84.2" x2="143.1" y2="286.8" stroke="#7A8699" stroke-width="4"/><line x1="190.9" y1="71.2" x2="106.1" y2="132.8" stroke="#7A8699" stroke-width="4"/><line x1="351.7" y1="188.2" x2="319.3" y2="286.8" stroke="#7A8699" stroke-width="4"/><line x1="333.8" y1="175.1" x2="161.2" y2="299.9" stroke="#7A8699" stroke-width="4"/><line x1="327.0" y1="154.0" x2="113.0" y2="154.0" stroke="#7A8699" stroke-width="4"/><line x1="272.0" y1="321.0" x2="168.0" y2="321.0" stroke="#7A8699" stroke-width="4"/><line x1="278.8" y1="299.9" x2="106.2" y2="175.1" stroke="#7A8699" stroke-width="4"/><line x1="120.7" y1="286.8" x2="88.3" y2="188.2" stroke="#7A8699" stroke-width="4"/><circle cx="220" cy="50" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="363" cy="154" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="308" cy="321" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="132" cy="321" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="77" cy="154" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/></svg><p class="v" style="left:184px;top:14px">1</p><p class="v" style="left:327px;top:118px">2</p><p class="v" style="left:272px;top:285px">3</p><p class="v" style="left:96px;top:285px">4</p><p class="v" style="left:41px;top:118px">5</p></div><h3>Đầy đủ Kₙ</h3><p class="small" style="text-align:center">Mỗi cặp đỉnh có đúng một cạnh</p><p class="formula">m = n(n – 1)/2</p></div>
+<div class="col" style="align-items:center;gap:14px"><div class="graph" style="width:440px;height:380px"><svg aria-label="Đồ thị vòng C6" width="440" height="380" viewBox="0 0 440 380" style="position:absolute;left:0;top:0"><line x1="251.2" y1="68.0" x2="318.8" y2="107.0" stroke="#7A8699" stroke-width="4"/><line x1="350.0" y1="161.0" x2="350.0" y2="239.0" stroke="#7A8699" stroke-width="4"/><line x1="318.8" y1="293.0" x2="251.2" y2="332.0" stroke="#7A8699" stroke-width="4"/><line x1="188.8" y1="332.0" x2="121.2" y2="293.0" stroke="#7A8699" stroke-width="4"/><line x1="90.0" y1="239.0" x2="90.0" y2="161.0" stroke="#7A8699" stroke-width="4"/><line x1="121.2" y1="107.0" x2="188.8" y2="68.0" stroke="#7A8699" stroke-width="4"/><circle cx="220" cy="50" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="350" cy="125" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="350" cy="275" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="220" cy="350" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="90" cy="275" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="90" cy="125" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/></svg><p class="v" style="left:184px;top:14px">1</p><p class="v" style="left:314px;top:89px">2</p><p class="v" style="left:314px;top:239px">3</p><p class="v" style="left:184px;top:314px">4</p><p class="v" style="left:54px;top:239px">5</p><p class="v" style="left:54px;top:89px">6</p></div><h3>Vòng Cₙ, n ≥ 3</h3><p class="small" style="text-align:center">Một chu trình duy nhất qua mọi đỉnh</p><p class="formula">m = n</p></div>
+<div class="col" style="align-items:center;gap:14px"><div class="graph" style="width:440px;height:380px"><svg aria-label="Đồ thị bánh xe W6: vòng 5 đỉnh và một đỉnh tâm" width="440" height="380" viewBox="0 0 440 380" style="position:absolute;left:0;top:0"><line x1="249.1" y1="71.2" x2="333.9" y2="132.8" stroke="#7A8699" stroke-width="4"/><line x1="351.7" y1="188.2" x2="319.3" y2="286.8" stroke="#7A8699" stroke-width="4"/><line x1="272.0" y1="321.0" x2="168.0" y2="321.0" stroke="#7A8699" stroke-width="4"/><line x1="120.7" y1="286.8" x2="88.3" y2="188.2" stroke="#7A8699" stroke-width="4"/><line x1="106.1" y1="132.8" x2="190.9" y2="71.2" stroke="#7A8699" stroke-width="4"/><line x1="220.0" y1="164.0" x2="220.0" y2="86.0" stroke="#7A8699" stroke-width="4"/><line x1="254.3" y1="189.0" x2="328.7" y2="165.0" stroke="#7A8699" stroke-width="4"/><line x1="241.2" y1="229.1" x2="286.8" y2="291.9" stroke="#7A8699" stroke-width="4"/><line x1="198.8" y1="229.1" x2="153.2" y2="291.9" stroke="#7A8699" stroke-width="4"/><line x1="185.7" y1="189.0" x2="111.3" y2="165.0" stroke="#7A8699" stroke-width="4"/><circle cx="220" cy="50" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="363" cy="154" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="308" cy="321" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="132" cy="321" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="77" cy="154" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="220" cy="200" r="36" fill="#FDEBDD" stroke="#C2410C" stroke-width="4"/></svg><p class="v" style="left:184px;top:14px">1</p><p class="v" style="left:327px;top:118px">2</p><p class="v" style="left:272px;top:285px">3</p><p class="v" style="left:96px;top:285px">4</p><p class="v" style="left:41px;top:118px">5</p><p class="v" style="left:184px;top:164px">0</p></div><h3>Bánh xe Wₙ, n ≥ 4</h3><p class="small" style="text-align:center">Vòng Cₙ₋₁ và một đỉnh tâm nối với cả vòng</p><p class="formula">m = 2(n – 1)</p></div>
+</div>
+<p class="foot">Thuật toán đồ thị · Tuần 1 · Khái niệm về đồ thị</p>
+<div class="pg"></div>
+<aside>Hình: K₅, C₆, W₆. Lưu ý n của Wₙ là tổng số đỉnh, kể cả tâm (đỉnh màu cam). Cho lớp tự suy ra công thức số cạnh trước khi xem.</aside>
+</section>
+<section id="hai-phia" lang="vi">
+<p class="eyebrow">CHƯƠNG 1 · KHÁI NIỆM VỀ ĐỒ THỊ</p>
+<h2>Đồ thị hai phía</h2>
+<div class="row">
+<div class="col" style="flex:none;width:852px">
+<div class="graph" style="width:851px;height:448px"><svg aria-label="Đồ thị hai phía: phía X gồm 1, 2, 3 ở trên, phía Y gồm 4, 5, 6, 7 ở dưới" width="851" height="448" viewBox="0 0 851 448" style="position:absolute;left:0;top:0"><line x1="146.4" y1="112.4" x2="77.6" y2="335.6" stroke="#7A8699" stroke-width="4"/><line x1="174.0" y1="109.7" x2="297.0" y2="338.3" stroke="#7A8699" stroke-width="4"/><line x1="413.1" y1="111.6" x2="326.9" y2="336.4" stroke="#7A8699" stroke-width="4"/><line x1="441.0" y1="110.7" x2="545.0" y2="337.3" stroke="#7A8699" stroke-width="4"/><line x1="679.0" y1="110.7" x2="575.0" y2="337.3" stroke="#7A8699" stroke-width="4"/><line x1="704.6" y1="112.4" x2="773.4" y2="335.6" stroke="#7A8699" stroke-width="4"/><line x1="186.2" y1="99.1" x2="530.8" y2="348.9" stroke="#7A8699" stroke-width="4"/><circle cx="157" cy="78" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="426" cy="78" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="694" cy="78" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="67" cy="370" r="36" fill="#E3F4E7" stroke="#2B8A3E" stroke-width="4"/><circle cx="314" cy="370" r="36" fill="#E3F4E7" stroke="#2B8A3E" stroke-width="4"/><circle cx="560" cy="370" r="36" fill="#E3F4E7" stroke="#2B8A3E" stroke-width="4"/><circle cx="784" cy="370" r="36" fill="#E3F4E7" stroke="#2B8A3E" stroke-width="4"/></svg><p class="v" style="left:121px;top:42px">1</p><p class="v" style="left:390px;top:42px">2</p><p class="v" style="left:658px;top:42px">3</p><p class="v" style="left:31px;top:334px">4</p><p class="v" style="left:278px;top:334px">5</p><p class="v" style="left:524px;top:334px">6</p><p class="v" style="left:748px;top:334px">7</p></div>
+<p class="cap">Phía X = {1, 2, 3} ở hàng trên, phía Y = {4, 5, 6, 7} ở hàng dưới.</p>
+</div>
+<div class="col">
+<p>Chia được tập đỉnh thành hai phần X và Y sao cho:</p>
+<ul class="list">
+<li>V = X ∪ Y, X ∩ Y = ∅, X và Y khác rỗng.</li>
+<li><b class="ink">Mỗi cạnh nối một đỉnh của X với một đỉnh của Y.</b></li>
+</ul>
+<div class="card"><p class="ink"><b>Định lý.</b> Đồ thị là hai phía khi và chỉ khi không có chu trình độ dài lẻ.</p></div>
+</div>
+</div>
+<p class="foot">Thuật toán đồ thị · Tuần 1 · Khái niệm về đồ thị</p>
+<div class="pg"></div>
+<aside>Ví dụ: phân công ứng viên với công việc. Hỏi: C₅ có phải hai phía không? Không, vì nó là chu trình độ dài 5. Thuật toán kiểm tra bằng BFS học ở tuần 3.</aside>
+</section>
+<section id="do-thi-bu" lang="vi">
+<p class="eyebrow">CHƯƠNG 1 · KHÁI NIỆM VỀ ĐỒ THỊ</p>
+<h2>Đồ thị bù</h2>
+<div class="row" style="gap:40px">
+<div class="fig"><div class="graph" style="width:462px;height:418px"><svg aria-label="Đồ thị G trên 5 đỉnh với 6 cạnh" width="462" height="418" viewBox="0 0 462 418" style="position:absolute;left:0;top:0"><line x1="260.1" y1="76.2" x2="358.9" y2="147.8" stroke="#7A8699" stroke-width="4"/><line x1="376.8" y1="203.2" x2="339.2" y2="318.8" stroke="#7A8699" stroke-width="4"/><line x1="292.0" y1="353.0" x2="170.0" y2="353.0" stroke="#7A8699" stroke-width="4"/><line x1="122.8" y1="318.8" x2="85.2" y2="203.2" stroke="#7A8699" stroke-width="4"/><line x1="103.1" y1="147.8" x2="201.9" y2="76.2" stroke="#7A8699" stroke-width="4"/><line x1="242.1" y1="89.2" x2="316.9" y2="318.8" stroke="#7A8699" stroke-width="4"/><circle cx="231" cy="55" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="388" cy="169" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="328" cy="353" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="134" cy="353" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="74" cy="169" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/></svg><p class="v" style="left:195px;top:19px">1</p><p class="v" style="left:352px;top:133px">2</p><p class="v" style="left:292px;top:317px">3</p><p class="v" style="left:98px;top:317px">4</p><p class="v" style="left:38px;top:133px">5</p></div><p class="cap">G: 6 cạnh</p></div>
+<div class="fig"><div class="graph" style="width:462px;height:418px"><svg aria-label="Đồ thị H là đồ thị bù của G, gồm 4 cạnh 1–4, 2–4, 2–5, 3–5" width="462" height="418" viewBox="0 0 462 418" style="position:absolute;left:0;top:0"><line x1="219.9" y1="89.2" x2="145.1" y2="318.8" stroke="#C2410C" stroke-width="6"/><line x1="358.8" y1="190.1" x2="163.2" y2="331.9" stroke="#C2410C" stroke-width="6"/><line x1="352.0" y1="169.0" x2="110.0" y2="169.0" stroke="#C2410C" stroke-width="6"/><line x1="298.8" y1="331.9" x2="103.2" y2="190.1" stroke="#C2410C" stroke-width="6"/><circle cx="231" cy="55" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="388" cy="169" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="328" cy="353" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="134" cy="353" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="74" cy="169" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/></svg><p class="v" style="left:195px;top:19px">1</p><p class="v" style="left:352px;top:133px">2</p><p class="v" style="left:292px;top:317px">3</p><p class="v" style="left:98px;top:317px">4</p><p class="v" style="left:38px;top:133px">5</p></div><p class="cap">H, đồ thị bù của G: 4 cạnh</p></div>
+<div class="col">
+<p>H là <b class="ink">đồ thị bù</b> của G nếu:</p>
+<ul class="list">
+<li>H có cùng tập đỉnh với G;</li>
+<li>H chứa đúng những cạnh cần thêm vào G để G thành đồ thị đầy đủ.</li>
+</ul>
+<p class="formula">m(G) + m(H) = n(n – 1)/2</p>
+<p class="small">Ở đây 6 + 4 = 10, số cạnh của K₅.</p>
+</div>
+</div>
+<p class="foot">Thuật toán đồ thị · Tuần 1 · Khái niệm về đồ thị</p>
+<div class="pg"></div>
+<aside>Hai đỉnh kề nhau trong H khi và chỉ khi chúng không kề nhau trong G. Hỏi: đỉnh 1 có bậc 3 trong G thì bậc mấy trong H? 4 − 3 = 1.</aside>
+</section>
+<section id="do-thi-phang" lang="vi">
+<p class="eyebrow">CHƯƠNG 1 · KHÁI NIỆM VỀ ĐỒ THỊ</p>
+<h2>Đồ thị phẳng</h2>
+<div class="row" style="gap:40px">
+<div class="fig"><div class="graph" style="width:462px;height:440px"><svg aria-label="K4 vẽ theo hình vuông, hai đường chéo cắt nhau" width="462" height="440" viewBox="0 0 462 440" style="position:absolute;left:0;top:0"><line x1="113.0" y1="77.0" x2="349.0" y2="77.0" stroke="#7A8699" stroke-width="4"/><line x1="103.4" y1="101.5" x2="358.6" y2="338.5" stroke="#7A8699" stroke-width="4"/><line x1="77.0" y1="113.0" x2="77.0" y2="327.0" stroke="#7A8699" stroke-width="4"/><line x1="385.0" y1="113.0" x2="385.0" y2="327.0" stroke="#7A8699" stroke-width="4"/><line x1="358.6" y1="101.5" x2="103.4" y2="338.5" stroke="#7A8699" stroke-width="4"/><line x1="349.0" y1="363.0" x2="113.0" y2="363.0" stroke="#7A8699" stroke-width="4"/><circle cx="77" cy="77" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="385" cy="77" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="385" cy="363" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="77" cy="363" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/></svg><p class="v" style="left:41px;top:41px">1</p><p class="v" style="left:349px;top:41px">2</p><p class="v" style="left:349px;top:327px">3</p><p class="v" style="left:41px;top:327px">4</p></div><p class="cap">K₄: hai cạnh cắt nhau</p></div>
+<div class="fig"><div class="graph" style="width:462px;height:440px"><svg aria-label="K4 vẽ lại với đỉnh 3 ở trong tam giác, không có cạnh nào cắt nhau" width="462" height="440" viewBox="0 0 462 440" style="position:absolute;left:0;top:0"><line x1="249.7" y1="96.8" x2="399.3" y2="343.2" stroke="#7A8699" stroke-width="4"/><line x1="231.0" y1="102.0" x2="231.0" y2="222.0" stroke="#7A8699" stroke-width="4"/><line x1="212.3" y1="96.8" x2="62.7" y2="343.2" stroke="#7A8699" stroke-width="4"/><line x1="387.4" y1="355.0" x2="261.6" y2="277.0" stroke="#7A8699" stroke-width="4"/><line x1="382.0" y1="374.0" x2="80.0" y2="374.0" stroke="#7A8699" stroke-width="4"/><line x1="200.4" y1="277.0" x2="74.6" y2="355.0" stroke="#7A8699" stroke-width="4"/><circle cx="231" cy="66" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="418" cy="374" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="44" cy="374" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/><circle cx="231" cy="258" r="36" fill="#E7F1FB" stroke="#1864AB" stroke-width="4"/></svg><p class="v" style="left:195px;top:30px">1</p><p class="v" style="left:382px;top:338px">2</p><p class="v" style="left:8px;top:338px">4</p><p class="v" style="left:195px;top:222px">3</p></div><p class="cap">K₄ vẽ lại: không cạnh nào cắt nhau</p></div>
+<div class="col">
+<p class="lead"><b>Đồ thị phẳng</b> là đồ thị có thể vẽ trên mặt phẳng sao cho các cạnh không cắt nhau.</p>
+<p>Chỉ cần có một cách vẽ như vậy. Vì thế K₄ là đồ thị phẳng.</p>
+<p class="small">K₅ và K₃,₃ không phẳng: vẽ cách nào cũng có cạnh cắt nhau.</p>
+</div>
+</div>
+<p class="foot">Thuật toán đồ thị · Tuần 1 · Khái niệm về đồ thị</p>
+<div class="pg"></div>
+<aside>Nhắc lại slide &quot;Hai hình vẽ, một đồ thị&quot;: tính phẳng là tính chất của đồ thị, không phải của hình vẽ. Ứng dụng: thiết kế mạch in.</aside>
+</section>
+<section id="tong-ket" lang="vi">
+<p class="eyebrow">CHƯƠNG 1 · KHÁI NIỆM VỀ ĐỒ THỊ</p>
+<h2>Tóm tắt buổi học</h2>
+<div class="row" style="gap:48px;align-items:stretch">
+<div class="col" style="flex:1.5">
+<ul class="list">
+<li>Đồ thị G = (V, E) gồm tập đỉnh và tập cạnh.</li>
+<li>Phân loại theo ba câu hỏi: có hướng, có cạnh song song hoặc khuyên, có trọng số.</li>
+<li>Thuật ngữ cần thuộc: kề, liên thuộc, đường đi, chu trình, liên thông, đỉnh khớp, cầu.</li>
+<li>Định lý bắt tay: tổng bậc bằng 2 lần số cạnh.</li>
+<li>Các dạng thường gặp: Kₙ, Cₙ, Wₙ, hai phía, đồ thị bù, đồ thị phẳng.</li>
+</ul>
+</div>
+<div class="col">
+<div class="card"><p class="eyebrow">TỰ HỌC</p><p class="ink">Đọc bài và chạy demo các chủ đề 01 đến 04:</p><p class="ink"><b>github.com/hoadm-net/GT_Demo</b></p></div>
+<div class="card"><p class="eyebrow">TUẦN SAU</p><p class="ink">Chương 2: biểu diễn đồ thị trên máy tính bằng ma trận kề, danh sách kề và danh sách cạnh.</p></div>
+</div>
+</div>
+<p class="foot">Thuật toán đồ thị · Tuần 1 · Khái niệm về đồ thị</p>
+<div class="pg"></div>
+<aside>Thực hành tuần này: Bài 1, nhập xuất đồ thị và các thao tác cơ bản.</aside>
+</section>
+
+<div id="notes"></div>
+<div id="help">← → chuyển slide · N ghi chú · F toàn màn hình</div>
+<script>
+const slides = [...document.querySelectorAll('body > section')];
+const notes = document.getElementById('notes');
+let cur = 0;
+
+function fit() {
+  const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+  const x = (innerWidth - 1920 * k) / 2, y = (innerHeight - 1080 * k) / 2;
+  for (const s of slides) s.style.transform = `translate(${x}px, ${y}px) scale(${k})`;
+}
+const steps = s => [...s.querySelectorAll('.fragment')];
+
+// Mở slide i; all = true thì hiện sẵn mọi bước bấm (khi lùi về slide trước)
+function show(i, all = false) {
+  cur = Math.max(0, Math.min(slides.length - 1, i));
+  slides.forEach((s, k) => s.classList.toggle('on', k === cur));
+  steps(slides[cur]).forEach(f => f.classList.toggle('visible', all));
+  const a = slides[cur].querySelector('aside');
+  notes.textContent = a ? a.textContent.trim() : '';
+  history.replaceState(null, '', '#' + (cur + 1));
+}
+function next() {
+  const f = steps(slides[cur]).find(x => !x.classList.contains('visible'));
+  if (f) f.classList.add('visible'); else if (cur < slides.length - 1) show(cur + 1);
+}
+function prev() {
+  const f = steps(slides[cur]).filter(x => x.classList.contains('visible')).pop();
+  if (f) f.classList.remove('visible'); else if (cur > 0) show(cur - 1, true);
+}
+addEventListener('keydown', e => {
+  if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
+  else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
+  else if (e.key === 'Home') show(0);
+  else if (e.key === 'End') show(slides.length - 1);
+  else if (e.key === 'n' || e.key === 'N') notes.classList.toggle('on');
+  else if (e.key === 'f' || e.key === 'F') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+});
+addEventListener('click', e => (e.clientX < innerWidth / 4 ? prev() : next()));
+addEventListener('resize', fit);
+setTimeout(() => document.getElementById('help').remove(), 6000);
+fit();
+show((parseInt(location.hash.slice(1)) || 1) - 1);
+</script>
+</body>
+</html>
