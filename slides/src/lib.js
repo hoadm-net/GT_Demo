@@ -98,10 +98,11 @@ function makeTools(pres, C) {
 
   // Đồ thị vẽ bằng hình khối của PowerPoint: sửa được từng đỉnh, từng cạnh.
   // nodes: { nhãn: [px, py] } theo điểm ảnh; (x, y) là góc trên trái (inch); z là hệ số phóng.
+  // lab: hệ số thu nhỏ nhãn trọng số, dùng khi đồ thị được vẽ nhỏ
   // edges: [u, v, { w: trọng số, k: 'o'|'g'|'b'|'x', bend: độ cong, loop: true, t: vị trí nhãn }]
   const NODE = { '': ['E7F1FB', '1864AB'], g: ['E3F4E7', '2B8A3E'], o: ['FDEBDD', 'C2410C'], d: ['22344F', '74C0FC'] };
   const EDGE = { '': ['7A8699', 2], o: ['C2410C', 3.25], g: ['2B8A3E', 3.25], b: ['1864AB', 3.25], d: ['5B7396', 2] };
-  function graph(slide, nodes, edges, { x, y, z = 1, directed = false, kinds = {}, dark = false, r = 0.26 }) {
+  function graph(slide, nodes, edges, { x, y, z = 1, directed = false, kinds = {}, dark = false, r = 0.26, lab = 1 }) {
     const s = z / 144;
     const P = Object.fromEntries(Object.entries(nodes).map(([k, [px, py]]) => [k, [x + px * s, y + py * s]]));
     const pairs = new Set(edges.map(e => e[0] + '>' + e[1]));
@@ -141,7 +142,7 @@ function makeTools(pres, C) {
         fontSize: 15, bold: true, color: dark ? 'FFFFFF' : C.text1, align: 'center', valign: 'middle', margin: 0, objectName: 'Đỉnh ' + k });
     }
     for (const [t, lx, ly] of labels)
-      slide.addText(t, { x: lx - 0.15, y: ly - 0.12, w: 0.3, h: 0.24, fill: { color: C.background1 }, fontSize: 13, bold: true, color: C.text1,
+      slide.addText(t, { x: lx - 0.15 * lab, y: ly - 0.12 * lab, w: 0.3 * lab, h: 0.24 * lab, fill: { color: C.background1 }, fontSize: 13 * lab, bold: true, color: C.text1,
         align: 'center', valign: 'middle', margin: 0, isTextBox: true, objectName: name('Trọng số') });
   }
 

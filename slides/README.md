@@ -11,6 +11,7 @@ Mỗi buổi học một file PowerPoint, theo đúng thứ tự các tuần tro
 | 5 | Chương 5 (5.1 – 5.5). Đường đi ngắn nhất và thuật toán Dijkstra | [week-05.pptx](./week-05.pptx) |
 | 6 | Chương 5 (5.6 – 5.10). Thuật toán Bellman–Ford và Floyd–Warshall | [week-06.pptx](./week-06.pptx) |
 | 7 | Chương 6 (6.1). Cây và cây khung | [week-07.pptx](./week-07.pptx) |
+| 8 | Chương 6 (6.2). Thuật toán Kruskal và Prim | [week-08.pptx](./week-08.pptx) |
 
 ## Cách dùng
 
