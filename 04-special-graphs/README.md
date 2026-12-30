@@ -57,6 +57,49 @@ Số cạnh trong bảng có thể suy ra từ [định lý bắt tay](../03-ver
 
 Thuật toán kiểm tra tính hai phía bằng BFS được học ở tuần 3.
 
+### 4. Đồ thị bù
+
+Cho đơn đồ thị vô hướng G = (V, E). Đồ thị H là **đồ thị bù** (complement graph) của G nếu:
+
+- H có **cùng tập đỉnh** với G;
+- H chứa đúng những cạnh **cần thêm vào G** để G trở thành đồ thị đầy đủ.
+
+Nói cách khác, hai đỉnh kề nhau trong H khi và chỉ khi chúng **không** kề nhau trong G. Viết gọn: H = (V, K \ E), với K là tập tất cả các cặp gồm 2 đỉnh phân biệt của V.
+
+![Đồ thị G, đồ thị bù H và K5](./complement.svg)
+
+Với đồ thị n đỉnh, từ định nghĩa suy ra:
+
+| Tính chất | Công thức | Trong hình (n = 5) |
+|---|---|---|
+| Số cạnh của G và H cộng lại bằng số cạnh của Kₙ | m(G) + m(H) = n(n – 1)/2 | 6 + 4 = 10 |
+| Bậc của một đỉnh trong G và trong H cộng lại bằng n – 1 | deg_H(v) = n – 1 – deg_G(v) | Đỉnh 1: bậc 3 trong G, bậc 4 – 3 = 1 trong H |
+| Lấy bù hai lần thì được đồ thị ban đầu | Bù của H là G | |
+
+Một vài trường hợp quen thuộc:
+
+- Đồ thị bù của Kₙ gồm n đỉnh cô lập, không có cạnh nào.
+- Đồ thị bù của Kₘ,ₙ gồm hai phần rời nhau là Kₘ và Kₙ: các đỉnh cùng phía trước đây không kề nhau, nay kề nhau hết.
+
+### 5. Đồ thị phẳng
+
+**Đồ thị phẳng** (planar graph) là đồ thị **có thể vẽ được** trên một mặt phẳng sao cho **các cạnh không cắt nhau**, tức là hai cạnh chỉ gặp nhau tại đỉnh chung.
+
+![K4 vẽ theo hai cách, và K3,3](./planar.svg)
+
+Tính phẳng là tính chất của **đồ thị**, không phải của một hình vẽ. K₄ vẽ theo hình vuông thì có hai đường chéo cắt nhau, nhưng đưa một đỉnh vào giữa tam giác thì không còn cạnh nào cắt nhau. Chỉ cần có **một** cách vẽ như vậy, đồ thị là phẳng.
+
+Ngược lại, K₃,₃ và K₅ **không phẳng**: dù vẽ cách nào cũng có ít nhất hai cạnh cắt nhau.
+
+| Đồ thị | Phẳng khi |
+|---|---|
+| Pₙ, Cₙ, Wₙ | Luôn phẳng |
+| Kₙ | n ≤ 4 |
+| Kₘ,ₙ | m ≤ 2 hoặc n ≤ 2 |
+| Qₙ | n ≤ 3 |
+
+Đồ thị phẳng xuất hiện khi thiết kế **mạch in**: các đường dẫn điện trên cùng một lớp không được cắt nhau.
+
 ## Ví dụ
 
 ### Trong thực tế
@@ -67,6 +110,8 @@ Thuật toán kiểm tra tính hai phía bằng BFS được học ở tuần 3.
 | Mạng máy tính nối qua một switch trung tâm | Hình sao K₁,ₙ |
 | Mạng vòng (ring) | Cₙ |
 | Phân công: mỗi cạnh nối một ứng viên với một công việc phù hợp | Hai phía |
+| Đồ thị "quen nhau" của một nhóm người, đổi thành đồ thị "chưa quen nhau" | Đồ thị bù |
+| Các đường dẫn điện trên một lớp của bảng mạch in | Phẳng |
 
 ### Câu hỏi tự kiểm tra
 
@@ -74,6 +119,9 @@ Thuật toán kiểm tra tính hai phía bằng BFS được học ở tuần 3.
 2. Có đồ thị nào có 7 đỉnh mà mọi đỉnh đều có bậc 3 không?
 3. W₅ có bao nhiêu đỉnh, bao nhiêu cạnh?
 4. Q₂ và K₂,₂ trùng với đồ thị nào trong họ Cₙ (không tính tên đỉnh)?
+5. Đơn đồ thị G có 6 đỉnh và 9 cạnh. Đồ thị bù của G có bao nhiêu cạnh? Một đỉnh có bậc 2 trong G thì có bậc mấy trong đồ thị bù?
+6. Đồ thị bù của C₄ gồm những cạnh nào? Đồ thị bù của C₅ là đồ thị gì?
+7. Hình vẽ một đồ thị có hai cạnh cắt nhau. Có thể kết luận đồ thị đó không phẳng không?
 
 <details>
 <summary>Đáp án</summary>
@@ -82,6 +130,9 @@ Thuật toán kiểm tra tính hai phía bằng BFS được học ở tuần 3.
 2. Không. Tổng bậc sẽ là 7 · 3 = 21, một số lẻ, trái với định lý bắt tay.
 3. W₅ có 5 đỉnh và 2 · 4 = 8 cạnh: 4 cạnh trên vòng và 4 cạnh nối với tâm.
 4. Cả hai đều là C₄: 4 đỉnh, 4 cạnh, nối thành một vòng.
+5. K₆ có 6 · 5 / 2 = 15 cạnh, nên đồ thị bù có 15 – 9 = 6 cạnh. Đỉnh bậc 2 trong G có bậc 6 – 1 – 2 = 3 trong đồ thị bù.
+6. Với C₄ có các cạnh (1, 2), (2, 3), (3, 4), (4, 1), đồ thị bù chỉ gồm hai cạnh rời nhau (1, 3) và (2, 4). Đồ thị bù của C₅ lại là một vòng 5 đỉnh: mỗi đỉnh có bậc 5 – 1 – 2 = 2, và các cạnh 1–3, 3–5, 5–2, 2–4, 4–1 nối thành một vòng.
+7. Không. Phải xét mọi cách vẽ. K₄ vẽ theo hình vuông có hai đường chéo cắt nhau, nhưng vẫn là đồ thị phẳng vì có cách vẽ khác không có cạnh nào cắt nhau.
 
 </details>
 
@@ -91,4 +142,9 @@ Mở [demo.html](./demo.html) trực tiếp bằng trình duyệt. Chọn dạng
 
 Đánh dấu "Kiểm tra tính hai phía" để tô màu hai phía. Nếu đồ thị không phải là hai phía, demo chỉ ra một chu trình độ dài lẻ.
 
-Gợi ý: chọn Cₙ, bật kiểm tra hai phía rồi kéo n từ 3 đến 10. Kết quả thay đổi theo quy luật nào?
+Đánh dấu "Vẽ đồ thị bù" để xem đồ thị bù của dạng đang chọn. Các đỉnh được xếp lại trên một đường tròn để dễ nhìn các cạnh.
+
+Gợi ý:
+
+- Chọn Cₙ, bật kiểm tra hai phía rồi kéo n từ 3 đến 10. Kết quả thay đổi theo quy luật nào?
+- Chọn Kₘ,ₙ rồi bật đồ thị bù. Vì sao đồ thị tách thành hai phần rời nhau?

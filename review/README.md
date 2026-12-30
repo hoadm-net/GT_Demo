@@ -19,7 +19,7 @@ Sau khi ôn xong, làm thử [đề thi thử](./mock-exam.md) trong 90 phút.
 
 ## Phần A. Câu hỏi trắc nghiệm
 
-Gồm 41 câu, xếp theo thứ tự các chương. Đáp án ở cuối phần.
+Gồm 44 câu, xếp theo thứ tự các chương. Đáp án ở cuối phần.
 
 **Câu 1.** Một đồ thị vô hướng có 6 đỉnh với bậc lần lượt là 2, 2, 3, 3, 4, 4. Đồ thị có bao nhiêu cạnh?
 
@@ -70,243 +70,264 @@ Gồm 41 câu, xếp theo thứ tự các chương. Đáp án ở cuối phần.
 - C. C₆
 - D. W₅
 
-**Câu 8.** Đơn đồ thị là đồ thị
+**Câu 8.** Đơn đồ thị vô hướng G có 6 đỉnh và 9 cạnh. Đồ thị bù của G có bao nhiêu cạnh?
+
+- A. 6
+- B. 9
+- C. 15
+- D. 21
+
+**Câu 9.** Đồ thị phẳng là đồ thị
+
+- A. có thể vẽ trên mặt phẳng sao cho các cạnh không cắt nhau
+- B. không có chu trình
+- C. có mọi đỉnh cùng bậc
+- D. có số cạnh bằng số đỉnh
+
+**Câu 10.** Đơn đồ thị là đồ thị
 
 - A. không có khuyên và không có cạnh song song
 - B. không có chu trình
 - C. liên thông
 - D. không có trọng số
 
-**Câu 9.** Trong một cây có ít nhất 2 đỉnh, phát biểu nào đúng?
+**Câu 11.** Trong một cây có ít nhất 2 đỉnh, phát biểu nào đúng?
 
 - A. Không có cạnh nào là cạnh cầu
 - B. Mọi cạnh đều là cạnh cầu
 - C. Chỉ các cạnh nối với đỉnh treo là cạnh cầu
 - D. Mọi đỉnh đều là đỉnh khớp
 
-**Câu 10.** Một đồ thị vô hướng có 10 đỉnh, 3 thành phần liên thông và không có chu trình. Đồ thị có bao nhiêu cạnh?
+**Câu 12.** Một đồ thị vô hướng có 10 đỉnh, 3 thành phần liên thông và không có chu trình. Đồ thị có bao nhiêu cạnh?
 
 - A. 7
 - B. 9
 - C. 10
 - D. 13
 
-**Câu 11.** Đường đi đơn đỉnh là đường đi
+**Câu 13.** Đường đi đơn đỉnh là đường đi
 
 - A. đi qua mỗi cạnh đúng một lần
 - B. đi qua mỗi đỉnh tối đa một lần
 - C. có đỉnh đầu trùng đỉnh cuối
 - D. đi qua mọi đỉnh của đồ thị
 
-**Câu 12.** Ma trận kề của đồ thị vô hướng luôn
+**Câu 14.** Ma trận kề của đồ thị vô hướng luôn
 
 - A. có mọi phần tử bằng 1
 - B. đối xứng qua đường chéo chính
 - C. có đường chéo chính khác 0
 - D. có số phần tử khác 0 bằng số cạnh
 
-**Câu 13.** Với ma trận kề của đồ thị có hướng, bậc vào của đỉnh u bằng
+**Câu 15.** Với ma trận kề của đồ thị có hướng, bậc vào của đỉnh u bằng
 
 - A. số phần tử khác 0 trên dòng u
 - B. số phần tử khác 0 trên cột u
 - C. tổng dòng u cộng tổng cột u
 - D. phần tử a[u,u]
 
-**Câu 14.** Một đồ thị vô hướng có 9 cạnh. Tổng số phần tử trong các danh sách kề của nó là
+**Câu 16.** Một đồ thị vô hướng có 9 cạnh. Tổng số phần tử trong các danh sách kề của nó là
 
 - A. 9
 - B. 18
 - C. 27
 - D. 81
 
-**Câu 15.** Cách biểu diễn nào kiểm tra hai đỉnh có kề nhau hay không trong O(1)?
+**Câu 17.** Cách biểu diễn nào kiểm tra hai đỉnh có kề nhau hay không trong O(1)?
 
 - A. Ma trận kề
 - B. Danh sách kề
 - C. Danh sách cạnh
 - D. Cả ba cách
 
-**Câu 16.** Thuật toán Kruskal cần duyệt các cạnh theo trọng số tăng dần. Cách biểu diễn thuận tiện nhất là
+**Câu 18.** Thuật toán Kruskal cần duyệt các cạnh theo trọng số tăng dần. Cách biểu diễn thuận tiện nhất là
 
 - A. Ma trận kề
 - B. Danh sách kề
 - C. Danh sách cạnh
 - D. Ma trận trọng số
 
-**Câu 17.** Ma trận kề của đồ thị n đỉnh cần bao nhiêu ô nhớ?
+**Câu 19.** Ma trận kề của đồ thị n đỉnh cần bao nhiêu ô nhớ?
 
 - A. O(n)
 - B. O(n + m)
 - C. O(m)
 - D. O(n²)
 
-**Câu 18.** Cấu trúc dữ liệu dùng trong BFS và trong DFS khử đệ quy lần lượt là
+**Câu 20.** Cấu trúc dữ liệu dùng trong BFS và trong DFS khử đệ quy lần lượt là
 
 - A. Stack, Queue
 - B. Queue, Stack
 - C. Queue, Queue
 - D. Stack, Stack
 
-**Câu 19.** Độ phức tạp của BFS và DFS khi đồ thị lưu bằng danh sách kề là
+**Câu 21.** Độ phức tạp của BFS và DFS khi đồ thị lưu bằng danh sách kề là
 
 - A. O(V)
 - B. O(V + E)
 - C. O(V · E)
 - D. O(V²)
 
-**Câu 20.** Trên đồ thị không có trọng số, thuật toán nào tìm được đường đi có ít cạnh nhất từ s đến t?
+**Câu 22.** Trên đồ thị không có trọng số, thuật toán nào tìm được đường đi có ít cạnh nhất từ s đến t?
 
 - A. DFS
 - B. BFS
 - C. Cả hai
 - D. Không thuật toán nào
 
-**Câu 21.** Cho đồ thị vô hướng có các cạnh 1–2, 1–3, 2–4, 3–4, 4–5. Xét các đỉnh kề từ nhỏ đến lớn, thứ tự viếng thăm của DFS xuất phát từ đỉnh 1 là
+**Câu 23.** Cho đồ thị vô hướng có các cạnh 1–2, 1–3, 2–4, 3–4, 4–5. Xét các đỉnh kề từ nhỏ đến lớn, thứ tự viếng thăm của DFS xuất phát từ đỉnh 1 là
 
 - A. 1, 2, 3, 4, 5
 - B. 1, 2, 4, 3, 5
 - C. 1, 3, 4, 2, 5
 - D. 1, 2, 4, 5, 3
 
-**Câu 22.** Với đồ thị ở câu trên, thứ tự viếng thăm của BFS xuất phát từ đỉnh 1 là
+**Câu 24.** Với đồ thị ở câu trên, thứ tự viếng thăm của BFS xuất phát từ đỉnh 1 là
 
 - A. 1, 2, 3, 4, 5
 - B. 1, 2, 4, 3, 5
 - C. 1, 3, 2, 4, 5
 - D. 1, 2, 4, 5, 3
 
-**Câu 23.** Khi cài đặt DFS bằng Stack, muốn thứ tự viếng thăm giống bản đệ quy thì phải
+**Câu 25.** Khi cài đặt DFS bằng Stack, muốn thứ tự viếng thăm giống bản đệ quy thì phải
 
 - A. đánh dấu đỉnh ngay khi thêm vào stack
 - B. thêm các đỉnh kề vào stack theo thứ tự đảo ngược
 - C. thay stack bằng queue
 - D. chỉ thêm đỉnh kề nhỏ nhất vào stack
 
-**Câu 24.** Duyệt đồ thị bằng cách gọi BFS (hoặc DFS) từ mỗi đỉnh chưa viếng thăm. Số lần gọi bằng
+**Câu 26.** Duyệt đồ thị bằng cách gọi BFS (hoặc DFS) từ mỗi đỉnh chưa viếng thăm. Số lần gọi bằng
 
 - A. số đỉnh
 - B. số cạnh
 - C. số thành phần liên thông
 - D. số chu trình
 
-**Câu 25.** Để kiểm tra cạnh e có phải là cạnh cầu hay không, ta
+**Câu 27.** Để kiểm tra cạnh e có phải là cạnh cầu hay không, ta
 
 - A. đếm số cạnh kề với e
 - B. xóa e rồi kiểm tra số thành phần liên thông có tăng không
 - C. kiểm tra hai đầu của e có bậc 1 không
 - D. kiểm tra e có trọng số nhỏ nhất không
 
-**Câu 26.** Thuật toán Dijkstra **không** áp dụng được khi đồ thị
+**Câu 28.** Thuật toán Dijkstra **không** áp dụng được khi đồ thị
 
 - A. có hướng
 - B. có chu trình
 - C. có cạnh trọng số âm
 - D. không liên thông
 
-**Câu 27.** Ở mỗi lần lặp, thuật toán Dijkstra chọn
+**Câu 29.** Ở mỗi lần lặp, thuật toán Dijkstra chọn
 
 - A. đỉnh chưa xét có dist nhỏ nhất
 - B. đỉnh chưa xét có nhãn nhỏ nhất
 - C. cạnh có trọng số nhỏ nhất
 - D. đỉnh kề với đỉnh vừa xét
 
-**Câu 28.** Trong Dijkstra, dist[v] được cập nhật qua đỉnh u khi
+**Câu 30.** Trong Dijkstra, dist[v] được cập nhật qua đỉnh u khi
 
 - A. dist[v] < dist[u] + w(u,v)
 - B. dist[v] > dist[u] + w(u,v)
 - C. dist[v] > w(u,v)
 - D. dist[u] > dist[v] + w(u,v)
 
-**Câu 29.** Trong bảng giải Dijkstra, ô (8,B) ở cột C có nghĩa là
+**Câu 31.** Trong bảng giải Dijkstra, ô (8,B) ở cột C có nghĩa là
 
 - A. đường đi ngắn nhất tạm thời từ nguồn đến C dài 8 và đỉnh đứng ngay trước C là B
 - B. cạnh (B, C) có trọng số 8
 - C. từ C đến B dài 8
 - D. C là đỉnh thứ 8 được chọn
 
-**Câu 30.** Một cây có n đỉnh thì có bao nhiêu cạnh?
+**Câu 32.** Một cây có n đỉnh thì có bao nhiêu cạnh?
 
 - A. n
 - B. n – 1
 - C. n + 1
 - D. n(n – 1)/2
 
-**Câu 31.** Đồ thị liên thông có 8 đỉnh và 15 cạnh. Mỗi cây khung của nó có
+**Câu 33.** Đồ thị liên thông có 8 đỉnh và 15 cạnh. Mỗi cây khung của nó có
 
 - A. 7 cạnh
 - B. 8 cạnh
 - C. 14 cạnh
 - D. 15 cạnh
 
-**Câu 32.** Cho đồ thị có các cạnh (a, b, 1), (b, c, 2), (a, c, 3), (c, d, 4), (b, d, 5). Trọng số của cây khung nhỏ nhất là
+**Câu 34.** Cho đồ thị có các cạnh (a, b, 1), (b, c, 2), (a, c, 3), (c, d, 4), (b, d, 5). Trọng số của cây khung nhỏ nhất là
 
 - A. 6
 - B. 7
 - C. 8
 - D. 10
 
-**Câu 33.** Phát biểu nào đúng về thuật toán Kruskal?
+**Câu 35.** Phát biểu nào đúng về thuật toán Kruskal?
 
 - A. Bắt đầu từ một đỉnh và mở rộng dần cây
 - B. Lần lượt chọn cạnh nhỏ nhất không tạo thành chu trình với các cạnh đã chọn
 - C. Chỉ dùng cho đồ thị có hướng
 - D. Mỗi lần chọn đỉnh có dist nhỏ nhất
 
-**Câu 34.** Trong thuật toán Prim, cạnh (u, v) được chọn ở mỗi lần lặp phải thỏa
+**Câu 36.** Trong thuật toán Prim, cạnh (u, v) được chọn ở mỗi lần lặp phải thỏa
 
 - A. u và v đều thuộc cây
 - B. u và v đều không thuộc cây
 - C. u thuộc cây, v không thuộc cây và trọng số nhỏ nhất
 - D. có trọng số nhỏ nhất trong toàn bộ đồ thị
 
-**Câu 35.** Đồ thị vô hướng có chu trình Euler khi và chỉ khi các đỉnh có bậc lớn hơn 0 thuộc cùng một thành phần liên thông và
+**Câu 37.** Đồ thị vô hướng có chu trình Euler khi và chỉ khi các đỉnh có bậc lớn hơn 0 thuộc cùng một thành phần liên thông và
 
 - A. mọi đỉnh có bậc chẵn
 - B. có đúng 2 đỉnh bậc lẻ
 - C. mọi đỉnh có bậc lẻ
 - D. số cạnh là số chẵn
 
-**Câu 36.** Một đồ thị vô hướng liên thông có bậc các đỉnh là 2, 2, 3, 3, 4. Đồ thị này
+**Câu 38.** Một đồ thị vô hướng liên thông có bậc các đỉnh là 2, 2, 3, 3, 4. Đồ thị này
 
 - A. có chu trình Euler
 - B. có đường đi Euler nhưng không có chu trình Euler
 - C. không có đường đi Euler
 - D. là đồ thị Hamilton
 
-**Câu 37.** Đồ thị nào sau đây có chu trình Euler?
+**Câu 39.** Đồ thị nào sau đây có chu trình Euler?
 
 - A. K₄
 - B. K₅
 - C. K₆
 - D. W₅
 
-**Câu 38.** Đồ thị có hướng liên thông có chu trình Euler khi và chỉ khi mọi đỉnh có
+**Câu 40.** Đồ thị có hướng liên thông có chu trình Euler khi và chỉ khi mọi đỉnh có
 
 - A. bán bậc vào bằng bán bậc ra
 - B. bán bậc vào là số chẵn
 - C. tổng bậc là số chẵn
 - D. bán bậc ra lớn hơn bán bậc vào
 
-**Câu 39.** Chu trình Hamilton là chu trình đi qua
+**Câu 41.** Chu trình Hamilton là chu trình đi qua
 
 - A. mỗi cạnh đúng một lần
 - B. mỗi đỉnh đúng một lần
 - C. mỗi cạnh ít nhất một lần
 - D. mỗi đỉnh ít nhất hai lần
 
-**Câu 40.** Đơn đồ thị vô hướng 8 đỉnh. Theo định lý Dirac, đồ thị chắc chắn có chu trình Hamilton nếu mọi đỉnh có bậc ít nhất là
+**Câu 42.** Đơn đồ thị vô hướng 8 đỉnh. Theo định lý Dirac, đồ thị chắc chắn có chu trình Hamilton nếu mọi đỉnh có bậc ít nhất là
 
 - A. 2
 - B. 3
 - C. 4
 - D. 7
 
-**Câu 41.** Phát biểu nào đúng?
+**Câu 43.** Phát biểu nào đúng?
 
 - A. Định lý Dirac là điều kiện cần và đủ để có chu trình Hamilton
 - B. Hiện chưa có điều kiện cần và đủ đơn giản để kiểm tra đồ thị có chu trình Hamilton
 - C. Đồ thị Euler luôn là đồ thị Hamilton
 - D. Đồ thị Hamilton luôn là đồ thị Euler
+
+**Câu 44.** Đơn đồ thị có hướng 6 đỉnh, liên thông mạnh. Theo định lý Houiri, đồ thị chắc chắn có chu trình Hamilton nếu bậc tổng cộng (bán bậc vào cộng bán bậc ra) của mọi đỉnh ít nhất là
+
+- A. 3
+- B. 5
+- C. 6
+- D. 11
 
 <details>
 <summary>Đáp án phần A</summary>
@@ -320,40 +341,43 @@ Gồm 41 câu, xếp theo thứ tự các chương. Đáp án ở cuối phần.
 | 5 | B | Đỉnh treo có bậc 1. Đỉnh không có cạnh nào là đỉnh cô lập. |
 | 6 | B | Tổng bậc vào = tổng bậc ra = số cung. |
 | 7 | C | Đồ thị hai phía không có chu trình độ dài lẻ. K₃, C₅ và W₅ đều chứa chu trình lẻ. |
-| 8 | A | Đồ thị có khuyên hoặc cạnh song song là đa đồ thị. |
-| 9 | B | Bỏ một cạnh bất kỳ thì cây mất tính liên thông. Đỉnh treo không phải là đỉnh khớp. |
-| 10 | A | Mỗi thành phần là một cây. Rừng n đỉnh, k cây có n – k = 7 cạnh. |
-| 11 | B | Theo định nghĩa. Chu trình là đường đi có đỉnh đầu trùng đỉnh cuối. |
-| 12 | B | a[u,v] = a[v,u]. Số phần tử khác 0 bằng 2 lần số cạnh. |
-| 13 | B | Cột u ghi các cung đi vào u, dòng u ghi các cung đi ra từ u. |
-| 14 | B | Mỗi cạnh (u, v) xuất hiện trong danh sách kề của cả u và v. |
-| 15 | A | Chỉ cần đọc ô a[u,v]. Hai cách còn lại phải duyệt danh sách. |
-| 16 | C | Danh sách cạnh sắp xếp và duyệt trực tiếp được. |
-| 17 | D | Ma trận n × n, không phụ thuộc số cạnh. |
-| 18 | B | BFS dùng hàng đợi, DFS dùng ngăn xếp. |
-| 19 | B | Mỗi đỉnh và mỗi danh sách kề được duyệt một lần. |
-| 20 | B | BFS viếng thăm các đỉnh theo từng mức, từ gần đến xa. |
-| 21 | B | 1 → 2 → 4 → 3, quay lui về 4 rồi đi tiếp 5. |
-| 22 | A | Mức 1 gồm 2 và 3, mức 2 gồm 4, mức 3 gồm 5. |
-| 23 | B | Stack lấy ra phần tử thêm vào sau cùng, nên đỉnh kề nhỏ nhất phải được thêm cuối. |
-| 24 | C | Mỗi lần gọi viếng thăm trọn một thành phần liên thông. |
-| 25 | B | Theo định nghĩa cạnh cầu. |
-| 26 | C | Dijkstra giả định dist của đỉnh đã chọn không giảm nữa, điều này sai khi có cạnh âm. |
-| 27 | A | Đây là bước tham lam của thuật toán. |
-| 28 | B | Khi đó gán dist[v] = dist[u] + w(u,v) và pre[v] = u. |
-| 29 | A | Mỗi ô ghi (dist,pre). |
-| 30 | B | Cây là đồ thị liên thông, không có chu trình, có n – 1 cạnh. |
-| 31 | A | Cây khung chứa mọi đỉnh nên có n – 1 = 7 cạnh. |
-| 32 | B | Chọn (a, b, 1), (b, c, 2), (c, d, 4). Cạnh (a, c, 3) tạo chu trình. |
-| 33 | B | Phương án A mô tả thuật toán Prim. |
-| 34 | C | Nhờ vậy không bao giờ tạo thành chu trình. |
-| 35 | A | Định lý Euler 1. |
-| 36 | B | Có đúng 2 đỉnh bậc lẻ nên là đồ thị nửa Euler. |
-| 37 | B | K₅ có mọi đỉnh bậc 4. K₄, K₆ và W₅ có đỉnh bậc lẻ. |
-| 38 | A | Định lý Euler 3. |
-| 39 | B | Đi qua mỗi cạnh đúng một lần là chu trình Euler. |
-| 40 | C | deg(v) ≥ n/2 = 4. |
-| 41 | B | Dirac và Ore chỉ là điều kiện đủ. Euler và Hamilton là hai tính chất độc lập. |
+| 8 | A | K₆ có 15 cạnh. Số cạnh của G và của đồ thị bù cộng lại bằng 15, nên đồ thị bù có 15 – 9 = 6 cạnh. |
+| 9 | A | Theo định nghĩa. Chỉ cần có một cách vẽ như vậy. |
+| 10 | A | Đồ thị có khuyên hoặc cạnh song song là đa đồ thị. |
+| 11 | B | Bỏ một cạnh bất kỳ thì cây mất tính liên thông. Đỉnh treo không phải là đỉnh khớp. |
+| 12 | A | Mỗi thành phần là một cây. Rừng n đỉnh, k cây có n – k = 7 cạnh. |
+| 13 | B | Theo định nghĩa. Chu trình là đường đi có đỉnh đầu trùng đỉnh cuối. |
+| 14 | B | a[u,v] = a[v,u]. Số phần tử khác 0 bằng 2 lần số cạnh. |
+| 15 | B | Cột u ghi các cung đi vào u, dòng u ghi các cung đi ra từ u. |
+| 16 | B | Mỗi cạnh (u, v) xuất hiện trong danh sách kề của cả u và v. |
+| 17 | A | Chỉ cần đọc ô a[u,v]. Hai cách còn lại phải duyệt danh sách. |
+| 18 | C | Danh sách cạnh sắp xếp và duyệt trực tiếp được. |
+| 19 | D | Ma trận n × n, không phụ thuộc số cạnh. |
+| 20 | B | BFS dùng hàng đợi, DFS dùng ngăn xếp. |
+| 21 | B | Mỗi đỉnh và mỗi danh sách kề được duyệt một lần. |
+| 22 | B | BFS viếng thăm các đỉnh theo từng mức, từ gần đến xa. |
+| 23 | B | 1 → 2 → 4 → 3, quay lui về 4 rồi đi tiếp 5. |
+| 24 | A | Mức 1 gồm 2 và 3, mức 2 gồm 4, mức 3 gồm 5. |
+| 25 | B | Stack lấy ra phần tử thêm vào sau cùng, nên đỉnh kề nhỏ nhất phải được thêm cuối. |
+| 26 | C | Mỗi lần gọi viếng thăm trọn một thành phần liên thông. |
+| 27 | B | Theo định nghĩa cạnh cầu. |
+| 28 | C | Dijkstra giả định dist của đỉnh đã chọn không giảm nữa, điều này sai khi có cạnh âm. |
+| 29 | A | Đây là bước tham lam của thuật toán. |
+| 30 | B | Khi đó gán dist[v] = dist[u] + w(u,v) và pre[v] = u. |
+| 31 | A | Mỗi ô ghi (dist,pre). |
+| 32 | B | Cây là đồ thị liên thông, không có chu trình, có n – 1 cạnh. |
+| 33 | A | Cây khung chứa mọi đỉnh nên có n – 1 = 7 cạnh. |
+| 34 | B | Chọn (a, b, 1), (b, c, 2), (c, d, 4). Cạnh (a, c, 3) tạo chu trình. |
+| 35 | B | Phương án A mô tả thuật toán Prim. |
+| 36 | C | Nhờ vậy không bao giờ tạo thành chu trình. |
+| 37 | A | Định lý Euler 1. |
+| 38 | B | Có đúng 2 đỉnh bậc lẻ nên là đồ thị nửa Euler. |
+| 39 | B | K₅ có mọi đỉnh bậc 4. K₄, K₆ và W₅ có đỉnh bậc lẻ. |
+| 40 | A | Định lý Euler 3. |
+| 41 | B | Đi qua mỗi cạnh đúng một lần là chu trình Euler. |
+| 42 | C | deg(v) ≥ n/2 = 4. |
+| 43 | B | Dirac và Ore chỉ là điều kiện đủ. Euler và Hamilton là hai tính chất độc lập. |
+| 44 | C | deg⁺(v) + deg⁻(v) ≥ n = 6 với mọi đỉnh v. |
 
 </details>
 

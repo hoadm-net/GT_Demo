@@ -9,6 +9,11 @@ const ring = n => Object.fromEntries(range(1, n).map(i => {
 // k đỉnh cách đều trên một hàng ngang
 const row = (labels, y) => Object.fromEntries(labels.map((v, i) =>
   [v, [(GraphView.W * (i + 1)) / (labels.length + 1), y]]));
+// Các đỉnh cho trước xếp đều trên đường tròn: không có ba đỉnh nào thẳng hàng
+const ringOf = labels => Object.fromEntries(labels.map((v, i) => {
+  const a = (2 * Math.PI * i) / labels.length - Math.PI / 2;
+  return [v, [CX + 180 * Math.cos(a), CY + 175 * Math.sin(a)]];
+}));
 const cycleEdges = n => range(1, n).map(i => [i, i % n + 1]);
 
 // Siêu khối: mỗi bit ứng với một hướng vẽ
@@ -55,7 +60,7 @@ const FAMILIES = [
     }),
   },
   {
-    name: 'Siêu khối Qₙ', title: (n) => `Q${sub(n)}`, n: [1, 4, 3],
+    name: 'Siêu khối Qₙ', title: (n) => `Q${sub(n)}`, n: [1, 4, 3], cube: true,
     about: 'Mỗi đỉnh là một chuỗi n bit. Hai đỉnh kề nhau khi hai chuỗi khác nhau đúng 1 bit.',
     vertices: ['2ⁿ', n => 2 ** n], size: ['n · 2ⁿ⁻¹', n => n * 2 ** (n - 1)],
     build: n => {
@@ -129,22 +134,41 @@ function update() {
   $('n-value').textContent = n;
   $('m-value').textContent = m;
 
-  const { edges, pos } = family.build(n, m);
-  graph = Graph.parse(edges.map(e => e.join(' ')).join('\n'));
-  view.setGraph(graph, pos);
+  const base = family.build(n, m);
+  const original = Graph.parse(base.edges.map(e => e.join(' ')).join('\n'));
+  const complement = $('complement').checked;
+  const name = family.title(n, m);
+  const count = original.vertices.length, full = count * (count - 1) / 2;
+  if (complement) {
+    // Đồ thị bù: giữ nguyên các đỉnh, nối hai đỉnh khi chúng không kề nhau trong đồ thị gốc
+    const has = new Set(original.edges.flatMap(e => [`${e.from} ${e.to}`, `${e.to} ${e.from}`]));
+    const V = original.vertices;
+    const lines = [...V];                       // mỗi đỉnh một dòng, để giữ cả đỉnh cô lập
+    V.forEach((u, i) => V.slice(i + 1).forEach(v => { if (!has.has(`${u} ${v}`)) lines.push(`${u} ${v}`); }));
+    graph = Graph.parse(lines.join('\n'));
+    view.setGraph(graph, family.cube ? base.pos : ringOf(V));
+  } else {
+    graph = original;
+    view.setGraph(graph, base.pos);
+  }
 
   const adj = graph.adjacency();
   const degrees = [...new Set(graph.vertices.map(v => adj.get(v).length))].sort((a, b) => a - b);
   const result = checkBipartite(graph);
   const rows = [
     ['Tính chất', 'Giá trị', 'Công thức / điều kiện'],
-    ['Số đỉnh', graph.vertices.length, `${family.vertices[0]} = ${family.vertices[1](n, m)}`],
-    ['Số cạnh', graph.edges.length, `${family.size[0]} = ${family.size[1](n, m)}`],
+    ['Số đỉnh', graph.vertices.length, complement ? `giữ nguyên các đỉnh của ${name}` : `${family.vertices[0]} = ${family.vertices[1](n, m)}`],
+    ['Số cạnh', graph.edges.length, complement
+      ? `${count}(${count} – 1)/2 – ${original.edges.length} = ${full - original.edges.length}`
+      : `${family.size[0]} = ${family.size[1](n, m)}`],
     ['Các bậc xuất hiện', degrees.join(', '), ''],
     ['Chính quy', degrees.length === 1 ? `Có, bậc ${degrees[0]}` : 'Không', 'mọi đỉnh cùng bậc'],
     ['Hai phía', result.side ? 'Có' : 'Không', 'không có chu trình độ dài lẻ'],
   ];
-  $('name').textContent = `Tính chất của ${family.title(n, m)}`;
+  $('name').textContent = complement ? `Tính chất của đồ thị bù của ${name}` : `Tính chất của ${name}`;
+  const about = complement
+    ? `Đồ thị bù của ${name}: giữ nguyên các đỉnh, hai đỉnh kề nhau khi chúng không kề nhau trong ${name}. ${name} có ${original.edges.length} cạnh, đồ thị bù có ${graph.edges.length} cạnh, cộng lại bằng ${full} cạnh của K${sub(count)}.`
+    : family.about;
   $('facts').replaceChildren(...rows.map((cells, i) => {
     const tr = document.createElement('tr');
     tr.append(...cells.map((c, j) => el(i === 0 || j === 0 ? 'th' : 'td', c)));
@@ -152,7 +176,7 @@ function update() {
   }));
 
   if (!$('show-sides').checked) {
-    $('status').textContent = family.about;
+    $('status').textContent = about;
     view.render({});
     setLegend([]);
   } else if (result.side) {
@@ -186,5 +210,5 @@ function selectFamily() {
 
 $('family').append(...FAMILIES.map((f, i) => new Option(f.name, i)));
 $('family').onchange = selectFamily;
-$('n').oninput = $('m').oninput = $('show-sides').onchange = update;
+$('n').oninput = $('m').oninput = $('show-sides').onchange = $('complement').onchange = update;
 selectFamily();

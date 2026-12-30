@@ -79,15 +79,18 @@ Giả sử có đồ thị thỏa điều kiện nhưng không có chu trình Ha
 
 Hai định lý này **không phải là điều kiện cần**. Chu trình Cₙ với n ≥ 5 hiển nhiên có chu trình Hamilton, nhưng mọi bậc chỉ bằng 2.
 
-### Quy tắc khi tìm bằng tay
+### Quy tắc tìm chu trình Hamilton
 
-Khi đi tìm chu trình Hamilton, hoặc muốn chứng tỏ nó không tồn tại:
+Chưa có thuật toán tổng quát hiệu quả, nhưng khi dựng chu trình Hamilton bằng tay, hoặc muốn chứng tỏ nó không tồn tại, ta dùng bốn quy tắc:
 
-1. Đỉnh có **bậc 2** thì cả hai cạnh của nó **bắt buộc** phải dùng.
-2. Khi một đỉnh đã có **đủ 2 cạnh** được chọn, xóa mọi cạnh còn lại của nó.
-3. Không được tạo ra **chu trình con** chưa chứa hết các đỉnh.
+- **Quy tắc 1.** Chọn hết các cạnh liên thuộc với **đỉnh bậc 2**. Chu trình vào đỉnh đó bằng một cạnh và ra bằng cạnh kia, nên cả hai cạnh đều bắt buộc.
+- **Quy tắc 2.** Không được tạo ra **chu trình có ít hơn n cạnh**. Chu trình như vậy khép lại trước khi đi hết các đỉnh.
+- **Quy tắc 3.** Khi đã chọn **2 cạnh** liên thuộc với một đỉnh u thì **xóa** mọi cạnh còn lại liên thuộc với u, vì chu trình không đi qua u thêm lần nào nữa.
+- **Quy tắc 4.** Sau khi xóa cạnh, đồ thị còn lại phải **vẫn liên thông** và **mọi đỉnh vẫn có bậc ≥ 2**.
 
-Lặp lại ba quy tắc. Nếu có đỉnh còn ít hơn 2 cạnh, hoặc bị buộc phải khép chu trình con, thì không có chu trình Hamilton.
+Lặp lại các quy tắc đến khi chọn đủ n cạnh. Xóa cạnh có thể làm xuất hiện đỉnh bậc 2 mới, khi đó quay lại quy tắc 1.
+
+Nếu các bước **bắt buộc** dẫn đến chỗ vi phạm quy tắc 2 hoặc quy tắc 4, đồ thị không có chu trình Hamilton. Nếu đến lúc phải tự chọn một cạnh mà bị vi phạm, ta quay lại thử cạnh khác: đó chính là ý tưởng quay lui của [chủ đề 27](../27-hamilton-backtracking/).
 
 ### Một số dạng đồ thị quen thuộc
 
@@ -101,7 +104,28 @@ Lặp lại ba quy tắc. Nếu có đỉnh còn ít hơn 2 cạnh, hoặc bị 
 
 ### Đồ thị có hướng
 
-Các định nghĩa giữ nguyên, nhưng phải đi đúng chiều của cung. Một kết quả đẹp là **định lý Rédei**: trong một giải đấu vòng tròn không có trận hòa, vẽ cung từ người thắng đến người thua của mỗi trận, thì luôn có **đường đi Hamilton**. Nói cách khác, luôn xếp được mọi người thành một hàng sao cho mỗi người thắng người đứng ngay sau mình.
+Các định nghĩa giữ nguyên, nhưng phải đi đúng chiều của cung. Điều kiện cần hiển nhiên là đồ thị phải **liên thông mạnh**, vì đi dọc chu trình thì từ đỉnh nào cũng đến được đỉnh khác.
+
+Hai định lý sau tương ứng với Dirac và Ore. Ở đây G là **đơn đồ thị có hướng** n đỉnh, và **bậc tổng cộng** của đỉnh v là deg⁺(v) + deg⁻(v), tức bán bậc ra cộng bán bậc vào.
+
+> **Định lý Houiri (1960).** Nếu G liên thông mạnh và **mọi đỉnh** có bậc tổng cộng **≥ n** thì G có chu trình Hamilton.
+>
+> deg⁺(v) + deg⁻(v) ≥ n với mọi đỉnh v.
+
+> **Định lý Meyniel (1973).** Nếu G liên thông mạnh và với mọi cặp đỉnh u, v **không kề nhau**, tổng bậc tổng cộng của hai đỉnh **≥ 2n – 1** thì G có chu trình Hamilton.
+>
+> deg⁺(u) + deg⁻(u) + deg⁺(v) + deg⁻(v) ≥ 2n – 1 với mọi cặp u, v không có cung nào nối với nhau.
+
+Hai đỉnh **không kề nhau** nghĩa là không có cung (u, v) lẫn cung (v, u). Tài liệu nước ngoài thường gọi định lý thứ nhất là định lý Ghouila-Houri.
+
+Houiri là trường hợp riêng của Meyniel: nếu mọi bậc tổng cộng ≥ n thì tổng của hai đỉnh bất kỳ ≥ 2n > 2n – 1. Cũng như Dirac và Ore, cả hai chỉ là **điều kiện đủ**.
+
+| | Vô hướng | Có hướng (liên thông mạnh) |
+|---|---|---|
+| Xét từng đỉnh | Dirac: deg(v) ≥ n/2 | Houiri: deg⁺(v) + deg⁻(v) ≥ n |
+| Xét từng cặp đỉnh không kề nhau | Ore: deg(u) + deg(v) ≥ n | Meyniel: tổng bậc tổng cộng của u và v ≥ 2n – 1 |
+
+Một kết quả đẹp khác là **định lý Rédei**: trong một giải đấu vòng tròn không có trận hòa, vẽ cung từ người thắng đến người thua của mỗi trận, thì luôn có **đường đi Hamilton**. Nói cách khác, luôn xếp được mọi người thành một hàng sao cho mỗi người thắng người đứng ngay sau mình.
 
 ## Độ phức tạp
 
@@ -109,7 +133,7 @@ Các định nghĩa giữ nguyên, nhưng phải đi đúng chiều của cung. 
 |---|---|
 | Kiểm tra một dãy đỉnh có là chu trình Hamilton không (ma trận kề) | O(n) |
 | Kiểm tra điều kiện Dirac (danh sách kề) | O(n) |
-| Kiểm tra điều kiện Ore (ma trận kề) | O(n²) |
+| Kiểm tra điều kiện Ore hoặc Meyniel (ma trận kề) | O(n²) |
 | Tìm chu trình Hamilton bằng cách thử mọi thứ tự đỉnh | O(n!) |
 
 Cách tìm bằng quay lui ở [chủ đề 27](../27-hamilton-backtracking/) nhanh hơn nhiều so với thử hết trong phần lớn trường hợp, nhưng trường hợp xấu nhất vẫn tăng rất nhanh theo n.
@@ -138,9 +162,40 @@ Cách tìm bằng quay lui ở [chủ đề 27](../27-hamilton-backtracking/) nh
 
 Định lý chỉ cho biết chu trình **tồn tại**, không chỉ ra nó là chu trình nào.
 
-### Dùng quy tắc bậc 2
+### Dùng bốn quy tắc để dựng chu trình
 
-Xét lại K₂,₃. Ba đỉnh 2, 3, 4 đều có bậc 2, nên cả 6 cạnh đều bắt buộc phải dùng. Nhưng khi đó đỉnh 0 có tới 3 cạnh được chọn, trong khi chu trình chỉ dùng 2 cạnh tại mỗi đỉnh. Vậy không có chu trình Hamilton, trùng với kết luận ở trên.
+Đồ thị sau có n = 6 đỉnh, nên cần chọn đủ 6 cạnh:
+
+![Dựng chu trình Hamilton bằng bốn quy tắc](./rules.svg)
+
+| Bước | Quy tắc | Việc làm |
+|---|---|---|
+| 1 | 1 | Đỉnh 0 có bậc 2: chọn (0, 1) và (0, 2). Đỉnh 5 có bậc 2: chọn (3, 5) và (4, 5). |
+| 2 | 2 | Cạnh (1, 2) cùng với (0, 1), (0, 2) tạo thành chu trình chỉ có 3 cạnh, nên không được chọn: xóa (1, 2). Tương tự, xóa (3, 4) vì nó tạo chu trình 3, 4, 5. |
+| 3 | 4 | Đồ thị còn lại vẫn liên thông và mọi đỉnh có bậc 2. |
+| 4 | 1 | Các đỉnh 1, 2, 3, 4 nay có bậc 2: chọn thêm (1, 3) và (2, 4). |
+
+Đã chọn đủ 6 cạnh, tạo thành chu trình Hamilton **0, 1, 3, 5, 4, 2, 0**. Mọi bước đều là bắt buộc, nên đây là chu trình Hamilton duy nhất của đồ thị (không kể chiều đi).
+
+### Dùng quy tắc để chứng tỏ không có chu trình
+
+Xét lại K₂,₃. Ba đỉnh 2, 3, 4 đều có bậc 2, nên theo quy tắc 1 cả 6 cạnh đều bắt buộc phải chọn. Nhưng khi đó đỉnh 0 có tới 3 cạnh được chọn, trong khi chu trình chỉ dùng 2 cạnh tại mỗi đỉnh. Vậy không có chu trình Hamilton, trùng với kết luận ở trên.
+
+### Đồ thị có hướng: Meyniel dùng được khi Houiri không dùng được
+
+Đồ thị có hướng sau có n = 4 đỉnh và 7 cung:
+
+![Đồ thị có hướng 4 đỉnh và một chu trình Hamilton](./digraph.svg)
+
+| Đỉnh | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|
+| Bán bậc ra deg⁺ | 2 | 2 | 2 | 1 |
+| Bán bậc vào deg⁻ | 2 | 2 | 1 | 2 |
+| Bậc tổng cộng | 4 | 4 | 3 | 3 |
+
+- **Liên thông mạnh:** có, vì 0 → 1 → 2 → 3 → 0 đi qua mọi đỉnh.
+- **Houiri:** đỉnh 2 có bậc tổng cộng 3 < 4, nên không kết luận được.
+- **Meyniel:** chỉ có hai cặp không kề nhau là (0, 2) và (1, 3), cùng có tổng 4 + 3 = 7 ≥ 2 · 4 – 1 = 7. Vậy đồ thị có chu trình Hamilton, ví dụ 0, 1, 2, 3, 0.
 
 ### Cài đặt bằng C#
 
@@ -185,6 +240,8 @@ static bool SatisfiesOre(int[,] a)
 2. Có 7 người, mỗi người quen ít nhất 4 người khác trong nhóm. Có thể xếp họ quanh một bàn tròn sao cho hai người ngồi cạnh nhau luôn quen nhau không?
 3. Một đồ thị không thỏa điều kiện Ore. Có thể kết luận nó không có chu trình Hamilton không?
 4. Một đồ thị có đỉnh bậc 1. Nó có thể có chu trình Hamilton không? Có thể có đường đi Hamilton không?
+5. Đơn đồ thị có hướng 6 đỉnh, liên thông mạnh, mỗi đỉnh có bán bậc ra bằng 3 và bán bậc vào bằng 3. Đồ thị có chu trình Hamilton không?
+6. Khi dựng chu trình Hamilton trên đồ thị 8 đỉnh, các cạnh đã chọn tạo thành một chu trình 5 cạnh. Kết luận gì?
 
 <details>
 <summary>Đáp án</summary>
@@ -193,5 +250,7 @@ static bool SatisfiesOre(int[,] a)
 2. Được. Đồ thị quen biết có n = 7 và mọi bậc ≥ 4 ≥ 7/2, nên theo định lý Dirac có chu trình Hamilton. Đó chính là thứ tự ngồi.
 3. Không. Đó chỉ là điều kiện đủ. Ví dụ C₅ có tổng bậc của hai đỉnh không kề nhau là 4 < 5, nhưng có chu trình Hamilton.
 4. Không thể có chu trình, vì chu trình cần hai cạnh tại mỗi đỉnh. Có thể có đường đi, và đỉnh bậc 1 phải là một đầu của đường đi đó. Nếu có từ 3 đỉnh bậc 1 trở lên thì không có cả đường đi Hamilton.
+5. Có. Bậc tổng cộng của mọi đỉnh là 3 + 3 = 6 ≥ n = 6, và đồ thị liên thông mạnh, nên theo định lý Houiri có chu trình Hamilton.
+6. Vi phạm quy tắc 2: chu trình khép lại khi mới qua 5 trong 8 đỉnh. Nếu các cạnh đó đều bắt buộc thì đồ thị không có chu trình Hamilton. Nếu có cạnh do ta tự chọn thì phải quay lại chọn cạnh khác.
 
 </details>
